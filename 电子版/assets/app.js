@@ -19,292 +19,6 @@
   try { applyTheme(localStorage.getItem(THEME_KEY) === 'paper' ? 'paper' : 'white'); }
   catch (e) { applyTheme('white'); }
 
-  /* ADHD 友好阅读：无衬线排版优化 + 视觉引导（段落聚焦 / 阅读尺），与静态书页共用存储键 */
-  var ADHD_KEY = 'swhy-adhd', GUIDE_KEY = 'swhy-adhd-guide', IMM_KEY = 'swhy-adhd-immersive';
-  var adhd = { on: false, guide: 'off', immersive: false };
-  var adhdBtn = null, guideBtn = null, immBtn = null, ruler = null;
-  var focusedP = null;
-  var GUIDE_LABELS = { off: '关', focus: '段落聚焦', ruler: '阅读尺' };
-  try {
-    adhd.on = localStorage.getItem(ADHD_KEY) === '1';
-    adhd.immersive = localStorage.getItem(IMM_KEY) === '1';
-    var g0 = localStorage.getItem(GUIDE_KEY);
-    adhd.guide = (g0 === 'focus' || g0 === 'ruler') ? g0 : 'off';
-  } catch (e) { /* 隐私模式等 */ }
-  function ensureRuler() {
-    if (ruler) return ruler;
-    ruler = document.createElement('div');
-    ruler.className = 'adhd-ruler';
-    ruler.id = 'adhd-ruler';
-    document.body.appendChild(ruler);
-    return ruler;
-  }
-  function sizeRuler() {
-    if (!ruler) return;
-    var c = $('content');
-    var lh = c ? parseFloat(getComputedStyle(c).lineHeight) || 60 : 60;
-    ruler.style.height = Math.round(lh * 1.9) + 'px';
-  }
-  function moveRuler(y) {
-    var el = ensureRuler();
-    var h = el.offsetHeight || 100;
-    el.style.transform = 'translateY(' + Math.max(0, Math.round(y - h / 2)) + 'px)';
-    el.dataset.pos = '1';
-    el.classList.toggle('show', adhd.guide === 'ruler');
-  }
-  /* ---------- 语义锚点：摘要结论/转折词（琥珀）、核心实体（深蓝） ---------- */
-  function baseTextOf(node) {
-    if (node.nodeType === 3) return node.nodeValue || '';
-    if (node.nodeType !== 1) return '';
-    var tag = node.tagName;
-    if (tag === 'RT' || tag === 'WBR') return '';
-    var s = '';
-    for (var i = 0; i < node.childNodes.length; i++) s += baseTextOf(node.childNodes[i]);
-    return s;
-  }
-  function paraUnits(p) {
-    var units = [], text = '', pos = 0;
-    for (var i = 0; i < p.childNodes.length; i++) {
-      var n = p.childNodes[i];
-      if (n.nodeType === 1 && (n.tagName === 'WBR' || n.tagName === 'RT')) continue;
-      var t = baseTextOf(n);
-      if (!t) continue;
-      units.push({ node: n, start: pos, end: pos + t.length });
-      text += t; pos += t.length;
-    }
-    return { text: text, units: units };
-  }
-  function wrapAdhdRange(p, s, e, cls) {
-    var info = paraUnits(p), units = info.units, over = [];
-    for (var i = 0; i < units.length; i++) {
-      var u = units[i];
-      if (u.end <= s || u.start >= e) continue;
-      var node = u.node;
-      if (node.nodeType === 3) {
-        var a = Math.max(0, s - u.start), b = Math.min(node.nodeValue.length, e - u.start);
-        if (a > 0) { node = node.splitText(a); b -= a; }
-        if (b < node.nodeValue.length) node.splitText(b);
-        over.push(node);
-      } else {
-        over.push(node);
-      }
-    }
-    if (!over.length) return;
-    var first = over[0], last = over[over.length - 1];
-    var span = document.createElement('span');
-    span.className = 'adhd-mark ' + cls;
-    p.insertBefore(span, first);
-    var cur = first;
-    while (cur) {
-      var nxt = cur.nextSibling;
-      span.appendChild(cur);
-      if (cur === last) break;
-      cur = nxt;
-    }
-  }
-  function conclusionClause(text, summary) {
-    var s = String(summary || '').replace(/[。！？；，、\s…]+$/, '');
-    if (s.length < 8) return null;
-    var i = text.indexOf(s.slice(0, 24));
-    if (i < 0) return null;
-    var end = text.indexOf('。', i);
-    var sent = text.slice(i, end > 0 ? end : i + s.length);
-    var clauses = sent.split(/[，；：]/).filter(function (c) { return c.length >= 4; });
-    if (!clauses.length) return null;
-    var pick = null;
-    for (var k = 0; k < clauses.length; k++) {
-      if (/因为|由于|所以|因此|其实|原来|就是|是指|主要|靠|才能|就会|便能/.test(clauses[k])) { pick = clauses[k]; break; }
-    }
-    pick = pick || clauses[clauses.length - 1];
-    return (pick.length >= 4 && pick.length <= 34) ? pick : null;
-  }
-  function decorateParagraphs(root, summary, terms, anchors) {
-    if (!root) return;
-    var ps = root.querySelectorAll('p');
-    var sum = String(summary || '');
-    var termList = [];
-    (terms || []).forEach(function (t) {
-      t = String(t || '').trim();
-      if (t.length >= 2 && termList.indexOf(t) < 0) termList.push(t);
-    });
-    anchors = anchors || [];
-    var TRANS = /(但是|可是|不过|然而|因此|所以|因而|于是|总之|其实|原来|可见)/g;
-    for (var pi = 0; pi < ps.length; pi++) {
-      var p = ps[pi];
-      if (p.getAttribute('data-adhd-done')) continue;
-      p.setAttribute('data-adhd-done', '1');
-      var an = anchors[pi] || null;
-      if (!an && p.getAttribute('data-anchors')) {
-        try { an = JSON.parse(p.getAttribute('data-anchors')); } catch (e) { an = null; }
-      }
-      var marks = [];
-      var marked = function (s, e) {
-        for (var k = 0; k < marks.length; k++) if (s < marks[k][1] && e > marks[k][0]) return true;
-        return false;
-      };
-      var info = paraUnits(p);
-      var markText = function (str, cls) {
-        if (!str || str.length < 2) return 0;
-        var idx = 0;
-        while (true) {
-          info = paraUnits(p);
-          var i = info.text.indexOf(str, idx);
-          if (i < 0) return 0;
-          idx = i + str.length;
-          if (marked(i, idx)) continue;
-          wrapAdhdRange(p, i, idx, cls);
-          marks.push([i, idx]);
-          return 1;
-        }
-      };
-      var ambers = [], blues = [];
-      if (an) {
-        ambers = (an.a || []).slice(0, 3);
-        blues = (an.b || []).slice(0, 3);
-      } else {
-        var cl = conclusionClause(info.text, sum);
-        if (cl) ambers.push(cl);
-        var m, cc = 0;
-        while ((m = TRANS.exec(info.text)) && cc < 2) {
-          var ts = m.index, te = ts + m[0].length;
-          if (marked(ts, te)) continue;
-          ambers.push(m[0]);
-          cc++;
-        }
-        blues = termList.slice(0, 3);
-      }
-      ambers.forEach(function (str) { markText(str, 'adhd-mark--amber'); });
-      var bc = 0;
-      blues.forEach(function (str) { if (bc < 3) bc += markText(str, 'adhd-mark--blue'); });
-    }
-  }
-  function markLongParagraphs() {
-    var ps = listParagraphs();
-    for (var i = 0; i < ps.length; i++) {
-      var p = ps[i];
-      var lh = parseFloat(getComputedStyle(p).lineHeight) || 40;
-      var lines = p.getBoundingClientRect().height / lh;
-      p.classList.toggle('adhd-long', lines > 5.35);
-    }
-  }
-
-  function clearFocus() {
-    Array.prototype.forEach.call(document.querySelectorAll('.adhd-focus,.adhd-read,.adhd-unread'), function (p) {
-      p.classList.remove('adhd-focus', 'adhd-read', 'adhd-unread');
-    });
-    focusedP = null;
-    document.body.classList.remove('adhd-has-focus');
-  }
-  function listParagraphs() {
-    var c = $('content');
-    return c ? [].slice.call(c.querySelectorAll('p')) : [];
-  }
-  function setFocus(p) {
-    var list = listParagraphs();
-    var idx = list.indexOf(p);
-    if (idx < 0) return;
-    for (var i = 0; i < list.length; i++) {
-      list[i].classList.remove('adhd-focus', 'adhd-read', 'adhd-unread');
-      list[i].classList.add(i === idx ? 'adhd-focus' : (i < idx ? 'adhd-read' : 'adhd-unread'));
-    }
-    focusedP = p;
-    document.body.classList.add('adhd-has-focus');
-  }
-  function autoFocus() {
-    var ps = listParagraphs();
-    if (!ps.length) return;
-    var main = $('main');
-    var mr = main ? main.getBoundingClientRect() : { top: 0, bottom: window.innerHeight, height: window.innerHeight };
-    var line = mr.top + mr.height * 0.4;
-    var pick = null, bd = 1e9;
-    for (var i = 0; i < ps.length; i++) {
-      var r = ps[i].getBoundingClientRect();
-      if (r.bottom < mr.top + 8 || r.top > mr.bottom - 8) continue;
-      var d = (r.top <= line && r.bottom >= line) ? -1 : Math.min(Math.abs(r.top - line), Math.abs(r.bottom - line));
-      if (d < bd) { bd = d; pick = ps[i]; }
-    }
-    if (!pick) pick = ps[0];
-    if (pick && pick !== focusedP) setFocus(pick);
-  }
-  function applyGuide(g) {
-    adhd.guide = (g === 'focus' || g === 'ruler') ? g : 'off';
-    document.documentElement.dataset.adhdGuide = adhd.guide;
-    if (adhd.guide === 'off') clearFocus();
-    if (adhd.guide === 'ruler') {
-      var el = ensureRuler();
-      sizeRuler();
-      if (!el.dataset.pos) moveRuler(window.innerHeight * 0.35);
-      el.classList.add('show');
-    } else if (ruler) {
-      ruler.classList.remove('show');
-    }
-    if (adhd.on && adhd.guide !== 'off' && !focusedP) autoFocus();
-    if (guideBtn) {
-      guideBtn.textContent = '视觉引导：' + GUIDE_LABELS[adhd.guide];
-      guideBtn.className = 'tool' + (adhd.guide !== 'off' ? ' on' : '');
-      guideBtn.title = '切换视觉引导：段落聚焦 / 阅读尺 / 关';
-    }
-    try { localStorage.setItem(GUIDE_KEY, adhd.guide); } catch (e) { /* ignore */ }
-    markLongParagraphs();
-  }
-  function applyImmersive(on) {
-    adhd.immersive = !!on;
-    document.documentElement.dataset.adhdImmersive = adhd.immersive ? '1' : '';
-    if (immBtn) {
-      immBtn.textContent = '沉浸长读：' + (adhd.immersive ? '开' : '关');
-      immBtn.className = 'tool' + (adhd.immersive ? ' on' : '');
-      immBtn.title = '为长段落基础文字叠加极低对比的灰蓝→灰紫渐变';
-    }
-    try { localStorage.setItem(IMM_KEY, adhd.immersive ? '1' : '0'); } catch (e) { /* ignore */ }
-    markLongParagraphs();
-  }
-  function applyAdhd(on, keepGuide) {
-    adhd.on = !!on;
-    document.documentElement.dataset.adhd = adhd.on ? '1' : '';
-    if (adhdBtn) {
-      adhdBtn.textContent = 'ADHD 友好' + (adhd.on ? ' ✓' : '');
-      adhdBtn.className = 'tool' + (adhd.on ? ' on' : '');
-      adhdBtn.title = adhd.on ? '已开启：无衬线字体、语义焦点着色、窄栏宽行距' : '开启 ADHD 友好排版与语义焦点着色';
-    }
-    var more = $('btn-more');
-    if (more) more.classList.toggle('has-on', adhd.on);
-    if (!keepGuide) {
-      if (!adhd.on) applyGuide('off');
-      else if (adhd.guide === 'off') applyGuide('focus');
-    }
-    if (adhd.on && adhd.guide !== 'off' && !focusedP) autoFocus();
-    if (ruler) sizeRuler();
-    try { localStorage.setItem(ADHD_KEY, adhd.on ? '1' : '0'); } catch (e) { /* ignore */ }
-    requestAnimationFrame(markLongParagraphs);
-  }
-  function initAdhd() {
-    document.addEventListener('pointermove', function (e) {
-      if (adhd.guide === 'ruler') moveRuler(e.clientY);
-    }, { passive: true });
-    $('content').addEventListener('click', function (e) {
-      if (!adhd.on || adhd.guide === 'off') return;
-      if (e.target.closest('a')) return;
-      var sel = window.getSelection && window.getSelection().toString();
-      if (sel) return;
-      var p = e.target.closest('p');
-      if (!p || !$('content').contains(p)) return;
-      if (p === focusedP) clearFocus(); else setFocus(p);
-    });
-    var tickingF = false;
-    $('main').addEventListener('scroll', function () {
-      if (tickingF) return;
-      tickingF = true;
-      requestAnimationFrame(function () {
-        tickingF = false;
-        if (adhd.on && adhd.guide !== 'off') autoFocus();
-      });
-    }, { passive: true });
-    window.addEventListener('resize', function () {
-      if (ruler) sizeRuler();
-      markLongParagraphs();
-    });
-  }
-
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -530,7 +244,6 @@
   function render() {
     var v = state.v, data = volCache[v];
     if (!data) return;
-    clearFocus();
     var cat = CAT[v], a = currentArticle(data);
     $('vol-name').textContent = cat.name;
     var sel = $('vol-select');
@@ -563,7 +276,7 @@
     var content = $('content');
     content.className = 'content' + (state.size === 2 ? ' size2' : '') + (state.kids ? ' kids' : '') + ((state.py || state.kids) ? ' pinyin' : '');
     content.innerHTML = contentHtml(a);
-    if (a) decorateParagraphs(content, a.summary, a.core || [], a.anchors || []);
+    if (a && window.SWHY_ASSIST) SWHY_ASSIST.decorate(content, a.anchors || []);
     var imgs = illusOf(a);
     $('illus').innerHTML = illusHtml(imgs);
     $('illus').style.display = imgs.length ? '' : 'none';
@@ -590,8 +303,7 @@
     });
     var paper = $('paper');
     paper.classList.remove('fade'); void paper.offsetWidth; paper.classList.add('fade');
-    if (adhd.on && adhd.guide !== 'off') autoFocus();
-    requestAnimationFrame(markLongParagraphs);
+    if (window.SWHY_ASSIST) SWHY_ASSIST.refresh();
   }
   function go(n) {
     var d = volCache[state.v]; if (!d) return;
@@ -721,41 +433,18 @@
     more.title = '更多阅读设置';
     var menu = document.createElement('div');
     menu.className = 'more-menu';
-    adhdBtn = document.createElement('button');
-    adhdBtn.className = 'tool';
-    adhdBtn.id = 'btn-adhd';
-    adhdBtn.onclick = function () {
-      applyAdhd(!adhd.on);
-      toast(adhd.on ? 'ADHD 友好已开启：语义焦点着色 + 已读/未读动态衰减' : '已关闭 ADHD 友好');
-    };
-    guideBtn = document.createElement('button');
-    guideBtn.className = 'tool';
-    guideBtn.id = 'btn-guide';
-    guideBtn.onclick = function () {
-      var order = ['off', 'focus', 'ruler'];
-      applyGuide(order[(order.indexOf(adhd.guide) + 1) % 3]);
-      if (adhd.guide === 'focus') toast('视觉引导：段落聚焦（滚动或点段落，其余变淡）');
-      else if (adhd.guide === 'ruler') toast('视觉引导：阅读尺（移动鼠标或手指跟随）');
-      else toast('视觉引导已关闭');
-    };
-    immBtn = document.createElement('button');
-    immBtn.className = 'tool';
-    immBtn.id = 'btn-immersive';
-    immBtn.onclick = function () {
-      applyImmersive(!adhd.immersive);
-      if (adhd.immersive && !adhd.on) applyAdhd(true);
-      toast(adhd.immersive ? '沉浸长读已开启：基础文字叠加微弱灰蓝→灰紫渐变' : '沉浸长读已关闭');
-    };
-    [themeBtn, $('btn-notes'), $('btn-kids'), adhdBtn, guideBtn, immBtn, $('btn-print'), $('btn-share')].forEach(function (el) {
+    var assistBtn = document.createElement('button');
+    assistBtn.className = 'tool';
+    assistBtn.id = 'btn-assist';
+    assistBtn.textContent = '阅读辅助';
+    assistBtn.title = 'ADHD 友好：字体间距、行聚焦、语义着色、朗读同步高亮';
+    assistBtn.onclick = function () { if (window.SWHY_ASSIST) SWHY_ASSIST.togglePanel(); };
+    [themeBtn, $('btn-notes'), $('btn-kids'), assistBtn, $('btn-print'), $('btn-share')].forEach(function (el) {
       menu.appendChild(el);
     });
     wrap.appendChild(more);
     wrap.appendChild(menu);
     tools.appendChild(wrap);
-    initAdhd();
-    applyAdhd(adhd.on, true);
-    applyImmersive(adhd.immersive);
-    applyGuide(adhd.guide);
     function close() { menu.classList.remove('open'); }
     more.onclick = function (e) {
       e.stopPropagation();
@@ -766,6 +455,12 @@
     });
     document.addEventListener('click', close);
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+    if (window.SWHY_ASSIST) {
+      SWHY_ASSIST.mount({
+        roots: function () { return [document.getElementById('content')]; },
+        scrollEl: function () { return document.getElementById('main'); }
+      });
+    }
   }
   function setToc(v) {
     state.toc = v ? 1 : 0;

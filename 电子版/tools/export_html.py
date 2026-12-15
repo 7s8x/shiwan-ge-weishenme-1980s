@@ -154,7 +154,7 @@ def asset_ver():
     global _ASSET_VER
     if _ASSET_VER is None:
         h = hashlib.sha1()
-        for name in ('site.css', 'site.js'):
+        for name in ('site.css', 'site.js', 'assist.css', 'assist.js'):
             p = APP / 'assets' / name
             if p.exists():
                 h.update(p.read_bytes())
@@ -166,6 +166,8 @@ def site_assets(up):
     """在线阅读增强层（仅屏幕生效，打印 / 合订本 PDF 版式不变）；up 为本页到 电子版/ 的前缀。"""
     v = asset_ver()
     return (f'<link rel="stylesheet" href="{up}assets/site.css?v={v}">'
+            f'<link rel="stylesheet" href="{up}assets/assist.css?v={v}">'
+            f'<script defer src="{up}assets/assist.js?v={v}"></script>'
             f'<script defer src="{up}assets/site.js?v={v}"></script>')
 
 

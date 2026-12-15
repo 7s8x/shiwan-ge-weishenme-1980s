@@ -12,7 +12,8 @@
   (function () {
     var v = window.SWHY_VER ? '?v=' + window.SWHY_VER : '';
     document.write('<link rel="stylesheet" href="assets/app.css' + v + '">');
-    ['data/manifest.js', 'data/concepts.js', 'data/catalog.js', 'data/illus.js', 'assets/app.js'].forEach(function (s) {
+    document.write('<link rel="stylesheet" href="assets/assist.css' + v + '">');
+    ['data/manifest.js', 'data/concepts.js', 'data/catalog.js', 'data/illus.js', 'assets/assist.js', 'assets/app.js'].forEach(function (s) {
       document.write('<script src="' + s + v + '"><\/script>');
     });
   })();
