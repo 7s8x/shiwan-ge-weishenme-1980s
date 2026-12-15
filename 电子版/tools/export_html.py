@@ -46,6 +46,8 @@ def clean_caption(s):
 CSS = """
 @page { size: A4; margin: 18mm 16mm 16mm; }
 * { box-sizing: border-box; }
+.links a { color: inherit; text-decoration: none; }
+.links a[href]:hover { color: #0f7a60; text-decoration: underline; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0 auto; max-width: 860px; padding: 30px 36px 60px;
   font-family: "Kaiti SC","STKaiti","KaiTi","楷体",serif; color: #20262a; background: #fff; }
@@ -125,6 +127,7 @@ CSS += """
 
 CTRL = """
 <div class="ctrl">
+
   <button id="py">隐藏拼音</button><button onclick="window.print()">打印 / 另存为 PDF</button>
 </div>
 <script>
@@ -142,6 +145,8 @@ VIEWPORT = '<meta name="viewport" content="width=device-width,initial-scale=1">'
 
 
 _ASSET_VER = None
+LINK_VOLKEY = {}
+LINK_PAGE_N = {}
 
 
 def asset_ver():
@@ -197,7 +202,13 @@ def article_html(art, cat, concepts, subj, illus, total, stamp, nav, img_prefix)
         h.append('<div class="links">')
         for l in art['links']:
             name = (B.CATALOG_NAME.get(l['v']) if hasattr(B, 'CATALOG_NAME') else None) or l['v'].split('》')[-1]
-            h.append(f'<div><a>{esc(l["t"])}</a><small>另见《{esc(name)}》· 第 {l["p"]} 页 · 关联「{esc(l["c"])}」</small></div>')
+            key = LINK_VOLKEY.get(l['v'])
+            tgt_n = LINK_PAGE_N.get(l['v'], {}).get(l['p'])
+            meta = f'另见《{esc(name)}》· ' + (f'第 {tgt_n} 篇 · ' if tgt_n else '') + f'关联「{esc(l["c"])}」'
+            if key and tgt_n:
+                h.append(f'<div><a href="../{esc(key)}/{tgt_n:03d}.html">{esc(l["t"])}</a><small>{meta}</small></div>')
+            else:
+                h.append(f'<div><a>{esc(l["t"])}</a><small>{meta}</small></div>')
         h.append('</div>')
     h.append('</div>')
     # 4) 当代科学进展
@@ -271,6 +282,12 @@ def main():
     built = set(man['builtIds'])
     made = 0
     vol_html = {}
+    # 关联章节跳转所需的映射：册 stem -> 短 key；册 stem -> {印刷页: 篇号}
+    for stem in order:
+        vf = APP / 'data' / 'vols' / f'{B.vol_key(stem)}.js'
+        if stem in built and vf.exists():
+            LINK_VOLKEY[stem] = B.vol_key(stem)
+            LINK_PAGE_N[stem] = {a['page']: a['n'] for a in load_js(vf)['articles']}
     for stem in order:
         key = B.vol_key(stem)
         c = cat[stem]
