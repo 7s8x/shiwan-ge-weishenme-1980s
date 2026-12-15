@@ -191,11 +191,11 @@
       '<div class="kv"><span class="k">核心概念</span><span class="tags">' +
       a.core.map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join('') + '</span></div>';
     if (a.links && a.links.length) {
-      html += '<div class="readmore"><div class="lab">延伸阅读 · 不同学科的相关篇目</div>';
+      html += '<div class="readmore"><div class="lab">延伸阅读 · 相关篇目（点击直达）</div>';
       a.links.forEach(function (l, i) {
         html += '<div class="link-row" data-i="' + i + '"><span class="lt">' + esc(l.t) +
-          '</span><span class="lm">另见《' + esc(volName(l.v)) + '》· 第 ' + l.p +
-          ' 页 · 关联「' + esc(l.c) + '」</span></div>';
+          '</span><span class="lm">另见《' + esc(volName(l.v)) + '》· ' +
+          (l.n ? '第 ' + l.n + ' 篇' : '第 ' + l.p + ' 页') + ' · 关联「' + esc(l.c) + '」</span></div>';
       });
       html += '</div>';
     }
@@ -296,7 +296,7 @@
     Array.prototype.forEach.call($('notes').querySelectorAll('.link-row'), function (el) {
       el.onclick = function () {
         var l = a.links[+el.dataset.i];
-        if (l.built) switchVol(l.v, l.p);
+        if (l.built) switchVol(l.v, l.p, l.n || null);
         else openPdf(l.v, l.p);
       };
     });

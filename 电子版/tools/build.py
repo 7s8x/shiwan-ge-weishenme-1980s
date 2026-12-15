@@ -3,9 +3,9 @@
 """从 OCR 缓存生成《十万个为什么》电子版数据。
 用法：python3 tools/build.py
   构建 tools/pipeline.json 中列出、且 OCR 已完成（220dpi）的所有册，并合入 corrections/ 下的修正。
-依赖：.work/ocr（tools/ocr_all.py 生成）、.work/vendor（pypinyin）。
+依赖：.work/ocr（tools/ocr_all.py 生成）、.work/vendor（pypinyin；可选 jieba，用于摘要/核心概念/关联章节的准确提取，缺失时回退旧算法）。
 """
-import argparse, collections, difflib, glob, json, math, os, re, sys
+import argparse, collections, difflib, glob, json, logging, math, os, re, sys
 from pathlib import Path
 
 APP = Path(__file__).resolve().parents[1]
@@ -17,6 +17,14 @@ CORR = APP / 'corrections'
 PIPELINE = APP / 'tools' / 'pipeline.json'
 sys.path.insert(0, str(WORK / 'vendor'))
 from pypinyin import pinyin, Style
+try:
+    import jieba
+    import jieba.posseg as pseg
+    jieba.setLogLevel(logging.WARNING)
+    _HAS_JIEBA = True
+except Exception:  # 未安装 jieba 时回退到旧的启发式逻辑
+    jieba = pseg = None
+    _HAS_JIEBA = False
 
 
 def vol_key(stem):
@@ -302,7 +310,44 @@ def common_chars():
     return s
 
 
-def summary_of(title, paras, key):
+STOP_TITLE = set('''什么 为什么 怎样 怎么样 怎么 如何 哪些 哪个 哪里 哪儿 是不是 能不能 有没有 可以 能够
+应该 需要 可能 已经 还是 只是 这样 那样 时候 地方 东西 人们 我们 他们 这个 那个 一个 一种 许多
+很多 非常 十分 一般 通常 常常 经常 总是 有时 有时候 因为 所以 如果 就是 但是 而且 或者 不过
+虽然 然后 于是 因此 由于 其实 原来 现在 知道 觉得 认为 表示 说明 发现 利用 进行 产生 变成 成为
+叫做 称为 属于 具有 没有 不是 不能 不会 不用 起来 出来 下来 上来 过去 过来 有些 有的 之一 等等
+怎么回事 一回事 能测 是从 人会 结在 好像 好象'''.split())
+LIGHT_WORDS = set('''是 有 会 能 要 说 来 去 到 在 用 做 使 让 把 被 给 对 从 向 与 和 及 或 而 但 却 就 也 都
+还 又 才 只 不 没 很 最 更 比 再 为 以 之 其 这 那 它 他 她 我 你 们 时 后 前 中 里 上 下 内 外 面 边 头
+知道 看到 看见 发现 利用 表示 说明 认为 需要 应该 可能 可以 能够 进行 产生 变成 成为 开始 出现 存在
+发生 得到 处理 形成 变化'''.split())
+ALLOW_SINGLE = set('''冰水声电光热风气力盐糖油酒醋茶药血骨牙眼耳鼻舌手脚脑心肺肝胃肠皮毛根叶花果种土石沙泥
+金铁铜钢煤纸布丝棉米豆菜瓜肉鱼虾蟹蜂蛋奶鸟虫蛇兽树草苗木竹''')
+GENERIC_VERBS = set('坏 来 去 有 是 说 做 用 到 成 生 变 看 听 想 要 能 会'.split())
+
+
+def title_keywords(title):
+    """题目里的实词：[{'text','weight'}]，供摘要打分与核心概念提取。"""
+    out = []
+    if not _HAS_JIEBA:
+        for w in re.findall(r'[\u4e00-\u9fff]{2,4}', title):
+            if w not in STOP_TITLE and w not in [x['text'] for x in out]:
+                out.append({'text': w, 'weight': 2.4})
+        return out
+    for w, f in pseg.cut(title):
+        if not re.search(r'[\u4e00-\u9fff]', w) or w in STOP_TITLE:
+            continue
+        if len(w) == 1:
+            if w in ALLOW_SINGLE and f == 'n':
+                out.append({'text': w, 'weight': 1.2})
+            continue
+        if f.startswith('n') or f in ('vn', 'an', 'a', 'v'):
+            if any(x['text'] == w for x in out):
+                continue
+            out.append({'text': w, 'weight': 2.4})
+    return out
+
+
+def _summary_fallback(title, paras):
     text = ''.join(paras)[:3000]
     sents = [s.strip() for s in re.split(r'[。！？；]', text)
              if 10 <= len(s.strip()) <= 90 and s.count('“') == s.count('”')
@@ -324,6 +369,150 @@ def summary_of(title, paras, key):
         cut = s.rfind('，', 0, 76)
         s = s[:cut if cut > 30 else 74] + '…'
     return s + '。'
+
+
+def summary_of(title, paras, key=None):
+    """从正文挑选一句最像「答案」的句子作知识导读摘要。"""
+    if not _HAS_JIEBA:
+        return _summary_fallback(title, paras)
+    kws = title_keywords(title)
+    tclean = re.sub(r'[^\u4e00-\u9fff]', '', title)
+    is_how = bool(re.search(r'怎样|怎么|如何|方法', title))
+    is_def = bool(re.search(r'什么是|什么叫|是什么|什么叫作|是哪|是指', title))
+    cands = []
+    for pi, para in enumerate(paras):
+        for si, s in enumerate(re.findall(r'[^。！？；]+[。！？；]?', para)):
+            s = s.strip()
+            if len(s) < 14 or len(s) > 110:
+                continue
+            if s.endswith(('？', '?')) or '为什么' in s:
+                continue
+            if s.count('“') != s.count('”'):
+                continue
+            if s[0] in '，、：；':
+                continue
+            if difflib.SequenceMatcher(None, s, title).ratio() > 0.55:
+                continue
+            if any(x in s for x in ('〔', '…', '。。')):
+                continue
+            score = 0.0
+            hit = 0
+            for kw in kws:
+                if kw['text'] in s:
+                    score += kw['weight']
+                    hit += 1
+            bg_hit = 0
+            for i in range(len(tclean) - 1):
+                bg = tclean[i:i + 2]
+                if bg in s and bg not in ('什么', '怎样', '怎么', '如何', '为什'):
+                    bg_hit += 1
+            score += min(2.0, bg_hit * 0.35)
+            if hit == 0 and bg_hit == 0:
+                continue  # 与题目毫无关系、只是碰巧带因果词的句子不要
+            for pat, wt in (('是因为', 4.0), ('这是因为', 3.2), ('这是由于', 4.0), ('因为', 2.4),
+                            ('由于', 2.4), ('所以', 1.0), ('因此', 1.0), ('原来', 2.0), ('其实', 1.4),
+                            ('主要', 1.0), ('靠', 0.8), ('可以', 0.4), ('能够', 0.4), ('能', 0.3),
+                            ('会', 0.3), ('是', 0.3)):
+                if pat in s:
+                    score += wt
+            if is_how:
+                for pat, wt in (('先', 1.2), ('再', 0.8), ('然后', 0.6), ('利用', 1.4), ('应用', 1.6),
+                                ('方法', 1.6), ('通过', 1.2), ('原理', 1.6), ('步骤', 1.2), ('把', 0.3),
+                                ('用', 0.3)):
+                    if pat in s:
+                        score += wt
+            if is_def:
+                for pat, wt in (('叫做', 2.6), ('称为', 2.4), ('就是', 2.0), ('是指', 2.4), ('叫', 1.2),
+                                ('是一种', 1.5)):
+                    if pat in s:
+                        score += wt
+                        break
+            for pat, wt in (('实际上', 0.8), ('首先', 1.2), ('其次', 0.8), ('再次', 0.6), ('终于', 0.5),
+                            ('表明', 0.6), ('证明', 0.6), ('说明', 0.4)):
+                if pat in s:
+                    score += wt
+            if '：' in s or ':' in s:
+                score -= 1.0
+            score -= min(si, 3) * 0.1
+            if re.match(r'^(所以|因此|于是|总之|可见|由此可见|这就是说|也就是说|所以说|换句话说)', s):
+                score -= 1.8
+            elif re.match(r'^(但|而|不过|可是|然而)', s):
+                score -= 1.0
+            elif re.match(r'^(这|那|它|他|她|其|此)', s):
+                score -= 0.3
+            if re.match(r'^(如果|假如|要是|我们|你看|大家|此外|另外|还有)', s):
+                score -= 1.0
+            if re.search(r'(大帝|国王|皇帝|传说|故事|神话|魔法|笑话|据说)', s):
+                score -= 1.4
+            if re.match(r'^(在.{0,6}(世纪|年代|以前|年前|古代|古时|从前)|很久以前|古时候|从前|传说)', s):
+                score -= 2.6
+            if re.search(r'(传说|据说|很久以前|古时候|从前|在.{1,4}世纪)', s):
+                score -= 1.4
+            if re.search(r'(还认为|曾认为|曾经认为|错误地认为|以为|假说)', s):
+                score -= 1.8
+            if re.search(r'(要想知道|想知道|该怎样|怎样测量|故事)', s):
+                score -= 1.4
+            if re.search(r'(我们在.{0,8}看到|从来没有看到|你看|大家知道|我们知道)', s):
+                score -= 1.0
+            score -= abs(len(s) - 42) / 18.0
+            score -= len(re.findall(r'[A-Za-z0-9%°～—〔〕|]', s)) * 0.25
+            cands.append((score, s))
+    if not cands:
+        return '本篇讲「' + display_title(title) + '」，答案就藏在正文里。'
+    cands.sort(key=lambda x: -x[0])
+    best = cands[0][1]
+    best = re.sub(r'^(所以|因此|于是|总之|可见|由此可见|这就是说|也就是说|所以说|换句话说)[，,、]?', '', best).strip()
+    best = re.sub(r'[；，、]+$', '', best)
+    if len(best) > 76:
+        cut = max(best.rfind('，', 0, 72), best.rfind('；', 0, 72))
+        if cut < 28:
+            cut = 72
+        best = best[:cut].rstrip('，；、') + '…'
+    elif not re.search(r'[。！？…]$', best):
+        best = best.rstrip('；，、') + '。'
+    return best
+
+
+def core_of(title, paras, cids, concepts, meta):
+    """按篇提取 2～3 个核心概念词：优先题目实词，不足时从正文前两段补。"""
+    if not _HAS_JIEBA:
+        c0 = next((c for c in concepts if c['id'] == (cids[0] if cids else None)), None)
+        return c0['tags'][:3] if c0 else [meta['subject'], '观察与实验']
+    out = []
+    for kw in title_keywords(title):
+        w = kw['text']
+        if len(w) == 1 and w not in ALLOW_SINGLE:
+            continue
+        if w in GEN_TAGS_SKIP or w in out:
+            continue
+        if any(w in x or x in w for x in out):
+            continue
+        out.append(w)
+        if len(out) >= 3:
+            break
+    if len(out) < 2:
+        body = ''.join(paras[:2])[:500]
+        cnt = collections.Counter()
+        for w, f in pseg.cut(body):
+            if len(w) < 2 or not re.search(r'[\u4e00-\u9fff]', w):
+                continue
+            if w in STOP_TITLE or w in LIGHT_WORDS or w in GEN_TAGS_SKIP:
+                continue
+            if not (f.startswith('n') or f in ('vn', 'an')):
+                continue
+            if w not in out and not any(w in x or x in w for x in out):
+                cnt[w] += 1
+        for w, n in cnt.most_common(8):
+            if len(out) >= 2:
+                break
+            if len(out) == 1 and n < 2:
+                break
+            if w not in out and not any(w in x or x in w for x in out):
+                out.append(w)
+    return out[:3]
+
+
+GEN_TAGS_SKIP = set('处理 形成 发生 变化 出现 开始 进行 能测 是从 作用 结果 原因 问题 方法 情况 过程'.split())
 
 
 def build_volume(stem, meta, catalog_all, concepts, subj_notes, common):
@@ -612,12 +801,11 @@ def build_volume(stem, meta, catalog_all, concepts, subj_notes, common):
         text = ''.join(paras)
         ann = annot.get(str(i + 1), {})
         cids = [c for c in ann.get('concepts', []) if c in cid_set] or topics_of(title, text, concepts)
-        sm = summary_of(title, paras, title)
+        sm = summary_of(title, paras)
         cjk = CJK.findall(text[:1500])
         rare = collections.Counter(c for c in cjk if c not in common)
         ratio = sum(rare.values()) / max(1, len(cjk))
-        c0 = next((c for c in concepts if c['id'] == (cids[0] if cids else None)), None)
-        core = c0['tags'][:3] if c0 else [meta['subject'], '观察与实验']
+        core = core_of(title, paras, cids, concepts, meta)
         authors = [d['author'] for d in page_data if page <= d['p'] < end and d['author']]
         last = max([d['p'] for d in page_data if d['aid'] == i] or [page])
         articles.append({
@@ -690,44 +878,189 @@ def link_candidates(a, stem, inv, catalog_all, k=12):
     return out
 
 
+def _link_words(text, posmap):
+    out = []
+    if not _HAS_JIEBA:
+        return out
+    for w, f in pseg.cut(text):
+        if len(w) < 2 or not re.search(r'[\u4e00-\u9fff]', w):
+            continue
+        if w in STOP_TITLE or w in LIGHT_WORDS:
+            continue
+        if f.startswith('n') or f in ('vn', 'an', 'v', 'a', 'ad'):
+            out.append(w)
+            if w not in posmap:
+                posmap[w] = f
+    return out
+
+
+def tfidf_links(items, catalog_all, built_ids):
+    """基于全篇 TF-IDF 余弦相似度挑选跨学科关联篇目，并给出共同的题目词作关联理由。"""
+    posmap = {}
+    docs, vects, norms = {}, {}, {}
+    df = collections.Counter()
+    for stem, a in items:
+        text = (a['title'] + '。') * 3 + (a['summary'] + '。') * 2 + ''.join(a['paras'][:2])[:360]
+        docs[id(a)] = collections.Counter(_link_words(text, posmap))
+    for c in docs.values():
+        for t in c:
+            df[t] += 1
+    N = len(docs)
+    df_cap = max(30, int(N * 0.04))
+    idf = {t: math.log(N / (d + 1)) + 1 for t, d in df.items() if 2 <= d <= df_cap}
+    inv = collections.defaultdict(list)
+    for key, c in docs.items():
+        v = {}
+        for t, tf in c.items():
+            if t in idf:
+                v[t] = (1 + math.log(tf)) * idf[t]
+        vects[key] = v
+        norms[key] = math.sqrt(sum(w * w for w in v.values())) or 1.0
+        for t, w in v.items():
+            inv[t].append((key, w))
+    titlesets, coresets, idx = {}, {}, {}
+    for stem, a in items:
+        key = id(a)
+        idx[key] = (stem, a)
+        titlesets[key] = set(_link_words(a['title'], posmap))
+        coresets[key] = set(_link_words(a['title'] + '。' + a['summary'], posmap))
+    out = {}
+    for stem, a in items:
+        key = id(a)
+        vi = vects[key]
+        accum = collections.defaultdict(float)
+        shared = collections.defaultdict(list)
+        for t, w in vi.items():
+            lst = inv[t]
+            if len(lst) > 200:
+                continue
+            for other, wo in lst:
+                if other == key:
+                    continue
+                accum[other] += w * wo
+                shared[other].append((w * wo, t))
+        scored = []
+        for other, dot in accum.items():
+            sim = dot / (norms[key] * norms[other])
+            ostem, b = idx[other]
+            same_subject = catalog_all.get(stem, {}).get('subject') == catalog_all.get(ostem, {}).get('subject')
+            if not same_subject:
+                sim *= 1.06
+            scored.append((sim, other))
+        scored.sort(key=lambda x: -x[0])
+        picks, subs = [], set()
+        for sim, other in scored:
+            if len(picks) >= 3:
+                break
+            if sim < 0.14:
+                continue
+            ostem, b = idx[other]
+            sub = catalog_all.get(ostem, {}).get('subject', ostem)
+            if sub in subs and len(picks) < 2:
+                continue
+            sh = shared[other]
+            sh_terms = [t for _, t in sh]
+            if not any(t in coresets[key] and t in coresets[other] for t in sh_terms):
+                continue
+            top_sh = [t for _, t in sorted(sh, key=lambda x: -x[0])[:8]]
+            if not any(t in titlesets[key] or t in titlesets[other] for t in top_sh):
+                continue
+            picks.append((other, ostem, b, sh))
+            subs.add(sub)
+        links = []
+        for other, ostem, b, sh in picks:
+            title_union = titlesets[key] | titlesets[other]
+            terms = []
+            for _, t in sorted(sh, key=lambda x: -x[0]):
+                if t in terms or len(t) < 2 or t not in title_union:
+                    continue
+                pos = posmap.get(t, '')
+                if not (pos.startswith('n') or pos in ('vn', 'an', 'v', 'a')):
+                    continue
+                terms.append(t)
+                if len(terms) >= 2:
+                    break
+            if not terms:
+                for _, t in sorted(sh, key=lambda x: -x[0]):
+                    if t in terms or len(t) < 2:
+                        continue
+                    pos = posmap.get(t, '')
+                    if not (pos.startswith('n') or pos in ('vn', 'an')):
+                        continue
+                    terms.append(t)
+                    if len(terms) >= 2:
+                        break
+            why = '·'.join(terms) if terms and len('·'.join(terms)) <= 9 else (terms[0] if terms else '相关主题')
+            links.append({'v': ostem, 'p': b['page'], 't': display_title(b['title']),
+                          'c': why, 'built': ostem in built_ids})
+        out[key] = links
+    return out
+
+
+def _fill_link_n(built):
+    """给每条关联篇目补上目标篇号 n，供阅读器直接跳转到该篇（避免按页反查的偏差）。"""
+    page_n = {}
+    for stem, vol in built.items():
+        for a in vol['articles']:
+            page_n[(stem, a['page'])] = a['n']
+    for stem, vol in built.items():
+        for a in vol['articles']:
+            for l in a.get('links', []):
+                n = page_n.get((l['v'], l['p']))
+                if l.get('built') and n:
+                    l['n'] = n
+
+
 def build_links(built, catalog_all, concepts, built_ids):
     cmap = {c['id']: c for c in concepts}
     inv = concept_index(catalog_all, concepts)
     titles = {(s, p): t for s, c in catalog_all.items() for t, p in c['entries']}
+    pending = []
     for stem, vol in built.items():
         for a in vol['articles']:
             cids = a['cids'][:3] or ['animal']
+            a['progress'] = cids[:2]
             if a.get('annLinks') is not None:
                 a['links'] = [{'v': l['v'], 'p': l['p'],
                                't': display_title(titles.get((l['v'], l['p']), l.get('t', ''))),
                                'c': l['why'], 'built': l['v'] in built_ids}
                               for l in a['annLinks'] if (l['v'], l['p']) in titles][:3]
-                a['progress'] = cids[:2]
                 continue
-            scored = score_targets(a, stem, inv)
-            cross = sorted((v for v in scored.values() if v[1][0] != stem),
-                           key=lambda v: -v[0])
-            same = sorted((v for v in scored.values() if v[1][0] == stem),
-                          key=lambda v: -v[0])
-            picks, subs = [], set()
-            for s, tgt, cid in cross:
-                sub = catalog_all[tgt[0]]['subject']
-                if sub in subs:
-                    continue
-                picks.append((s, tgt, cid)); subs.add(sub)
-                if len(picks) >= 2:
-                    break
-            for s, tgt, cid in cross:
-                if len(picks) >= 3:
-                    break
-                if (s, tgt, cid) not in picks:
-                    picks.append((s, tgt, cid))
-            if same and len(picks) < 3:
-                picks.append(same[0])
-            a['links'] = [{'v': t[0], 'p': t[1], 't': display_title(t[2]),
-                           'c': cmap[cid]['name'] if cid in cmap else '相关主题',
-                           'built': t[0] in built_ids} for _, t, cid in picks[:3]]
-            a['progress'] = cids[:2]
+            pending.append((stem, a))
+    if not pending:
+        _fill_link_n(built)
+        return
+    if _HAS_JIEBA:
+        all_items = [(stem, a) for stem, vol in built.items() for a in vol['articles']]
+        res = tfidf_links(all_items, catalog_all, built_ids)
+        for stem, a in pending:
+            a['links'] = res.get(id(a), [])
+        _fill_link_n(built)
+        return
+    # 未安装 jieba 时回退到旧的概念关键词算法
+    for stem, a in pending:
+        scored = score_targets(a, stem, inv)
+        cross = sorted((v for v in scored.values() if v[1][0] != stem), key=lambda v: -v[0])
+        same = sorted((v for v in scored.values() if v[1][0] == stem), key=lambda v: -v[0])
+        picks, subs = [], set()
+        for s, tgt, cid in cross:
+            sub = catalog_all[tgt[0]]['subject']
+            if sub in subs:
+                continue
+            picks.append((s, tgt, cid)); subs.add(sub)
+            if len(picks) >= 2:
+                break
+        for s, tgt, cid in cross:
+            if len(picks) >= 3:
+                break
+            if (s, tgt, cid) not in picks:
+                picks.append((s, tgt, cid))
+        if same and len(picks) < 3:
+            picks.append(same[0])
+        a['links'] = [{'v': t[0], 'p': t[1], 't': display_title(t[2]),
+                       'c': cmap[cid]['name'] if cid in cmap else '相关主题',
+                       'built': t[0] in built_ids} for _, t, cid in picks[:3]]
+    _fill_link_n(built)
 
 
 def write_js(path, var, obj):

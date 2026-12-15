@@ -91,6 +91,8 @@
   html.site-index .vol.site-nohits { display: none; }
   html.site-index .vol:hover { background: #edf5f1; }
   .vol a { color: var(--site-green); }
+  .links a[href] { color: #1f5f50; }
+  .links div:hover a[href] { color: var(--site-green); text-decoration: underline; }
   .site-empty { font-family: -apple-system, "PingFang SC", sans-serif; font-size: 13px; color: var(--site-mute); padding: 18px 8px; }
   .site-empty[hidden] { display: none; }
 
@@ -148,6 +150,8 @@
     .booktoc a { padding: 7px 0; }
     .figs img { max-width: 100%; }
     .figs figure { margin-bottom: 18px; }
+    .links div { flex-wrap: wrap; gap: 2px 10px; }
+    .links small { white-space: normal; }
     .site-top { right: 14px; bottom: 16px; width: 40px; height: 40px; }
     .site-empty { padding: 16px 4px; }
   }

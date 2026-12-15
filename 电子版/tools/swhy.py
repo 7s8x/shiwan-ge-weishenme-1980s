@@ -62,6 +62,11 @@ def cmd_setup(_):
         subprocess.run(['swiftc', '-O', str(TOOLS / 'ocr.swift'), '-o', str(WORK / 'bin' / 'ocr')], check=True)
     if not (WORK / 'vendor' / 'pypinyin').exists():
         subprocess.run([PY, '-m', 'pip', 'install', '--quiet', '--target', str(WORK / 'vendor'), 'pypinyin'], check=True)
+    if not (WORK / 'vendor' / 'jieba').exists():
+        try:
+            subprocess.run([PY, '-m', 'pip', 'install', '--quiet', '--target', str(WORK / 'vendor'), 'jieba'], check=True)
+        except Exception:
+            print('提示：jieba 未安装，摘要 / 核心概念 / 关联章节将回退到旧版启发式算法')
     m = missing_deps()
     if m:
         print('仍缺少：' + '、'.join(m))
