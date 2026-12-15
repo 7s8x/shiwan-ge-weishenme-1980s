@@ -3,7 +3,7 @@
   'use strict';
   var M = window.SWHY_MANIFEST, C = window.SWHY_CONCEPTS, CAT = window.SWHY_CATALOG;
   var $ = function (id) { return document.getElementById(id); };
-  var state = { v: M.builtIds[0], n: 22, py: 1, size: 1, notes: 1, kids: 0, toc: 1 };
+  var state = { v: M.builtIds[0], n: 22, py: 1, size: 2, notes: 1, kids: 1, toc: 1 };
   var legacyPage = 0;
   var conceptMap = {};
   C.concepts.forEach(function (c) { conceptMap[c.id] = c; });
