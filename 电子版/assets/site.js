@@ -80,6 +80,90 @@
   };
   applyTheme(savedTheme === 'paper' ? 'paper' : 'white');
 
+  /* ADHD 友好阅读：无衬线排版优化 + 视觉引导（段落聚焦 / 阅读尺），与阅读器共用存储键 */
+  var ADHD_KEY = 'swhy-adhd', GUIDE_KEY = 'swhy-adhd-guide';
+  var adhd = { on: false, guide: 'off' };
+  var adhdBtn = null, guideBtn = null, ruler = null;
+  var GUIDE_LABELS = { off: '关', focus: '段落聚焦', ruler: '阅读尺' };
+  try {
+    adhd.on = localStorage.getItem(ADHD_KEY) === '1';
+    var g0 = localStorage.getItem(GUIDE_KEY);
+    adhd.guide = (g0 === 'focus' || g0 === 'ruler') ? g0 : 'off';
+  } catch (e) { /* 隐私模式等 */ }
+  function ensureRuler() {
+    if (ruler) return ruler;
+    ruler = $('div', 'adhd-ruler');
+    ruler.id = 'adhd-ruler';
+    document.body.appendChild(ruler);
+    return ruler;
+  }
+  function sizeRuler() {
+    if (!ruler) return;
+    var b = document.querySelector('.body');
+    var lh = b ? parseFloat(getComputedStyle(b).lineHeight) || 50 : 50;
+    ruler.style.height = Math.round(lh * 1.9) + 'px';
+  }
+  function moveRuler(y) {
+    var el = ensureRuler();
+    var h = el.offsetHeight || 100;
+    el.style.transform = 'translateY(' + Math.max(0, Math.round(y - h / 2)) + 'px)';
+    el.dataset.pos = '1';
+    el.classList.toggle('show', adhd.guide === 'ruler');
+  }
+  function clearFocus() {
+    [].forEach.call(document.querySelectorAll('.adhd-focus'), function (p) {
+      p.classList.remove('adhd-focus');
+    });
+    document.body.classList.remove('adhd-has-focus');
+  }
+  function applyGuide(g) {
+    adhd.guide = (g === 'focus' || g === 'ruler') ? g : 'off';
+    document.documentElement.dataset.adhdGuide = adhd.guide;
+    if (adhd.guide !== 'focus') clearFocus();
+    if (adhd.guide === 'ruler') {
+      var el = ensureRuler();
+      sizeRuler();
+      if (!el.dataset.pos) moveRuler(window.innerHeight * 0.35);
+      el.classList.add('show');
+    } else if (ruler) {
+      ruler.classList.remove('show');
+    }
+    if (guideBtn) {
+      guideBtn.textContent = '视觉引导：' + GUIDE_LABELS[adhd.guide];
+      guideBtn.classList.toggle('on', adhd.guide !== 'off');
+    }
+    try { localStorage.setItem(GUIDE_KEY, adhd.guide); } catch (e) { /* ignore */ }
+  }
+  function applyAdhd(on, keepGuide) {
+    adhd.on = !!on;
+    document.documentElement.dataset.adhd = adhd.on ? '1' : '';
+    if (adhdBtn) {
+      adhdBtn.textContent = 'ADHD 友好' + (adhd.on ? ' ✓' : '');
+      adhdBtn.classList.toggle('on', adhd.on);
+    }
+    if (!keepGuide) {
+      if (!adhd.on) applyGuide('off');
+      else if (adhd.guide === 'off') applyGuide('focus');
+    }
+    if (ruler) sizeRuler();
+    try { localStorage.setItem(ADHD_KEY, adhd.on ? '1' : '0'); } catch (e) { /* ignore */ }
+  }
+  document.addEventListener('pointermove', function (e) {
+    if (adhd.guide === 'ruler') moveRuler(e.clientY);
+  }, { passive: true });
+  document.addEventListener('click', function (e) {
+    if (adhd.guide !== 'focus') return;
+    if (e.target.closest('a') || e.target.closest('.site-bar')) return;
+    var sel = window.getSelection && window.getSelection().toString();
+    if (sel) return;
+    var p = e.target.closest('.body p');
+    if (!p) return;
+    var was = p.classList.contains('adhd-focus');
+    clearFocus();
+    if (!was) { p.classList.add('adhd-focus'); document.body.classList.add('adhd-has-focus'); }
+  });
+  window.addEventListener('resize', function () { if (ruler) sizeRuler(); });
+
   if (isArticle || isBook) {
     if (isArticle) {
       var hrefs = { prev: '', next: '' };
@@ -101,6 +185,33 @@
     }
     actions.appendChild(themeBtn);
     takeCtrl();
+    var adhdWrap = $('div', 'site-more-wrap');
+    var adhdMore = $('button', 'site-more-btn', 'ADHD');
+    adhdMore.title = 'ADHD 友好阅读：排版优化与视觉引导';
+    var adhdMenu = $('div', 'site-more-menu');
+    adhdBtn = $('button', '', 'ADHD 友好');
+    guideBtn = $('button', '', '视觉引导：关');
+    adhdBtn.onclick = function () { applyAdhd(!adhd.on); };
+    guideBtn.onclick = function () {
+      var order = ['off', 'focus', 'ruler'];
+      applyGuide(order[(order.indexOf(adhd.guide) + 1) % 3]);
+    };
+    adhdMenu.appendChild(adhdBtn);
+    adhdMenu.appendChild(guideBtn);
+    adhdWrap.appendChild(adhdMore);
+    adhdWrap.appendChild(adhdMenu);
+    actions.appendChild(adhdWrap);
+    adhdMore.onclick = function (e) {
+      e.stopPropagation();
+      adhdMenu.classList.toggle('open');
+    };
+    adhdMenu.addEventListener('click', function (e) {
+      if (e.target.closest('button')) adhdMenu.classList.remove('open');
+    });
+    document.addEventListener('click', function () { adhdMenu.classList.remove('open'); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') adhdMenu.classList.remove('open'); });
+    applyAdhd(adhd.on, true);
+    applyGuide(adhd.guide);
   }
 
   if (isIndex) {
