@@ -7,7 +7,7 @@
   --kids:#fff8f2; --kids-line:#f6e2cf; --kids-chip:#fdebdc;
   --kai:"Kaiti SC","STKaiti","KaiTi","楷体","Songti SC","Noto Serif CJK SC",serif;
   --ui:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
-  --body-size:26px;
+  --body-size:28px;
 }
 /* 纸色阅读主题（屏幕限定；打印走 #print-area 不受影响） */
 @media screen{
@@ -118,21 +118,21 @@ button{font-family:inherit;cursor:pointer}
 .kids-card{background:var(--kids);border:1px solid var(--kids-line);border-left:4px solid #e08b45;border-radius:4px;padding:14px 18px;margin-bottom:18px;font-size:13px;line-height:1.8;color:#6b4c31}
 .kids-card b{color:#9a5720}
 .rare{display:inline-block;background:var(--kids-chip);border-radius:3px;padding:0 6px;margin:0 3px;font-family:var(--kai);font-size:15px;color:#a25d20}
-.article-title{font-family:var(--kai);font-size:23px;font-weight:600;color:#2b332e;line-height:1.6;margin:26px 0 24px;letter-spacing:.05em;text-align:center}
+.article-title{font-family:var(--kai);font-size:26px;font-weight:600;color:#2b332e;line-height:1.6;margin:28px 0 26px;letter-spacing:.05em;text-align:center}
 @keyframes swhy-in{from{opacity:.3}to{opacity:1}}
 #paper.fade{animation:swhy-in .22s ease}
-.content{font-family:var(--kai);font-size:var(--body-size);line-height:1.9;color:var(--content);letter-spacing:.03em;text-align:justify}
-.content.size2{--body-size:30px}
-.content.kids{--body-size:29px;line-height:2.1}
-.content p{margin:0 0 .85em;text-indent:2em}
+.content{font-family:var(--kai);font-size:var(--body-size);line-height:2.0;color:var(--content);letter-spacing:.04em;text-align:justify}
+.content.size2{--body-size:32px}
+.content.kids{--body-size:32px;line-height:2.1}
+.content p{margin:0 0 .9em;text-indent:2em}
 .art-head{font-family:var(--ui);font-size:19px;font-weight:600;color:var(--green-d);text-align:center;margin:1.1em 0 .8em;line-height:1.6}
 .art-head small{display:block;font-size:11px;color:var(--muted);font-weight:400;margin-top:4px}
 .author{text-align:right;font-size:.62em;color:#6a7470;margin:.6em 0 0}
 ruby{ruby-position:over;-webkit-ruby-position:before}
-rt{font-family:"PingFang SC",var(--ui);font-size:.46em;color:#2b6f9c;letter-spacing:0;font-weight:400;transform:translateY(2px)}
+rt{font-family:"PingFang SC",var(--ui);font-size:.48em;color:#2b6f9c;letter-spacing:0;font-weight:400;transform:translateY(2px)}
 /* 拼音模式不用两端对齐：ruby 是原子行内盒，justify 在各引擎里拉伸方式不一致 */
-.content.pinyin{line-height:2.35;letter-spacing:.09em;text-align:left}
-.content.pinyin p{margin-bottom:.72em}
+.content.pinyin{line-height:2.5;letter-spacing:.11em;text-align:left}
+.content.pinyin p{margin-bottom:.85em}
 .content.pinyin ruby{ruby-align:center}
 .illus{margin-top:30px;padding-top:18px;border-top:1px solid var(--line)}
 .illus-head{font-family:var(--ui);font-size:13px;color:var(--muted);margin-bottom:14px;display:flex;justify-content:space-between}
@@ -170,8 +170,8 @@ rt{font-family:"PingFang SC",var(--ui);font-size:.46em;color:#2b6f9c;letter-spac
   .main{padding:12px 10px 30px}
   .paper{padding:18px 20px 30px}
   .page-head{padding:8px 0;margin:-8px 0 0}
-  :root{--body-size:22px}
-  .content.size2{--body-size:26px}
+  :root{--body-size:24px}
+  .content.size2{--body-size:28px}
 }
 @media (max-width:640px){
   .topbar{gap:4px;padding:0 8px;overflow:visible}
@@ -193,7 +193,7 @@ rt{font-family:"PingFang SC",var(--ui);font-size:.46em;color:#2b6f9c;letter-spac
   .pgnum{padding:4px 6px}
   .pgnum input{width:26px}
   .rule{margin:12px 0 16px}
-  .article-title{font-size:20px;margin:18px 0 16px}
+  .article-title{font-size:22px;margin:18px 0 16px}
   .note-card{padding:12px 14px}
   .illus-grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
   .bottom-nav{gap:6px;margin-top:12px}
