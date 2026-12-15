@@ -138,6 +138,14 @@ CTRL = """
 </script>
 """
 
+VIEWPORT = '<meta name="viewport" content="width=device-width,initial-scale=1">'
+
+
+def site_assets(up):
+    """在线阅读增强层（仅屏幕生效，打印 / 合订本 PDF 版式不变）；up 为本页到 电子版/ 的前缀。"""
+    return (f'<link rel="stylesheet" href="{up}assets/site.css">'
+            f'<script defer src="{up}assets/site.js"></script>')
+
 
 def article_html(art, cat, concepts, subj, illus, total, stamp, nav, img_prefix):
     """单篇内容：正文与插图在前，知识导读、当代科学进展在后。"""
@@ -205,7 +213,7 @@ def page(art, cat, concepts, subj, illus, total, stamp, nav):
     return ('<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8">'
             f'<meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>{esc(art["title"])} · {esc(cat["name"])}</title>'
-            f'<link rel="icon" href="data:,"><style>{CSS}</style></head>'
+            f'<link rel="icon" href="data:,"><style>{CSS}</style>' + site_assets('../../') + '</head>'
             '<body class="pinyin-on">' + CTRL +
             f'<div class="top"><span>十万个为什么 · {esc(cat["name"])} · 第 {art["n"]} 篇</span>'
             f'<span>印刷页 {art["page"]}</span></div>' +
@@ -223,7 +231,7 @@ def book_html(key, arts, cat, concepts, subj, illus, stamp):
     return ('<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8">'
             f'<meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>《{esc(cat["name"])}》· 全书审阅版</title>'
-            f'<link rel="icon" href="data:,"><style>{CSS}</style></head>'
+            f'<link rel="icon" href="data:,"><style>{CSS}</style>' + site_assets('../../') + '</head>'
             '<body class="pinyin-on">' + CTRL +
             f'<div class="top"><span>十万个为什么 · 《{esc(cat["name"])}》审阅版</span>'
             f'<span>{len(arts)} 篇 · 默认带拼音 · 版本 {esc(stamp)}</span></div>'
@@ -283,8 +291,8 @@ def main():
         if next_v:
             nav.append(f'<a href="../{B.vol_key(next_v)}/index.html">《{esc(cat[next_v]["name"])}》→</a>')
         vol_html[key] = (
-            '<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8">' +
-            f'<title>{esc(c["name"])} · 目录</title><style>{CSS}</style></head>' +
+            '<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8">' + VIEWPORT +
+            f'<title>{esc(c["name"])} · 目录</title><style>{CSS}</style>' + site_assets('../../') + '</head>' +
             f'<body><div class="top"><span>十万个为什么 · 《{esc(c["name"])}》</span>' +
             f'<span>{len(c["entries"])} 篇 · {"已电子化" if online else "目录已索引，正文待电子化"}</span></div>' +
             f'<h1>《{esc(c["name"])}》</h1><div class="navbar">{"".join(nav)}</div>' +
@@ -332,8 +340,8 @@ def main():
                          f'<small>印刷页 {p}</small></div>')
         sections.append(head + '<div class="toc">' + ''.join(items) + '</div>')
     (OUT / 'index.html').write_text(
-        '<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8">' +
-        '<title>十万个为什么 · 全书总目录</title><style>' + CSS + '</style></head>' +
+        '<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8">' + VIEWPORT +
+        '<title>十万个为什么 · 全书总目录</title><style>' + CSS + '</style>' + site_assets('../') + '</head>' +
         '<body><div class="top"><span>十万个为什么 · 全书总目录（14 册）</span>' +
         f'<span>版本 {esc(man.get("stamp", ""))}</span></div>' +
         f'<h1>十万个为什么 · 全书总目录</h1>' +
@@ -357,8 +365,8 @@ def main():
                     f'<small>{len(load_js(APP / "data" / "vols" / (B.vol_key(s) + ".js"))["articles"])} 篇</small></div>'
                     for s in man['builtIds'])
     (books / 'index.html').write_text(
-        '<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8">' +
-        '<title>十万个为什么 · 分册审阅版</title><style>' + CSS + '</style></head>' +
+        '<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8">' + VIEWPORT +
+        '<title>十万个为什么 · 分册审阅版</title><style>' + CSS + '</style>' + site_assets('../../') + '</head>' +
         '<body><div class="top"><span>十万个为什么 · 分册审阅版</span>' +
         f'<span>{nbooks} 册 · 版本 {esc(man.get("stamp", ""))}</span></div>' +
         '<h1>分册审阅版</h1>' +
