@@ -140,3 +140,6 @@ playground.xcworkspace
 
 ### 本项目：流水线中间产物（可由 tools/ 重建，不入库）
 电子版/.work/
+### 本项目：体积较大的导出成品（本地生成，不入库、不发布）
+电子版/export/books/12-15 PDF /
+电子版/export/books/12-15 EPUB/
