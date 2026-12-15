@@ -308,10 +308,16 @@ def topics_of(title, body, concepts):
     return [cid for cid, _ in scored.most_common(4) if scored[cid] >= 4]
 
 
+PY_FIX = {'萎': 'wěi'}  # pypinyin 把「萎」误读成 wēi，原书注音为 wěi
+# 个别篇的署名被同页插图标注抢占（原页署名为张德颐）
+AUTHOR_FIX = {('《十万个为什么》植物_1', 3): '张德颐'}
+
+
 def syllables(s):
     out = []
     for run in CJK_RUN.findall(s):
-        out.extend(x[0] for x in pinyin(run, style=Style.TONE, heteronym=False))
+        for ch, py in zip(run, pinyin(run, style=Style.TONE, heteronym=False)):
+            out.append(PY_FIX.get(ch, py[0]))
     return ' '.join(out)
 
 
@@ -897,7 +903,7 @@ def build_volume(stem, meta, catalog_all, concepts, subj_notes, common):
             'easy': ratio <= 0.03, 'ratio': round(ratio, 4),
             'chars': len(text), 'text': text,
             'paras': paras, 'py': [syllables(s) for s in paras],
-            'author': authors[-1] if authors else '',
+            'author': AUTHOR_FIX.get((stem, i + 1), authors[-1] if authors else ''),
             'annLinks': ann.get('links'),
             'anchors': para_anchors(paras, sm, core),
             'notes': [x for x in notes.get(str(i + 1), []) if x.get('status') == 'approved'],
