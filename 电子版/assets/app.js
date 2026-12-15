@@ -56,6 +56,19 @@
     });
     document.body.classList.remove('adhd-has-focus');
   }
+  function autoFocus() {
+    var ps = $('content') ? $('content').querySelectorAll('p') : [];
+    if (!ps.length) return;
+    var pick = null, vh = window.innerHeight || 800;
+    for (var i = 0; i < ps.length; i++) {
+      var r = ps[i].getBoundingClientRect();
+      if (r.bottom > 90 && r.top < vh - 90) { pick = ps[i]; break; }
+    }
+    if (!pick) pick = ps[0];
+    clearFocus();
+    pick.classList.add('adhd-focus');
+    document.body.classList.add('adhd-has-focus');
+  }
   function applyGuide(g) {
     adhd.guide = (g === 'focus' || g === 'ruler') ? g : 'off';
     document.documentElement.dataset.adhdGuide = adhd.guide;
@@ -68,6 +81,7 @@
     } else if (ruler) {
       ruler.classList.remove('show');
     }
+    if (adhd.guide === 'focus' && !document.querySelector('.adhd-focus')) autoFocus();
     if (guideBtn) {
       guideBtn.textContent = '视觉引导：' + GUIDE_LABELS[adhd.guide];
       guideBtn.className = 'tool' + (adhd.guide !== 'off' ? ' on' : '');
@@ -83,10 +97,13 @@
       adhdBtn.className = 'tool' + (adhd.on ? ' on' : '');
       adhdBtn.title = adhd.on ? '已开启：无衬线字体、更宽行距字距、更窄版心' : '开启 ADHD 友好排版与视觉引导';
     }
+    var more = $('btn-more');
+    if (more) more.classList.toggle('has-on', adhd.on);
     if (!keepGuide) {
       if (!adhd.on) applyGuide('off');
       else if (adhd.guide === 'off') applyGuide('focus');
     }
+    if (adhd.on && adhd.guide === 'focus' && !document.querySelector('.adhd-focus')) autoFocus();
     if (ruler) sizeRuler();
     try { localStorage.setItem(ADHD_KEY, adhd.on ? '1' : '0'); } catch (e) { /* ignore */ }
   }
@@ -392,6 +409,7 @@
     });
     var paper = $('paper');
     paper.classList.remove('fade'); void paper.offsetWidth; paper.classList.add('fade');
+    if (adhd.guide === 'focus') autoFocus();
   }
   function go(n) {
     var d = volCache[state.v]; if (!d) return;
@@ -526,7 +544,7 @@
     adhdBtn.id = 'btn-adhd';
     adhdBtn.onclick = function () {
       applyAdhd(!adhd.on);
-      toast(adhd.on ? 'ADHD 友好已开启：点任意一段可聚焦，可在「视觉引导」切换阅读尺' : '已关闭 ADHD 友好');
+      toast(adhd.on ? 'ADHD 友好已开启：无衬线大字、窄栏宽行距，当前段落已聚焦' : '已关闭 ADHD 友好');
     };
     guideBtn = document.createElement('button');
     guideBtn.className = 'tool';

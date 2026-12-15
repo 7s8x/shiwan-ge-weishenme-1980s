@@ -159,6 +159,16 @@
   /* ---------- ADHD 友好阅读：排版优化 + 视觉引导 ---------- */
   .site-more-wrap { position: relative; display: flex; align-items: center; }
   .site-more-btn::after { content: " ▾"; font-size: 10px; opacity: .55; }
+  .site-more-btn.on { background: var(--site-green); color: #fff; }
+  .site-more-btn.on:hover { background: var(--site-green); color: #fff; }
+  .site-toast {
+    position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%) translateY(8px);
+    background: rgba(24, 40, 34, .92); color: #fff; font-size: 13px; line-height: 1.5;
+    padding: 9px 16px; border-radius: 8px; z-index: 60; opacity: 0; pointer-events: none;
+    transition: opacity .2s ease, transform .2s ease; max-width: 88vw; text-align: center;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  .site-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   .site-more-menu {
     display: none; position: absolute; top: calc(100% + 8px); right: 0; z-index: 46; min-width: 172px;
     background: var(--site-btn); border: 1px solid var(--site-btn-line); border-radius: 8px; padding: 6px;
@@ -176,17 +186,20 @@
   html.site-on[data-adhd="1"] body .body,
   html.site-on[data-adhd="1"] h1 {
     font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+    color: #18201d;
   }
-  html.site-on[data-adhd="1"] body .body { line-height: 2.15; letter-spacing: .04em; text-align: left; }
-  html.site-on[data-adhd="1"] body.pinyin-on .body { line-height: 2.75; letter-spacing: .1em; text-align: left; }
-  html.site-on[data-adhd="1"] body .body p { margin-bottom: 1.05em; }
-  html.site-on[data-adhd="1"] body { max-width: 720px; }
+  html.site-on[data-adhd="1"] body .body { font-size: 26px; line-height: 2.3; letter-spacing: .06em; text-align: left; }
+  html.site-on[data-adhd="1"] body.pinyin-on .body { line-height: 2.9; letter-spacing: .14em; text-align: left; }
+  html.site-on[data-adhd="1"] body .body p { margin-bottom: 1.25em; }
+  html.site-on[data-adhd="1"] body { max-width: 660px; }
+  html.site-on[data-adhd="1"] h1 { font-size: 28px; }
+  html.site-on[data-adhd="1"] .body rt { opacity: .82; }
   html.site-on[data-adhd-guide="focus"] .body p {
     cursor: pointer; border-radius: 6px; transition: opacity .18s ease, background-color .18s ease;
   }
-  html.site-on[data-adhd-guide="focus"] body.adhd-has-focus .body p:not(.adhd-focus) { opacity: .25; }
+  html.site-on[data-adhd-guide="focus"] body.adhd-has-focus .body p:not(.adhd-focus) { opacity: .22; }
   html.site-on[data-adhd-guide="focus"] .body p.adhd-focus {
-    background: rgba(255, 221, 87, .28); box-shadow: 0 0 0 10px rgba(255, 221, 87, .28);
+    background: rgba(255, 224, 92, .34); box-shadow: 0 0 0 12px rgba(255, 224, 92, .34);
   }
   .adhd-ruler {
     position: fixed; left: 0; right: 0; top: 0; height: 120px; z-index: 4; pointer-events: none; opacity: 0;
@@ -202,9 +215,13 @@
   @media (max-width: 640px) {
     .site-more-menu { right: 0; min-width: 170px; }
     .site-more-menu button { min-height: 44px; padding: 10px 12px; font-size: 14px; }
+    html.site-on[data-adhd="1"] body .body { font-size: 26px; line-height: 2.3; letter-spacing: .06em; }
+    html.site-on[data-adhd="1"] body.pinyin-on .body { line-height: 2.85; letter-spacing: .135em; }
+    html.site-on[data-adhd="1"] body .body p { margin-bottom: 1.2em; }
+    html.site-on[data-adhd="1"] h1 { font-size: 26px; }
   }
 }
 
 @media print {
-  .site-bar, .site-progress, .site-top, .site-ctrl, .site-empty, .adhd-ruler, .site-more-wrap { display: none !important; }
+  .site-bar, .site-progress, .site-top, .site-ctrl, .site-empty, .adhd-ruler, .site-more-wrap, .site-toast { display: none !important; }
 }

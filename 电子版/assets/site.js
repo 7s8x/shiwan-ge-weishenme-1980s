@@ -83,13 +83,21 @@
   /* ADHD 友好阅读：无衬线排版优化 + 视觉引导（段落聚焦 / 阅读尺），与阅读器共用存储键 */
   var ADHD_KEY = 'swhy-adhd', GUIDE_KEY = 'swhy-adhd-guide';
   var adhd = { on: false, guide: 'off' };
-  var adhdBtn = null, guideBtn = null, ruler = null;
+  var adhdBtn = null, guideBtn = null, ruler = null, adhdMoreBtn = null, toastTimer = null;
   var GUIDE_LABELS = { off: '关', focus: '段落聚焦', ruler: '阅读尺' };
   try {
     adhd.on = localStorage.getItem(ADHD_KEY) === '1';
     var g0 = localStorage.getItem(GUIDE_KEY);
     adhd.guide = (g0 === 'focus' || g0 === 'ruler') ? g0 : 'off';
   } catch (e) { /* 隐私模式等 */ }
+  function siteToast(msg) {
+    var t = document.querySelector('.site-toast');
+    if (!t) { t = $('div', 'site-toast'); document.body.appendChild(t); }
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2800);
+  }
   function ensureRuler() {
     if (ruler) return ruler;
     ruler = $('div', 'adhd-ruler');
@@ -116,6 +124,19 @@
     });
     document.body.classList.remove('adhd-has-focus');
   }
+  function autoFocus() {
+    var ps = document.querySelectorAll('.body p');
+    if (!ps.length) return;
+    var pick = null, vh = window.innerHeight || 800;
+    for (var i = 0; i < ps.length; i++) {
+      var r = ps[i].getBoundingClientRect();
+      if (r.bottom > 90 && r.top < vh - 90) { pick = ps[i]; break; }
+    }
+    if (!pick) pick = ps[0];
+    clearFocus();
+    pick.classList.add('adhd-focus');
+    document.body.classList.add('adhd-has-focus');
+  }
   function applyGuide(g) {
     adhd.guide = (g === 'focus' || g === 'ruler') ? g : 'off';
     document.documentElement.dataset.adhdGuide = adhd.guide;
@@ -128,6 +149,7 @@
     } else if (ruler) {
       ruler.classList.remove('show');
     }
+    if (adhd.guide === 'focus' && !document.querySelector('.adhd-focus')) autoFocus();
     if (guideBtn) {
       guideBtn.textContent = '视觉引导：' + GUIDE_LABELS[adhd.guide];
       guideBtn.classList.toggle('on', adhd.guide !== 'off');
@@ -141,10 +163,12 @@
       adhdBtn.textContent = 'ADHD 友好' + (adhd.on ? ' ✓' : '');
       adhdBtn.classList.toggle('on', adhd.on);
     }
+    if (adhdMoreBtn) adhdMoreBtn.classList.toggle('on', adhd.on);
     if (!keepGuide) {
       if (!adhd.on) applyGuide('off');
       else if (adhd.guide === 'off') applyGuide('focus');
     }
+    if (adhd.on && adhd.guide === 'focus' && !document.querySelector('.adhd-focus')) autoFocus();
     if (ruler) sizeRuler();
     try { localStorage.setItem(ADHD_KEY, adhd.on ? '1' : '0'); } catch (e) { /* ignore */ }
   }
@@ -186,15 +210,22 @@
     actions.appendChild(themeBtn);
     takeCtrl();
     var adhdWrap = $('div', 'site-more-wrap');
-    var adhdMore = $('button', 'site-more-btn', 'ADHD');
-    adhdMore.title = 'ADHD 友好阅读：排版优化与视觉引导';
+    adhdMoreBtn = $('button', 'site-more-btn', 'ADHD');
+    adhdMoreBtn.title = 'ADHD 友好阅读：排版优化与视觉引导';
+    var adhdMore = adhdMoreBtn;
     var adhdMenu = $('div', 'site-more-menu');
     adhdBtn = $('button', '', 'ADHD 友好');
     guideBtn = $('button', '', '视觉引导：关');
-    adhdBtn.onclick = function () { applyAdhd(!adhd.on); };
+    adhdBtn.onclick = function () {
+      applyAdhd(!adhd.on);
+      siteToast(adhd.on ? 'ADHD 友好已开启：无衬线大字、窄栏宽行距，当前段落已聚焦' : '已关闭 ADHD 友好');
+    };
     guideBtn.onclick = function () {
       var order = ['off', 'focus', 'ruler'];
       applyGuide(order[(order.indexOf(adhd.guide) + 1) % 3]);
+      if (adhd.guide === 'focus') siteToast('视觉引导：段落聚焦（点任意一段，其余变淡）');
+      else if (adhd.guide === 'ruler') siteToast('视觉引导：阅读尺（移动鼠标或手指跟随）');
+      else siteToast('视觉引导已关闭');
     };
     adhdMenu.appendChild(adhdBtn);
     adhdMenu.appendChild(guideBtn);

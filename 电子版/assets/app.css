@@ -200,21 +200,35 @@ rt{font-family:"PingFang SC",var(--ui);font-size:.48em;color:#2b6f9c;letter-spac
   .bottom-nav button{padding:9px 12px;font-size:12.5px}
   #toast{max-width:86vw;bottom:20px}
 }
-/* ---------- ADHD 友好阅读：排版优化 + 视觉引导 ---------- */
+@media screen{
+/* ---------- ADHD 友好阅读：明显更疏朗的无衬线窄栏版式 + 视觉引导 ---------- */
 html[data-adhd="1"]{
   --kai:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","PingFang TC",system-ui,sans-serif;
+  --content:#18201d;
+  --body-size:32px;
 }
-html[data-adhd="1"] .content{line-height:2.15;letter-spacing:.04em;text-align:left}
-html[data-adhd="1"] .content.pinyin{line-height:2.5;letter-spacing:.1em}
-html[data-adhd="1"] .content p{margin-bottom:1.05em}
-html[data-adhd="1"] .paper{max-width:860px}
+html[data-adhd="1"] .content{line-height:2.3;letter-spacing:.06em;text-align:left}
+html[data-adhd="1"] .content.pinyin{line-height:2.85;letter-spacing:.14em}
+html[data-adhd="1"] .content p{margin-bottom:1.25em}
+html[data-adhd="1"] .content rt{opacity:.82}
+html[data-adhd="1"] .paper{max-width:780px}
+html[data-adhd="1"] .article-title{font-size:28px}
+#btn-more.has-on{color:var(--green);font-weight:600}
+#btn-more.has-on::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--green);margin-right:4px;vertical-align:1px}
 html[data-adhd-guide="focus"] .content p{cursor:pointer;border-radius:6px;transition:opacity .18s ease,background-color .18s ease}
-html[data-adhd-guide="focus"] body.adhd-has-focus .content p:not(.adhd-focus){opacity:.25}
-html[data-adhd-guide="focus"] .content p.adhd-focus{background:rgba(255,221,87,.28);box-shadow:0 0 0 10px rgba(255,221,87,.28)}
+html[data-adhd-guide="focus"] body.adhd-has-focus .content p:not(.adhd-focus){opacity:.22}
+html[data-adhd-guide="focus"] .content p.adhd-focus{background:rgba(255,224,92,.34);box-shadow:0 0 0 12px rgba(255,224,92,.34)}
+@media (max-width:900px){
+  html[data-adhd="1"]{--body-size:28px}
+  html[data-adhd="1"] .content.size2,html[data-adhd="1"] .content.kids{--body-size:28px}
+  html[data-adhd="1"] .paper{padding:18px 18px 30px;max-width:none}
+  html[data-adhd="1"] .article-title{font-size:24px}
+}
 .adhd-ruler{position:fixed;left:0;right:0;top:0;height:120px;z-index:4;pointer-events:none;opacity:0;
   background:rgba(255,221,87,.2);border-top:2px solid rgba(224,168,36,.55);border-bottom:2px solid rgba(224,168,36,.55);
   box-shadow:0 0 0 100vmax rgba(18,24,22,.28);transition:opacity .15s ease;will-change:transform}
 .adhd-ruler.show{opacity:1}
+}
 
 @media print{
   body{overflow:visible;background:#fff}
