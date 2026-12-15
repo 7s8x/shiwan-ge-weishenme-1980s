@@ -61,9 +61,9 @@
   h1 { font-family: var(--kai); letter-spacing: .05em; font-size: 26px; font-weight: 600; color: #2b332e; }
 
   /* 正文排版：常规与逐字拼音分别设定字距、行距、段距 */
-  html.site-on body .body { font-size: 20px; line-height: 1.95; letter-spacing: .02em; }
+  html.site-on body .body { font-size: 20px; line-height: 1.95; letter-spacing: .03em; }
   html.site-on body .body p { margin-bottom: .8em; }
-  html.site-on body.pinyin-on .body { line-height: 2.45; letter-spacing: .055em; text-align: left; }
+  html.site-on body.pinyin-on .body { line-height: 2.45; letter-spacing: .09em; text-align: left; }
   html.site-on body.pinyin-on .body p { margin-bottom: .7em; }
   rt { font-size: .5em; }
 
