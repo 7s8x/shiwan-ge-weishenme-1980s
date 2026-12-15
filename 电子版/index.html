@@ -21,10 +21,10 @@
 <body>
 <div id="app">
   <header class="topbar">
-    <div class="brand">
+    <a class="brand" href="../index.html" title="返回首页">
       <svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5C9.4 3.9 6.2 3.4 3 3.8v14.6c3.2-.4 6.4.1 9 1.7 2.6-1.6 5.8-2.1 9-1.7V3.8c-3.2-.4-6.4.1-9 1.7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 5.5v14.6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
       <span>十万个为什么</span>
-    </div>
+    </a>
     <span class="sep"></span>
     <select class="vol-select" id="vol-select" title="切换册"></select>
     <span class="vol-name" id="vol-name">动物（上）</span>
@@ -45,7 +45,7 @@
       <div class="side-search">
         <input id="search" type="search" placeholder="搜索本篇题目和全文" autocomplete="off">
       </div>
-      <div class="toc-head"><span id="toc-count">— 篇</span><a href="export/index.html" target="_blank">全书目录 ↗</a></div>
+      <div class="toc-head"><span id="toc-count">— 篇</span><span class="toc-links"><a href="../index.html">首页</a><a href="export/index.html" target="_blank">全书目录 ↗</a></span></div>
       <div class="toc-list" id="toc-list"></div>
       <div class="side-foot" id="side-foot">文本由扫描件识别生成 · 可对照原页</div>
     </aside>

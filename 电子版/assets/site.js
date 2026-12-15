@@ -33,8 +33,9 @@
 
   /* 顶栏 */
   var bar = $('div', 'site-bar');
-  var homeA = $('a', 'site-home', '十万个为什么');
+  var homeA = $('a', 'site-home', '首页');
   homeA.href = home;
+  homeA.title = '返回首页';
   var crumb = $('span', 'site-crumb');
   var topMeta = document.querySelector('.top span');
   crumb.textContent = topMeta ? topMeta.textContent.trim() : document.title;
