@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>十万个为什么 · 电子版</title>
+<link rel="icon" href="data:,">
+<script>
+  // 本地静态站点：给数据脚本加版本号，避免改完数据仍看到浏览器缓存的旧文件
+  window.SWHY_VOL = {};
+  window.SWHY_VER = String(Date.now());  // file:// 也支持带查询参数的脚本，实测可用
+  (function () {
+    var v = window.SWHY_VER ? '?v=' + window.SWHY_VER : '';
+    document.write('<link rel="stylesheet" href="assets/app.css' + v + '">');
+    ['data/manifest.js', 'data/concepts.js', 'data/catalog.js', 'data/illus.js', 'assets/app.js'].forEach(function (s) {
+      document.write('<script src="' + s + v + '"><\/script>');
+    });
+  })();
+</script>
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5C9.4 3.9 6.2 3.4 3 3.8v14.6c3.2-.4 6.4.1 9 1.7 2.6-1.6 5.8-2.1 9-1.7V3.8c-3.2-.4-6.4.1-9 1.7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 5.5v14.6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+      <span>十万个为什么</span>
+    </div>
+    <span class="sep"></span>
+    <select class="vol-select" id="vol-select" title="切换册"></select>
+    <span class="vol-name" id="vol-name">动物（上）</span>
+    <button class="tool toc-toggle" id="btn-toc" title="显示/隐藏目录"><span class="hamb">☰</span> 目录</button>
+    <div class="tools">
+      <button class="tool" id="btn-pinyin" title="为正文逐字标注汉语拼音">拼音</button>
+      <button class="tool size-btn active" data-size="1" title="标准字号">小</button>
+      <button class="tool size-btn" data-size="2" title="大字号">大</button>
+      <button class="tool primary" id="btn-notes" title="知识导读、科学进展与延伸阅读分层">注记分层</button>
+      <button class="tool" id="btn-kids" title="低龄友好阅读模式">少儿版</button>
+      <button class="tool" id="btn-print" title="打印当前篇目">打印本篇</button>
+      <button class="tool" id="btn-share" title="复制当前页链接">分享</button>
+    </div>
+  </header>
+
+  <div class="layout" id="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="side-search">
+        <input id="search" type="search" placeholder="搜索本篇题目和全文" autocomplete="off">
+      </div>
+      <div class="toc-head"><span id="toc-count">— 篇</span><a href="export/index.html" target="_blank">全书目录 ↗</a></div>
+      <div class="toc-list" id="toc-list"></div>
+      <div class="side-foot" id="side-foot">文本由扫描件识别生成 · 可对照原页</div>
+    </aside>
+
+    <main class="main" id="main">
+      <div class="paper" id="paper">
+        <div class="page-head">
+          <div class="page-title" id="page-title">—</div>
+          <div class="pager">
+            <button id="btn-prev" class="pgbtn">上一篇</button>
+            <span class="pgnum"><input id="page-no" type="text" inputmode="numeric" value="1"><span id="page-total"> / 141</span></span>
+            <button id="btn-next" class="pgbtn">下一篇</button>
+          </div>
+        </div>
+        <div class="rule"></div>
+        <h1 id="article-title" class="article-title"></h1>
+        <article id="content" class="content"></article>
+        <section id="illus" class="illus"></section>
+        <div id="notes"></div>
+        <div class="page-foot" id="page-foot"></div>
+      </div>
+      <div class="bottom-nav">
+        <button id="btn-prev2">← 上一篇</button>
+        <span id="bottom-label"></span>
+        <button id="btn-next2">下一篇 →</button>
+      </div>
+    </main>
+  </div>
+  <div id="print-area"></div>
+  <div id="toast"></div>
+</div>
+</body>
+</html>

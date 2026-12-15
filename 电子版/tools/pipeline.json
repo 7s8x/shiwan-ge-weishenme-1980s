@@ -1,0 +1,107 @@
+{
+  "volumes": [
+    "动物_1",
+    "动物_2",
+    "化学_1",
+    "化学_2",
+    "医学_1",
+    "医学_2",
+    "地学_1",
+    "天文_1",
+    "数学_1",
+    "植物_1",
+    "植物_2",
+    "气象_1",
+    "物理_1",
+    "物理_2"
+  ],
+  "skip_kinds": [
+    "annotate"
+  ],
+  "min_dpi": 200,
+  "gates": {
+    "toc_pages_per_article_max": 4.0,
+    "toc_pages_per_article_min": 1.0,
+    "toc_max_gap_pages": 14,
+    "offset_ratio_min": 0.8,
+    "anchor_hit_ratio_min": 0.85,
+    "anchor_offpage_ratio_max": 0.03,
+    "title_fragment_max": 0,
+    "empty_articles_max": 0,
+    "bad_start_max": 0,
+    "bad_end_ratio_max": 0.12,
+    "short_para_ratio_max": 0.2,
+    "pinyin_misaligned_max": 0,
+    "proof_stale_max": 0
+  },
+  "proof": {
+    "keep_variants": [
+      [
+        "象",
+        "像"
+      ],
+      [
+        "粘",
+        "黏"
+      ],
+      [
+        "那末",
+        "那么"
+      ],
+      [
+        "甚么",
+        "什么"
+      ],
+      [
+        "份",
+        "分"
+      ],
+      [
+        "澈",
+        "彻"
+      ],
+      [
+        "纪录",
+        "记录"
+      ],
+      [
+        "成份",
+        "成分"
+      ],
+      [
+        "身分",
+        "身份"
+      ],
+      [
+        "含义",
+        "涵义"
+      ],
+      [
+        "哪",
+        "那"
+      ],
+      [
+        "做",
+        "作"
+      ],
+      [
+        "象征",
+        "像征"
+      ],
+      [
+        "好象",
+        "好像"
+      ],
+      [
+        "就象",
+        "就像"
+      ],
+      [
+        "象是",
+        "像是"
+      ]
+    ],
+    "max_edits_per_100_chars": 2.0,
+    "min_edits_cap": 6
+  }
+}

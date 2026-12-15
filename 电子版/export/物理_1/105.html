@@ -1,0 +1,118 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>为什么用超声波能侦察海底、检查零件和诊断疾病？ · 物理（上）</title><link rel="icon" href="data:,"><style>
+@page { size: A4; margin: 18mm 16mm 16mm; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0 auto; max-width: 860px; padding: 30px 36px 60px;
+  font-family: "Kaiti SC","STKaiti","KaiTi","楷体",serif; color: #20262a; background: #fff; }
+.top { font-family: -apple-system,"PingFang SC",sans-serif; font-size: 12px; color: #7d8b88;
+  display: flex; justify-content: space-between; border-bottom: 1px solid #e3e9e6; padding-bottom: 10px; }
+h1 { font-family: -apple-system,"PingFang SC",sans-serif; font-size: 24px; font-weight: 600;
+  text-align: center; margin: 30px 0 26px; line-height: 1.6; }
+.card { font-family: -apple-system,"PingFang SC",sans-serif; background: #f7fbf9; border: 1px solid #e2efe9;
+  border-left: 4px solid #0f7a60; border-radius: 4px; padding: 14px 18px; margin: 0 0 18px; font-size: 13px; line-height: 1.8; }
+.card h2 { font-size: 13px; color: #0b604c; margin: 0 0 8px; display: flex; justify-content: space-between; }
+.badge { background: #e2f2ea; color: #0b604c; border-radius: 3px; padding: 2px 8px; font-size: 11px; }
+.tag { display: inline-block; background: #eaf3f0; color: #357266; border-radius: 3px; padding: 1px 8px; margin: 0 4px 4px 0; font-size: 11.5px; }
+.links { border-top: 1px solid #e4eee9; margin-top: 10px; padding-top: 8px; }
+.links div { display: flex; justify-content: space-between; gap: 10px; padding: 4px 0; }
+.links small { color: #8b9995; white-space: nowrap; }
+.prog { font-family: -apple-system,"PingFang SC",sans-serif; background: #fbfaf6; border: 1px solid #efe9d9;
+  border-left: 4px solid #c9a227; border-radius: 4px; padding: 14px 18px; margin: 0 0 22px; font-size: 12.5px; }
+.prog h2 { font-size: 13px; color: #8a6c17; margin: 0 0 8px; }
+.prog p { margin: 6px 0; line-height: 1.8; }
+.prog .yr { background: #f5eccf; color: #8a6c17; border-radius: 3px; padding: 1px 7px; font-size: 11px; margin-right: 6px; }
+.prog .src { color: #a09a83; font-size: 11px; }
+.body { font-size: 19px; line-height: 2.0; text-align: justify; }
+.body p { margin: 0 0 .8em; text-indent: 2em; }
+.author { text-align: right; font-size: .7em; color: #6a7470; }
+ruby { ruby-position: over; -webkit-ruby-position: before; }
+rt { font-family: "PingFang SC",sans-serif; font-size: .48em; color: #2b6f9c; letter-spacing: 0; }
+body.pinyin-off rt { display: none; }
+body.pinyin-on .body { line-height: 2.5; }
+.figs { margin-top: 28px; padding-top: 16px; border-top: 1px solid #e3e9e6; }
+.figs h2 { font-family: -apple-system,"PingFang SC",sans-serif; font-size: 13px; color: #7d8b88; margin: 0 0 12px; }
+.figs figure { margin: 0 0 14px; text-align: center; break-inside: avoid; page-break-inside: avoid; }
+.figs img { max-width: 72%; max-height: 380px; object-fit: contain; }
+.figs figcaption { font-family: -apple-system,"PingFang SC",sans-serif; font-size: 11px; color: #8b9995; margin-top: 6px; }
+.foot { font-family: -apple-system,"PingFang SC",sans-serif; font-size: 11px; color: #a3aeaa;
+  border-top: 1px solid #e3e9e6; margin-top: 32px; padding-top: 10px; display: flex; justify-content: space-between; }
+.foot a { color: #6a8b80; text-decoration: none; }
+.ctrl { position: fixed; top: 12px; right: 16px; font-family: -apple-system,"PingFang SC",sans-serif; }
+.ctrl button { border: 1px solid #dce4e0; background: #fff; border-radius: 4px; padding: 6px 12px;
+  font-size: 12px; color: #4b5654; cursor: pointer; margin-left: 6px; }
+.ctrl button:hover { border-color: #0f7a60; color: #0f7a60; }
+.toc { font-family: -apple-system,"PingFang SC",sans-serif; font-size: 14px; }
+.toc div { display: flex; justify-content: space-between; gap: 12px; padding: 7px 4px; border-bottom: 1px solid #f0f3f1; }
+.toc a { color: #1f5f50; text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
+.toc small { color: #9aa8a4; white-space: nowrap; }
+.vol { margin: 26px 0 8px; padding: 8px 12px; background: #f1f7f4; border-left: 4px solid #0f7a60;
+  font-family: -apple-system,"PingFang SC",sans-serif; font-size: 15px; font-weight: 600; color: #0b604c;
+  display: flex; justify-content: space-between; }
+.vol small { font-weight: 400; color: #7d8b88; }
+.navbar { font-family: -apple-system,"PingFang SC",sans-serif; font-size: 12px; color: #7d8b88;
+  line-height: 2; margin: 10px 0 18px; }
+.navbar a { color: #1f5f50; text-decoration: none; margin-right: 10px; white-space: nowrap; display: inline-block; }
+.navbar a:hover { text-decoration: underline; }
+.pending { color: #9aa8a4; }
+.pending a { color: #6a8b80; }
+@media print {
+  body { padding: 0; max-width: none; }
+  .ctrl { display: none; }
+  .card, .prog, .figs figure { break-inside: avoid; page-break-inside: avoid; }
+  h1 { break-after: avoid; page-break-after: avoid; }
+  rt { color: #333; }
+  .foot a { color: #333; }
+}
+
+.booktoc { font-family: -apple-system,"PingFang SC",sans-serif; font-size: 13px;
+  columns: 2; column-gap: 30px; margin: 0 0 34px; }
+.booktoc a { display: block; color: #1f5f50; text-decoration: none; padding: 3px 0; break-inside: avoid; }
+.booktoc a:hover { text-decoration: underline; }
+.article { border-top: 1px solid #dfe7e3; padding-top: 24px; margin-top: 46px; }
+.article h1 { margin-top: 10px; }
+.article .card, .article .prog { margin-top: 22px; }
+.article .foot { margin-top: 22px; }
+@media print { .article { break-before: page; page-break-before: always; } }
+</style></head><body class="pinyin-on">
+<div class="ctrl">
+  <button id="py">隐藏拼音</button><button onclick="window.print()">打印 / 另存为 PDF</button>
+</div>
+<script>
+(function(){
+  var on = !/[?&]py=0/.test(location.search);   // 默认带拼音
+  function set(v){ on=v; document.body.className = on?'pinyin-on':'pinyin-off';
+    document.getElementById('py').textContent = on?'隐藏拼音':'显示拼音'; }
+  set(on);
+  document.getElementById('py').onclick=function(){set(!on);};
+})();
+</script>
+<div class="top"><span>十万个为什么 · 物理（上） · 第 105 篇</span><span>印刷页 197</span></div><h1>为什么用超声波能侦察海底、检查零件和诊断疾病？</h1>
+<div class="body">
+<p><ruby>第<rt>dì</rt></ruby><wbr><ruby>一<rt>yí</rt></ruby><wbr><ruby>次<rt>cì</rt></ruby><wbr><ruby>世<rt>shì</rt></ruby><wbr><ruby>界<rt>jiè</rt></ruby><wbr><ruby>大<rt>dà</rt></ruby><wbr><ruby>战<rt>zhàn</rt></ruby><wbr><ruby>期<rt>qī</rt></ruby><wbr><ruby>间<rt>jiān</rt></ruby><wbr>，<ruby>德<rt>dé</rt></ruby><wbr><ruby>国<rt>guó</rt></ruby><wbr><ruby>海<rt>hǎi</rt></ruby><wbr><ruby>军<rt>jūn</rt></ruby><wbr><ruby>的<rt>de</rt></ruby><wbr><ruby>潜<rt>qián</rt></ruby><wbr><ruby>水<rt>shuǐ</rt></ruby><wbr><ruby>艇<rt>tǐng</rt></ruby><wbr><ruby>曾<rt>céng</rt></ruby><wbr><ruby>经<rt>jīng</rt></ruby><wbr><ruby>猖<rt>chāng</rt></ruby><wbr><ruby>獗<rt>jué</rt></ruby><wbr><ruby>一<rt>yī</rt></ruby><wbr><ruby>时<rt>shí</rt></ruby><wbr>。<ruby>由<rt>yóu</rt></ruby><wbr><ruby>于<rt>yú</rt></ruby><wbr><ruby>海<rt>hǎi</rt></ruby><wbr><ruby>水<rt>shuǐ</rt></ruby><wbr><ruby>挡<rt>dǎng</rt></ruby><wbr><ruby>住<rt>zhù</rt></ruby><wbr><ruby>了<rt>le</rt></ruby><wbr><ruby>人<rt>rén</rt></ruby><wbr><ruby>们<rt>men</rt></ruby><wbr><ruby>的<rt>de</rt></ruby><wbr><ruby>视<rt>shì</rt></ruby><wbr><ruby>线<rt>xiàn</rt></ruby><wbr>，<ruby>海<rt>hǎi</rt></ruby><wbr><ruby>面<rt>miàn</rt></ruby><wbr><ruby>上<rt>shàng</rt></ruby><wbr><ruby>的<rt>de</rt></ruby><wbr><ruby>舰<rt>jiàn</rt></ruby><wbr><ruby>艇<rt>tǐng</rt></ruby><wbr><ruby>稍<rt>shāo</rt></ruby><wbr><ruby>不<rt>bù</rt></ruby><wbr><ruby>注<rt>zhù</rt></ruby><wbr><ruby>意<rt>yì</rt></ruby><wbr><ruby>就<rt>jiù</rt></ruby><wbr><ruby>吃<rt>chī</rt></ruby><wbr><ruby>它<rt>tā</rt></ruby><wbr><ruby>的<rt>de</rt></ruby><wbr><ruby>亏<rt>kuī</rt></ruby><wbr>。<ruby>有<rt>yǒu</rt></ruby><wbr><ruby>什<rt>shén</rt></ruby><wbr><ruby>么<rt>me</rt></ruby><wbr><ruby>法<rt>fǎ</rt></ruby><wbr><ruby>子<rt>zi</rt></ruby><wbr><ruby>能<rt>néng</rt></ruby><wbr><ruby>够<rt>gòu</rt></ruby><wbr><ruby>预<rt>yù</rt></ruby><wbr><ruby>先<rt>xiān</rt></ruby><wbr><ruby>发<rt>fā</rt></ruby><wbr><ruby>现<rt>xiàn</rt></ruby><wbr><ruby>潜<rt>qián</rt></ruby><wbr><ruby>艇<rt>tǐng</rt></ruby><wbr><ruby>的<rt>de</rt></ruby><wbr><ruby>行<rt>xíng</rt></ruby><wbr><ruby>踪<rt>zōng</rt></ruby><wbr><ruby>呢<rt>ne</rt></ruby><wbr>？<ruby>法<rt>fǎ</rt></ruby><wbr><ruby>国<rt>guó</rt></ruby><wbr><ruby>物<rt>wù</rt></ruby><wbr><ruby>理<rt>lǐ</rt></ruby><wbr><ruby>学<rt>xué</rt></ruby><wbr><ruby>家<rt>jiā</rt></ruby><wbr><ruby>郎<rt>láng</rt></ruby><wbr><ruby>之<rt>zhī</rt></ruby><wbr><ruby>万<rt>wàn</rt></ruby><wbr><ruby>首<rt>shǒu</rt></ruby><wbr><ruby>次<rt>cì</rt></ruby><wbr><ruby>用<rt>yòng</rt></ruby><wbr><ruby>超<rt>chāo</rt></ruby><wbr><ruby>声<rt>shēng</rt></ruby><wbr><ruby>波<rt>bō</rt></ruby><wbr><ruby>来<rt>lái</rt></ruby><wbr><ruby>侦<rt>zhēn</rt></ruby><wbr><ruby>察<rt>chá</rt></ruby><wbr><ruby>潜<rt>qián</rt></ruby><wbr><ruby>艇<rt>tǐng</rt></ruby><wbr>，<ruby>获<rt>huò</rt></ruby><wbr><ruby>得<rt>dé</rt></ruby><wbr><ruby>了<rt>le</rt></ruby><wbr><ruby>成<rt>chéng</rt></ruby><wbr><ruby>功<rt>gōng</rt></ruby><wbr>。</p>
+<p><ruby>光<rt>guāng</rt></ruby><wbr><ruby>波<rt>bō</rt></ruby><wbr><ruby>和<rt>hé</rt></ruby><wbr><ruby>电<rt>diàn</rt></ruby><wbr><ruby>磁<rt>cí</rt></ruby><wbr><ruby>波<rt>bō</rt></ruby><wbr><ruby>在<rt>zài</rt></ruby><wbr><ruby>水<rt>shuǐ</rt></ruby><wbr><ruby>下<rt>xià</rt></ruby><wbr><ruby>是<rt>shì</rt></ruby><wbr><ruby>传<rt>chuán</rt></ruby><wbr><ruby>不<rt>bù</rt></ruby><wbr><ruby>了<rt>liǎo</rt></ruby><wbr><ruby>多<rt>duō</rt></ruby><wbr><ruby>远<rt>yuǎn</rt></ruby><wbr><ruby>的<rt>de</rt></ruby><wbr>。<ruby>靠<rt>kào</rt></ruby><wbr><ruby>电<rt>diàn</rt></ruby><wbr><ruby>磁<rt>cí</rt></ruby><wbr><ruby>波<rt>bō</rt></ruby><wbr><ruby>工<rt>gōng</rt></ruby><wbr><ruby>作<rt>zuò</rt></ruby><wbr><ruby>的<rt>de</rt></ruby><wbr><ruby>雷<rt>léi</rt></ruby><wbr><ruby>达<rt>dá</rt></ruby><wbr>，<ruby>在<rt>zài</rt></ruby><wbr><ruby>地<rt>dì</rt></ruby><wbr><ruby>面<rt>miàn</rt></ruby><wbr><ruby>上<rt>shàng</rt></ruby><wbr><ruby>虽<rt>suī</rt></ruby><wbr><ruby>是<rt>shì</rt></ruby><wbr>“<ruby>千<rt>qiān</rt></ruby><wbr><ruby>里<rt>lǐ</rt></ruby><wbr><ruby>眼<rt>yǎn</rt></ruby><wbr>”，<ruby>在<rt>zài</rt></ruby><wbr><ruby>水<rt>shuǐ</rt></ruby><wbr><ruby>底<rt>dǐ</rt></ruby><wbr><ruby>下<rt>xià</rt></ruby><wbr><ruby>却<rt>què</rt></ruby><wbr><ruby>成<rt>chéng</rt></ruby><wbr><ruby>了<rt>le</rt></ruby><wbr>“<ruby>近<rt>jìn</rt></ruby><wbr><ruby>视<rt>shì</rt></ruby><wbr><ruby>眼<rt>yǎn</rt></ruby><wbr>”。<ruby>可<rt>kě</rt></ruby><wbr><ruby>是<rt>shì</rt></ruby><wbr>，<ruby>超<rt>chāo</rt></ruby><wbr><ruby>声<rt>shēng</rt></ruby><wbr><ruby>波<rt>bō</rt></ruby><wbr><ruby>在<rt>zài</rt></ruby><wbr><ruby>水<rt>shuǐ</rt></ruby><wbr><ruby>中<rt>zhōng</rt></ruby><wbr><ruby>能<rt>néng</rt></ruby><wbr><ruby>够<rt>gòu</rt></ruby><wbr><ruby>按<rt>àn</rt></ruby><wbr><ruby>着<rt>zhe</rt></ruby><wbr><ruby>一<rt>yí</rt></ruby><wbr><ruby>定<rt>dìng</rt></ruby><wbr><ruby>的<rt>de</rt></ruby><wbr><ruby>方<rt>fāng</rt></ruby><wbr><ruby>向<rt>xiàng</rt></ruby><wbr><ruby>直<rt>zhí</rt></ruby><wbr><ruby>线<rt>xiàn</rt></ruby><wbr><ruby>前<rt>qián</rt></ruby><wbr><ruby>进<rt>jìn</rt></ruby><wbr>，<ruby>它<rt>tā</rt></ruby><wbr><ruby>能<rt>néng</rt></ruby><wbr><ruby>够<rt>gòu</rt></ruby><wbr><ruby>传<rt>chuán</rt></ruby><wbr><ruby>到<rt>dào</rt></ruby><wbr><ruby>几<rt>jǐ</rt></ruby><wbr><ruby>公<rt>gōng</rt></ruby><wbr><ruby>里<rt>lǐ</rt></ruby><wbr>、<ruby>几<rt>jǐ</rt></ruby><wbr><ruby>十<rt>shí</rt></ruby><wbr><ruby>公<rt>gōng</rt></ruby><wbr><ruby>里<rt>lǐ</rt></ruby><wbr>，<ruby>甚<rt>shèn</rt></ruby><wbr><ruby>至<rt>zhì</rt></ruby><wbr><ruby>几<rt>jǐ</rt></ruby><wbr><ruby>千<rt>qiān</rt></ruby><wbr><ruby>公<rt>gōng</rt></ruby><wbr><ruby>里<rt>lǐ</rt></ruby><wbr><ruby>以<rt>yǐ</rt></ruby><wbr><ruby>外<rt>wài</rt></ruby><wbr>。<ruby>而<rt>ér</rt></ruby><wbr><ruby>且<rt>qiě</rt></ruby><wbr>，<ruby>它<rt>tā</rt></ruby><wbr><ruby>又<rt>yòu</rt></ruby><wbr><ruby>能<rt>néng</rt></ruby><wbr><ruby>形<rt>xíng</rt></ruby><wbr><ruby>成<rt>chéng</rt></ruby><wbr><ruby>射<rt>shè</rt></ruby><wbr><ruby>束<rt>shù</rt></ruby><wbr>，<ruby>聚<rt>jù</rt></ruby><wbr><ruby>成<rt>chéng</rt></ruby><wbr><ruby>很<rt>hěn</rt></ruby><wbr><ruby>狭<rt>xiá</rt></ruby><wbr><ruby>的<rt>de</rt></ruby><wbr><ruby>一<rt>yī</rt></ruby><wbr><ruby>束<rt>shù</rt></ruby><wbr>，<ruby>向<rt>xiàng</rt></ruby><wbr><ruby>一<rt>yí</rt></ruby><wbr><ruby>个<rt>gè</rt></ruby><wbr><ruby>方<rt>fāng</rt></ruby><wbr><ruby>向<rt>xiàng</rt></ruby><wbr><ruby>传<rt>chuán</rt></ruby><wbr><ruby>播<rt>bō</rt></ruby><wbr>。<ruby>当<rt>dāng</rt></ruby><wbr><ruby>它<rt>tā</rt></ruby><wbr><ruby>在<rt>zài</rt></ruby><wbr><ruby>中<rt>zhōng</rt></ruby><wbr><ruby>途<rt>tú</rt></ruby><wbr><ruby>遇<rt>yù</rt></ruby><wbr><ruby>到<rt>dào</rt></ruby><wbr><ruby>障<rt>zhàng</rt></ruby><wbr><ruby>碍<rt>ài</rt></ruby><wbr><ruby>物<rt>wù</rt></ruby><wbr><ruby>时<rt>shí</rt></ruby><wbr>，<ruby>又<rt>yòu</rt></ruby><wbr><ruby>会<rt>huì</rt></ruby><wbr><ruby>有<rt>yǒu</rt></ruby><wbr><ruby>一<rt>yī</rt></ruby><wbr><ruby>部<rt>bù</rt></ruby><wbr><ruby>分<rt>fèn</rt></ruby><wbr><ruby>能<rt>néng</rt></ruby><wbr><ruby>量<rt>liàng</rt></ruby><wbr><ruby>按<rt>àn</rt></ruby><wbr><ruby>原<rt>yuán</rt></ruby><wbr><ruby>方<rt>fāng</rt></ruby><wbr><ruby>向<rt>xiàng</rt></ruby><wbr><ruby>反<rt>fǎn</rt></ruby><wbr><ruby>射<rt>shè</rt></ruby><wbr><ruby>回<rt>huí</rt></ruby><wbr><ruby>来<rt>lái</rt></ruby><wbr>。<ruby>因<rt>yīn</rt></ruby><wbr><ruby>此<rt>cǐ</rt></ruby><wbr>，<ruby>当<rt>dāng</rt></ruby><wbr><ruby>接<rt>jiē</rt></ruby><wbr><ruby>收<rt>shōu</rt></ruby><wbr><ruby>到<rt>dào</rt></ruby><wbr><ruby>回<rt>huí</rt></ruby><wbr><ruby>声<rt>shēng</rt></ruby><wbr><ruby>讯<rt>xùn</rt></ruby><wbr><ruby>号<rt>hào</rt></ruby><wbr>，<ruby>经<rt>jīng</rt></ruby><wbr><ruby>过<rt>guò</rt></ruby><wbr><ruby>放<rt>fàng</rt></ruby><wbr><ruby>大<rt>dà</rt></ruby><wbr><ruby>送<rt>sòng</rt></ruby><wbr><ruby>到<rt>dào</rt></ruby><wbr><ruby>显<rt>xiǎn</rt></ruby><wbr><ruby>示<rt>shì</rt></ruby><wbr><ruby>器<rt>qì</rt></ruby><wbr>，<ruby>就<rt>jiù</rt></ruby><wbr><ruby>可<rt>kě</rt></ruby><wbr><ruby>以<rt>yǐ</rt></ruby><wbr><ruby>立<rt>lì</rt></ruby><wbr><ruby>刻<rt>kè</rt></ruby><wbr><ruby>显<rt>xiǎn</rt></ruby><wbr><ruby>示<rt>shì</rt></ruby><wbr><ruby>出<rt>chū</rt></ruby><wbr><ruby>目<rt>mù</rt></ruby><wbr><ruby>标<rt>biāo</rt></ruby><wbr><ruby>的<rt>de</rt></ruby><wbr><ruby>距<rt>jù</rt></ruby><wbr><ruby>离<rt>lí</rt></ruby><wbr><ruby>和<rt>hé</rt></ruby><wbr><ruby>方<rt>fāng</rt></ruby><wbr><ruby>位<rt>wèi</rt></ruby><wbr><ruby>了<rt>le</rt></ruby><wbr>。</p>
+<p><ruby>根<rt>gēn</rt></ruby><wbr><ruby>据<rt>jù</rt></ruby><wbr><ruby>这<rt>zhè</rt></ruby><wbr><ruby>个<rt>ge</rt></ruby><wbr><ruby>原<rt>yuán</rt></ruby><wbr><ruby>理<rt>lǐ</rt></ruby><wbr>，<ruby>超<rt>chāo</rt></ruby><wbr><ruby>声<rt>shēng</rt></ruby><wbr><ruby>波<rt>bō</rt></ruby><wbr><ruby>不<rt>bù</rt></ruby><wbr><ruby>仅<rt>jǐn</rt></ruby><wbr><ruby>能<rt>néng</rt></ruby><wbr><ruby>发<rt>fā</rt></ruby><wbr><ruby>现<rt>xiàn</rt></ruby><wbr><ruby>潜<rt>qián</rt></ruby><wbr><ruby>伏<rt>fú</rt></ruby><wbr><ruby>在<rt>zài</rt></ruby><wbr><ruby>茫<rt>máng</rt></ruby><wbr><ruby>茫<rt>máng</rt></ruby><wbr><ruby>大<rt>dà</rt></ruby><wbr><ruby>海<rt>hǎi</rt></ruby><wbr><ruby>里<rt>lǐ</rt></ruby><wbr><ruby>的<rt>de</rt></ruby><wbr><ruby>潜<rt>qián</rt></ruby><wbr><ruby>艇<rt>tǐng</rt></ruby><wbr>，<ruby>还<rt>hái</rt></ruby><wbr><ruby>能<rt>néng</rt></ruby><wbr>“<ruby>看<rt>kàn</rt></ruby><wbr><ruby>见<rt>jiàn</rt></ruby><wbr>”<ruby>隐<rt>yǐn</rt></ruby><wbr><ruby>藏<rt>cáng</rt></ruby><wbr><ruby>在<rt>zài</rt></ruby><wbr><ruby>海<rt>hǎi</rt></ruby><wbr><ruby>底<rt>dǐ</rt></ruby><wbr><ruby>的<rt>de</rt></ruby><wbr><ruby>暗<rt>àn</rt></ruby><wbr><ruby>礁<rt>jiāo</rt></ruby><wbr>、<ruby>浅<rt>qiǎn</rt></ruby><wbr><ruby>滩<rt>tān</rt></ruby><wbr>、<ruby>沉<rt>chén</rt></ruby><wbr><ruby>船<rt>chuán</rt></ruby><wbr>，<ruby>以<rt>yǐ</rt></ruby><wbr><ruby>及<rt>jí</rt></ruby><wbr><ruby>在<rt>zài</rt></ruby><wbr><ruby>大<rt>dà</rt></ruby><wbr><ruby>雾<rt>wù</rt></ruby><wbr><ruby>之<rt>zhī</rt></ruby><wbr><ruby>中<rt>zhōng</rt></ruby><wbr><ruby>提<rt>tí</rt></ruby><wbr><ruby>醒<rt>xǐng</rt></ruby><wbr><ruby>船<rt>chuán</rt></ruby><wbr><ruby>长<rt>zhǎng</rt></ruby><wbr><ruby>哪<rt>nǎ</rt></ruby><wbr><ruby>儿<rt>ér</rt></ruby><wbr><ruby>有<rt>yǒu</rt></ruby><wbr><ruby>冰<rt>bīng</rt></ruby><wbr><ruby>山<rt>shān</rt></ruby><wbr>。<ruby>由<rt>yóu</rt></ruby><wbr><ruby>于<rt>yú</rt></ruby><wbr><ruby>鱼<rt>yú</rt></ruby><wbr><ruby>群<rt>qún</rt></ruby><wbr><ruby>也<rt>yě</rt></ruby><wbr><ruby>能<rt>néng</rt></ruby><wbr><ruby>反<rt>fǎn</rt></ruby><wbr><ruby>射<rt>shè</rt></ruby><wbr><ruby>超<rt>chāo</rt></ruby><wbr><ruby>声<rt>shēng</rt></ruby><wbr><ruby>波<rt>bō</rt></ruby><wbr>，<ruby>超<rt>chāo</rt></ruby><wbr><ruby>声<rt>shēng</rt></ruby><wbr><ruby>波<rt>bō</rt></ruby><wbr><ruby>还<rt>hái</rt></ruby><wbr><ruby>能<rt>néng</rt></ruby><wbr><ruby>帮<rt>bāng</rt></ruby><wbr><ruby>助<rt>zhù</rt></ruby><wbr><ruby>人<rt>rén</rt></ruby><wbr><ruby>们<rt>men</rt></ruby><wbr><ruby>寻<rt>xún</rt></ruby><wbr><ruby>找<rt>zhǎo</rt></ruby><wbr><ruby>鱼<rt>yú</rt></ruby><wbr><ruby>群<rt>qún</rt></ruby><wbr>，<ruby>增<rt>zēng</rt></ruby><wbr><ruby>加<rt>jiā</rt></ruby><wbr><ruby>捕<rt>bǔ</rt></ruby><wbr><ruby>鱼<rt>yú</rt></ruby><wbr><ruby>量<rt>liàng</rt></ruby><wbr>。</p>
+<p><ruby>那<rt>nà</rt></ruby><wbr><ruby>么<rt>me</rt></ruby><wbr>，<ruby>超<rt>chāo</rt></ruby><wbr><ruby>声<rt>shēng</rt></ruby><wbr><ruby>波<rt>bō</rt></ruby><wbr><ruby>为<rt>wèi</rt></ruby><wbr><ruby>什<rt>shén</rt></ruby><wbr><ruby>么<rt>me</rt></ruby><wbr><ruby>又<rt>yòu</rt></ruby><wbr><ruby>能<rt>néng</rt></ruby><wbr><ruby>检<rt>jiǎn</rt></ruby><wbr><ruby>查<rt>chá</rt></ruby><wbr><ruby>金<rt>jīn</rt></ruby><wbr><ruby>属<rt>shǔ</rt></ruby><wbr><ruby>零<rt>líng</rt></ruby><wbr><ruby>件<rt>jiàn</rt></ruby><wbr><ruby>质<rt>zhì</rt></ruby><wbr><ruby>量<rt>liàng</rt></ruby><wbr><ruby>呢<rt>ne</rt></ruby><wbr>？<ruby>这<rt>zhè</rt></ruby><wbr><ruby>是<rt>shì</rt></ruby><wbr><ruby>因<rt>yīn</rt></ruby><wbr><ruby>为<rt>wèi</rt></ruby><wbr><ruby>超<rt>chāo</rt></ruby><wbr><ruby>声<rt>shēng</rt></ruby><wbr><ruby>波<rt>bō</rt></ruby><wbr><ruby>在<rt>zài</rt></ruby><wbr><ruby>金<rt>jīn</rt></ruby><wbr><ruby>属<rt>shǔ</rt></ruby><wbr><ruby>零<rt>líng</rt></ruby><wbr><ruby>件<rt>jiàn</rt></ruby><wbr>（<ruby>如<rt>rú</rt></ruby><wbr><ruby>齿<rt>chǐ</rt></ruby><wbr><ruby>轮<rt>lún</rt></ruby><wbr>、<ruby>转<rt>zhuàn</rt></ruby><wbr><ruby>轴<rt>zhóu</rt></ruby><wbr>、<ruby>螺<rt>luó</rt></ruby><wbr><ruby>旋<rt>xuán</rt></ruby><wbr><ruby>桨<rt>jiǎng</rt></ruby><wbr><ruby>等<rt>děng</rt></ruby><wbr>）<ruby>里<rt>lǐ</rt></ruby><wbr><ruby>面<rt>miàn</rt></ruby><wbr><ruby>传<rt>chuán</rt></ruby><wbr><ruby>播<rt>bō</rt></ruby><wbr><ruby>时<rt>shí</rt></ruby><wbr>，<ruby>遇<rt>yù</rt></ruby><wbr><ruby>到<rt>dào</rt></ruby><wbr><ruby>躲<rt>duǒ</rt></ruby><wbr><ruby>藏<rt>cáng</rt></ruby><wbr><ruby>在<rt>zài</rt></ruby><wbr><ruby>它<rt>tā</rt></ruby><wbr><ruby>们<rt>men</rt></ruby><wbr><ruby>内<rt>nèi</rt></ruby><wbr><ruby>部<rt>bù</rt></ruby><wbr><ruby>的<rt>de</rt></ruby><wbr><ruby>砂<rt>shā</rt></ruby><wbr></p>
+<div class="author">（张镜澄）</div>
+</div>
+<div class="figs"><h2>本篇插图 · 2 幅</h2>
+<figure><img src="../../assets/illus/物理_1/p198_0.jpg" alt="插图"><figcaption>原页第 198 页</figcaption></figure>
+<figure><img src="../../assets/illus/物理_1/p198_1.jpg" alt="缺陷"><figcaption>缺陷 · 原页第 198 页</figcaption></figure>
+</div>
+<div class="card"><h2><span>知识导读</span><span class="badge">低频友好</span></h2>
+<p style="font-size:14px;margin:0 0 10px">这是因为超声波在金属零件（如齿轮、转轴、螺旋桨等）里面传播时，遇到躲藏在它们内部的砂。</p>
+<div>核心概念：<span class="tag">声波</span><span class="tag">振动</span><span class="tag">听觉</span></div>
+<div class="links">
+<div><a>为什么用声音能探测大气？</a><small>另见《气象》· 第 224 页 · 关联「声音与振动」</small></div>
+<div><a>为什么可用光来传送声音和图像？</a><small>另见《物理（下）》· 第 104 页 · 关联「声音与振动」</small></div>
+<div><a>耳朵为什么能听见各种声音？</a><small>另见《医学（上）》· 第 138 页 · 关联「声音与振动」</small></div>
+</div>
+</div>
+<div class="prog"><h2>当代科学进展 · 按主题补注</h2>
+<p class="src">本书成书于 1980 年代，以下补入此后确立的科学进展。</p>
+<p><span class="yr">2021</span><b>振动怎样变成感觉</b> · 声音与振动<br>今天我们知道，听觉和触觉最终都要靠细胞膜上的机械敏感通道把振动转成电信号；Piezo 通道的发现获 2021 年诺贝尔生理学或医学奖。超声成像、声呐与噪声控制也都建立在这套波动与换能原理上。<br><span class="src">来源：诺贝尔生理学或医学奖 2021</span></p>
+<p><span class="yr">近年</span><b>给地球做「CT」</b> · 地球与地质<br>今天用地震波层析成像给地球内部做「CT」，用卫星测地与 GPS 直接测量板块每年几厘米的移动；深海钻探与载人深潜让万米海底成为可实地取样的现场，地震预警也能在波到达前争取几秒到几十秒。<br><span class="src">来源：现代地球物理观测</span></p>
+<p><span class="yr">2012—2023</span><b>物理学这几十年</b><br>2012 年希格斯玻色子被发现，2015 年首次直接探测到引力波，2022 年量子纠缠实验获诺贝尔物理学奖；阿秒光脉冲（2023）让观察电子运动成为现实。<br><span class="src">来源：诺贝尔物理学奖</span></p>
+</div>
+<div class="foot"><span>《物理（上）》第 105/120 篇 · 印刷页 197—199 · 版本 550747a0abd4</span><a href="../../../《十万个为什么》物理_1.pdf#page=211">对照扫描原页 ↗</a></div>
+<div class="foot" style="font-size:12px"><a href="104.html">← 上一篇</a>　|　<a href="index.html">本册目录</a>　|　<a href="../index.html">全书总目录</a>　|　<a href="106.html">下一篇 →</a></div></body></html>
