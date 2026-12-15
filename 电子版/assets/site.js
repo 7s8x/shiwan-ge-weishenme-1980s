@@ -53,6 +53,9 @@
   var ctrl = document.querySelector('.ctrl');
   function takeCtrl() {
     if (!ctrl) return;
+    [].forEach.call(ctrl.querySelectorAll('button'), function (b) {
+      if (/打印/.test(b.textContent)) { b.textContent = '打印'; b.title = '打印 / 另存为 PDF'; }
+    });
     ctrl.className = 'site-ctrl';
     actions.appendChild(ctrl);
     ctrl = null;
@@ -84,8 +87,10 @@
         if (/下一篇/.test(a.textContent)) hrefs.next = a.href;
       });
       actions.appendChild(link('目录', 'index.html'));
-      prevA = link('← 上一篇', hrefs.prev);
-      nextA = link('下一篇 →', hrefs.next);
+      prevA = link('', hrefs.prev);
+      prevA.innerHTML = '←<span class="site-long"> 上一篇</span>';
+      nextA = link('', hrefs.next);
+      nextA.innerHTML = '<span class="site-long">下一篇 </span>→';
       actions.appendChild(prevA); actions.appendChild(nextA);
     } else {
       var toToc = $('button', '', '篇内目录');

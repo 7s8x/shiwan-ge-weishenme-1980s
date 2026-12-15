@@ -117,15 +117,39 @@
   html[data-site-theme="paper"] .top { border-bottom-color: #e7ddc7; }
 
   @media (max-width: 900px) {
-    .site-crumb, .site-reader { display: none; }
+    .site-crumb, .site-bar a.site-reader { display: none; }
   }
   @media (max-width: 640px) {
-    .site-bar { gap: 8px; padding: 0 12px; }
-    .site-search { width: 130px; }
-    html.site-on body { padding-left: 18px; padding-right: 18px; }
+    html.site-on { scroll-padding-top: 96px; }
+    .site-bar { gap: 4px; padding: 0 8px; }
+    .site-home { font-size: 12.5px; letter-spacing: .02em; }
+    .site-actions { gap: 0; flex: 1 1 auto; min-width: 0; justify-content: flex-end; }
+    .site-bar a.site-link, .site-bar button, .site-ctrl button {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 36px; padding: 6px 7px; font-size: 12.5px;
+    }
+    .site-bar a.site-reader { display: none; }
+    .site-long { display: none; }
+    .site-search { width: auto; flex: 1 1 92px; min-width: 64px; max-width: none; font-size: 16px; padding: 6px 10px; }
+    .site-count { font-size: 11px; padding: 0 4px; }
+    html.site-on body { padding-top: 76px; padding-left: 16px; padding-right: 16px; }
     html.site-on body .body { font-size: 19px; }
-    .toc div { padding: 9px 4px; }
+    html.site-on body.pinyin-on .body { line-height: 2.4; letter-spacing: .085em; }
+    h1 { font-size: 22px; }
+    .top { font-size: 11px; }
+    .navbar { padding: 4px 0; -webkit-overflow-scrolling: touch; }
+    .navbar a { margin-right: 16px; padding: 8px 0; font-size: 13px; }
+    .toc div { padding: 11px 4px; }
+    .toc a { line-height: 1.55; }
     .toc small { font-size: 11px; }
+    html.site-index .vol { flex-wrap: wrap; gap: 2px 10px; padding: 10px 12px; font-size: 14px; }
+    html.site-index .vol small { font-size: 11px; }
+    .booktoc { columns: 1; font-size: 14px; }
+    .booktoc a { padding: 7px 0; }
+    .figs img { max-width: 100%; }
+    .figs figure { margin-bottom: 18px; }
+    .site-top { right: 14px; bottom: 16px; width: 40px; height: 40px; }
+    .site-empty { padding: 16px 4px; }
   }
 }
 

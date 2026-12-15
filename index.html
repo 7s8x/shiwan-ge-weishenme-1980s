@@ -14,7 +14,7 @@
     --ui: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
   }
   * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
+  html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: rgba(15, 107, 82, .08); }
   body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--ui); line-height: 1.75; }
   .wrap { max-width: 780px; margin: 0 auto; padding: 0 24px 64px; }
 
@@ -59,8 +59,14 @@
   footer a:hover { color: var(--green); }
   @media (max-width: 620px) {
     .wrap { padding: 0 18px 48px; }
-    header { padding-top: 48px; }
+    header { padding: 44px 0 34px; }
+    h1 { letter-spacing: .06em; }
+    .sub { font-size: 14px; }
+    .entries { gap: 10px 14px; margin-top: 24px; }
+    .btn { padding: 11px 18px; }
     .vols { grid-template-columns: 1fr; column-gap: 0; }
+    .vol { padding: 12px 2px; }
+    .hint { line-height: 1.8; }
   }
 </style>
 </head>

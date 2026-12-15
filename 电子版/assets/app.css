@@ -158,15 +158,44 @@ rt{font-family:"PingFang SC",var(--ui);font-size:.46em;color:#2b6f9c;letter-spac
 #read-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green),#4aa184);opacity:.8;border-radius:0 2px 2px 0}
 @media (max-width:900px){
   .topbar{gap:8px;padding:0 10px;overflow-x:auto}
-  .brand span,.vol-name{font-size:14px}
+  .brand span{font-size:14px}
+  .sep,.vol-name{display:none}
   .tool{font-size:12.5px;padding:6px 6px}
   .sidebar{position:absolute;left:0;top:56px;bottom:0;z-index:4;box-shadow:6px 0 20px rgba(0,0,0,.08)}
   .layout.no-toc .sidebar{margin-left:-288px}
+  .side-search input{font-size:16px}
+  .toc-item{padding:9px 10px}
   .main{padding:12px 10px 30px}
   .paper{padding:18px 20px 30px}
   .page-head{padding:8px 0;margin:-8px 0 0}
   :root{--body-size:22px}
   .content.size2{--body-size:26px}
+}
+@media (max-width:640px){
+  .topbar{gap:4px;padding:0 8px;overflow:visible}
+  .brand span{display:none}
+  .logo{width:22px;height:22px}
+  .vol-select{flex:1 1 auto;min-width:0;max-width:none;font-size:13px;padding:6px 8px}
+  .toc-toggle{padding:8px 6px;font-size:13px}
+  .tools{gap:0;flex:0 0 auto}
+  .tool{padding:8px 8px;font-size:12.5px;min-height:38px}
+  .size-btn{padding:8px 9px}
+  .more-menu{top:calc(100% + 4px);right:0;min-width:150px}
+  .more-menu .tool{padding:11px 12px;font-size:14px;min-height:42px}
+  .main{padding:10px 8px 28px}
+  .paper{padding:16px 16px 28px}
+  .page-title{font-size:13px;max-width:58%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .pager{gap:4px}
+  .pgbtn{padding:8px 9px;font-size:12px}
+  .pgnum{padding:4px 6px}
+  .pgnum input{width:26px}
+  .rule{margin:12px 0 16px}
+  .article-title{font-size:20px;margin:18px 0 16px}
+  .note-card{padding:12px 14px}
+  .illus-grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+  .bottom-nav{gap:6px;margin-top:12px}
+  .bottom-nav button{padding:9px 12px;font-size:12.5px}
+  #toast{max-width:86vw;bottom:20px}
 }
 @media print{
   body{overflow:visible;background:#fff}
