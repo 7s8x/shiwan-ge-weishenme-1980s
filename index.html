@@ -8,163 +8,99 @@
 <link rel="icon" href="data:,">
 <style>
   :root {
-    --paper: #f4efe4; --paper-d: #ece5d4; --card: #fbf9f2;
-    --ink: #2c2a24; --mute: #837a66; --line: #ddd4c0;
-    --green: #0f6b52; --green-d: #0a5340; --seal: #b03a2c;
+    --paper: #f5f1e7; --ink: #2c2b25; --mute: #8a826f; --line: #e0d8c5;
+    --green: #0f6b52; --green-d: #0a5340;
     --kai: "Kaiti SC", "STKaiti", "KaiTi", "楷体", "Songti SC", serif;
     --ui: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
   }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0; color: var(--ink); font-family: var(--ui); line-height: 1.7;
-    background:
-      radial-gradient(1200px 480px at 50% -160px, rgba(255, 255, 255, .7), transparent),
-      repeating-linear-gradient(0deg, transparent, transparent 27px, rgba(120, 105, 75, .028) 27px, rgba(120, 105, 75, .028) 28px),
-      var(--paper);
-  }
-  .wrap { max-width: 1020px; margin: 0 auto; padding: 0 24px 72px; animation: rise .5s ease both; }
-  @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--ui); line-height: 1.75; }
+  .wrap { max-width: 780px; margin: 0 auto; padding: 0 24px 64px; }
 
-  header { text-align: center; padding: 56px 0 34px; }
-  .seal {
-    display: inline-grid; place-items: center; width: 58px; height: 58px; margin-bottom: 20px;
-    background: var(--seal); color: #f9f3e8; border-radius: 7px;
-    font-family: var(--kai); font-size: 30px; line-height: 1;
-    box-shadow: inset 0 0 0 2px rgba(249, 243, 232, .85), inset 0 0 0 4px var(--seal),
-                0 4px 14px rgba(120, 40, 26, .25);
-    transform: rotate(-2.5deg);
-  }
-  .eyebrow { font-size: 12.5px; letter-spacing: .42em; color: var(--mute); text-indent: .42em; }
+  header { padding: 72px 0 44px; }
+  .eyebrow { font-size: 12px; letter-spacing: .34em; color: var(--mute); }
   h1 {
-    margin: 14px 0 10px; font-family: var(--kai); font-weight: 600;
-    font-size: clamp(40px, 7vw, 62px); letter-spacing: .1em; text-indent: .1em;
-    color: #3a3324;
+    margin: 10px 0 14px; font-family: var(--kai); font-weight: 600;
+    font-size: clamp(38px, 6.4vw, 54px); letter-spacing: .08em; color: #35301f;
   }
-  .sub { margin: 0 auto; max-width: 560px; color: var(--mute); font-size: 14.5px; }
-  .stats { margin: 20px 0 0; display: inline-flex; gap: 0; border: 1px solid var(--line); border-radius: 8px; background: rgba(251, 249, 242, .7); overflow: hidden; }
-  .stats span { padding: 8px 18px; font-size: 12.5px; color: var(--mute); }
-  .stats span + span { border-left: 1px solid var(--line); }
-  .stats b { color: var(--green); font-weight: 600; font-size: 14px; margin-right: 3px; font-variant-numeric: tabular-nums; }
+  .sub { margin: 0; max-width: 30em; color: var(--mute); font-size: 14.5px; }
+  .meta { margin: 14px 0 0; color: var(--mute); font-size: 12.5px; letter-spacing: .04em; }
+  .meta i { font-style: normal; margin: 0 8px; color: #c3b99f; }
 
-  .entries { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 30px; }
+  .entries { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; margin-top: 30px; }
   .btn {
-    display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 8px;
-    border: 1px solid var(--line); background: var(--card); color: var(--green);
-    font-size: 14px; text-decoration: none; transition: transform .15s, box-shadow .15s, border-color .15s;
+    display: inline-flex; align-items: center; padding: 11px 22px; border-radius: 6px;
+    border: 1px solid var(--green); background: var(--green); color: #fbfaf5;
+    font-size: 14px; text-decoration: none; transition: background .15s;
   }
-  .btn:hover { border-color: var(--green); transform: translateY(-1px); box-shadow: 0 6px 18px rgba(60, 52, 32, .1); }
-  .btn.primary { background: var(--green); border-color: var(--green); color: #fdfdf9; box-shadow: 0 4px 14px rgba(15, 107, 82, .3); }
-  .btn.primary:hover { background: var(--green-d); box-shadow: 0 7px 20px rgba(15, 107, 82, .35); }
+  .btn:hover { background: var(--green-d); }
+  .btn.ghost { background: transparent; color: var(--green); }
+  .btn.ghost:hover { background: rgba(15, 107, 82, .07); }
+  .quiet { font-size: 13px; color: var(--mute); text-decoration: none; }
+  .quiet:hover { color: var(--green); }
 
-  section { padding-top: 46px; }
-  .sec-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 18px; }
-  h2 { margin: 0; font-family: var(--kai); font-size: 24px; letter-spacing: .08em; color: #3a3324; }
-  .sec-head .hint { margin: 0; color: var(--mute); font-size: 12.5px; flex: 1; }
-  .sec-head::after { content: ""; flex: 0 0 auto; }
+  section { padding-top: 28px; border-top: 1px solid var(--line); }
+  h2 { margin: 0 0 4px; font-size: 13px; font-weight: 600; letter-spacing: .12em; color: var(--mute); }
+  .hint { margin: 0 0 8px; color: var(--mute); font-size: 12px; }
 
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(212px, 1fr)); gap: 13px; }
+  .vols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; }
   .vol {
-    display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px;
-    padding: 15px 15px 15px 13px; background: var(--card);
-    border: 1px solid var(--line); border-left: 4px solid var(--seal);
-    border-radius: 5px; text-decoration: none; color: var(--ink);
-    transition: transform .16s, box-shadow .16s, border-color .16s;
+    display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+    padding: 11px 2px; border-bottom: 1px solid var(--line);
+    text-decoration: none; color: var(--ink); transition: color .13s;
   }
-  .vol:hover { transform: translateY(-2px); border-color: #c9bda1; box-shadow: 0 8px 22px rgba(80, 66, 38, .12); }
-  .vol .no { font-family: var(--kai); font-size: 20px; color: var(--seal); opacity: .85; font-variant-numeric: tabular-nums; min-width: 2em; }
-  .vol .name { font-family: var(--kai); font-size: 19px; letter-spacing: .04em; }
+  .vol:hover { color: var(--green); }
+  .vol .name { font-family: var(--kai); font-size: 18px; letter-spacing: .04em; }
   .vol .num { color: var(--mute); font-size: 11.5px; white-space: nowrap; font-variant-numeric: tabular-nums; }
 
-  .feats { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 13px; }
-  .feat { background: rgba(251, 249, 242, .6); border: 1px solid var(--line); border-radius: 6px; padding: 16px 18px; }
-  .feat .t { display: flex; align-items: center; gap: 9px; font-weight: 600; font-size: 14px; margin-bottom: 5px; color: #4a4232; }
-  .feat .t svg { width: 18px; height: 18px; color: var(--green); flex: 0 0 18px; }
-  .feat p { margin: 0; font-size: 12.5px; color: var(--mute); }
-
-  .more { margin-top: 30px; font-size: 13px; }
-  .more a { color: var(--green); text-decoration: none; border-bottom: 1px dotted var(--green); }
-  .more a:hover { color: var(--green-d); }
-
-  footer { margin-top: 52px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--mute); font-size: 12px; }
-  footer .r { float: right; font-family: var(--kai); }
+  footer { margin-top: 44px; color: var(--mute); font-size: 12px; }
+  footer a { color: var(--mute); }
+  footer a:hover { color: var(--green); }
   @media (max-width: 620px) {
-    .wrap { padding: 0 16px 56px; }
-    header { padding-top: 40px; }
-    .stats span { padding: 7px 12px; }
+    .wrap { padding: 0 18px 48px; }
+    header { padding-top: 48px; }
+    .vols { grid-template-columns: 1fr; column-gap: 0; }
   }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <div class="seal" aria-hidden="true">问</div>
     <div class="eyebrow">1980 年代版 · 电子化</div>
     <h1>十万个为什么</h1>
-    <p class="sub">按篇重排的在线阅读版：正文逐字拼音、原书插图、知识导读与当代科学进展，可对照扫描原页。</p>
-    <div class="stats">
-      <span><b>14</b>册</span><span><b>1828</b>篇</span><span><b>逐字</b>拼音</span><span><b>原页</b>可对照</span>
-    </div>
+    <p class="sub">按篇重排的在线阅读版：正文逐字拼音、原书插图与当代科学进展，可对照扫描原页。</p>
+    <p class="meta">14 册<i>·</i>1828 篇<i>·</i>逐字拼音<i>·</i>原页可对照</p>
     <div class="entries">
-      <a class="btn primary" href="电子版/index.html">开始阅读 →</a>
-      <a class="btn" href="电子版/export/index.html">全书总目录 · 可检索</a>
-      <a class="btn" href="电子版/export/books/index.html">分册审阅版</a>
+      <a class="btn" href="电子版/index.html">开始阅读</a>
+      <a class="btn ghost" href="电子版/export/index.html">全书总目录</a>
+      <a class="quiet" href="电子版/export/books/index.html">分册审阅版</a>
     </div>
   </header>
 
   <section>
-    <div class="sec-head">
-      <h2>按册浏览</h2>
-      <p class="hint">目录支持按册折叠与题目筛选（<b>/</b> 键）；篇页可用 <b>← →</b> 翻页、切换「纸 / 白」阅读主题。</p>
-    </div>
-    <div class="grid">
-      <a class="vol" href="电子版/export/动物_1/index.html"><span class="no">壹</span><span class="name">动物 · 上</span><span class="num">141 篇</span></a>
-      <a class="vol" href="电子版/export/动物_2/index.html"><span class="no">贰</span><span class="name">动物 · 下</span><span class="num">141 篇</span></a>
-      <a class="vol" href="电子版/export/化学_1/index.html"><span class="no">叁</span><span class="name">化学 · 上</span><span class="num">135 篇</span></a>
-      <a class="vol" href="电子版/export/化学_2/index.html"><span class="no">肆</span><span class="name">化学 · 下</span><span class="num">120 篇</span></a>
-      <a class="vol" href="电子版/export/医学_1/index.html"><span class="no">伍</span><span class="name">医学 · 上</span><span class="num">132 篇</span></a>
-      <a class="vol" href="电子版/export/医学_2/index.html"><span class="no">陆</span><span class="name">医学 · 下</span><span class="num">120 篇</span></a>
-      <a class="vol" href="电子版/export/地学_1/index.html"><span class="no">柒</span><span class="name">地学</span><span class="num">119 篇</span></a>
-      <a class="vol" href="电子版/export/天文_1/index.html"><span class="no">捌</span><span class="name">天文</span><span class="num">136 篇</span></a>
-      <a class="vol" href="电子版/export/数学_1/index.html"><span class="no">玖</span><span class="name">数学</span><span class="num">119 篇</span></a>
-      <a class="vol" href="电子版/export/植物_1/index.html"><span class="no">拾</span><span class="name">植物 · 上</span><span class="num">136 篇</span></a>
-      <a class="vol" href="电子版/export/植物_2/index.html"><span class="no">拾壹</span><span class="name">植物 · 下</span><span class="num">144 篇</span></a>
-      <a class="vol" href="电子版/export/气象_1/index.html"><span class="no">拾贰</span><span class="name">气象</span><span class="num">137 篇</span></a>
-      <a class="vol" href="电子版/export/物理_1/index.html"><span class="no">拾叁</span><span class="name">物理 · 上</span><span class="num">120 篇</span></a>
-      <a class="vol" href="电子版/export/物理_2/index.html"><span class="no">拾肆</span><span class="name">物理 · 下</span><span class="num">128 篇</span></a>
-    </div>
-  </section>
-
-  <section>
-    <div class="sec-head">
-      <h2>这本在线书</h2>
-    </div>
-    <div class="feats">
-      <div class="feat">
-        <div class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h9"/></svg>逐字拼音</div>
-        <p>正文按原书逐字标注拼音，默认开启，页内可一键开关。</p>
-      </div>
-      <div class="feat">
-        <div class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>全书检索</div>
-        <p>目录按册折叠、即时筛选；阅读器支持 14 册全文检索。</p>
-      </div>
-      <div class="feat">
-        <div class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="m4 15 4-4 4 4 3-3 5 5"/></svg>原页对照</div>
-        <p>每篇文末可跳转到扫描原页，插图亦标注原页出处。</p>
-      </div>
-      <div class="feat">
-        <div class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V4h12v5M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6z"/></svg>打印友好</div>
-        <p>屏幕样式与打印样式分离，浏览器打印即是干净版式。</p>
-      </div>
-    </div>
-    <div class="more">
-      <a href="https://github.com/mazingyu/shiwan-ge-weishenme-1980s">GitHub 仓库与电子化流水线 ↗</a>
+    <h2>按册浏览</h2>
+    <p class="hint">目录可按册折叠与筛选（<b>/</b> 键）；篇页用 <b>← →</b> 翻页。</p>
+    <div class="vols">
+      <a class="vol" href="电子版/export/动物_1/index.html"><span class="name">动物 · 上</span><span class="num">141 篇</span></a>
+      <a class="vol" href="电子版/export/动物_2/index.html"><span class="name">动物 · 下</span><span class="num">141 篇</span></a>
+      <a class="vol" href="电子版/export/化学_1/index.html"><span class="name">化学 · 上</span><span class="num">135 篇</span></a>
+      <a class="vol" href="电子版/export/化学_2/index.html"><span class="name">化学 · 下</span><span class="num">120 篇</span></a>
+      <a class="vol" href="电子版/export/医学_1/index.html"><span class="name">医学 · 上</span><span class="num">132 篇</span></a>
+      <a class="vol" href="电子版/export/医学_2/index.html"><span class="name">医学 · 下</span><span class="num">120 篇</span></a>
+      <a class="vol" href="电子版/export/地学_1/index.html"><span class="name">地学</span><span class="num">119 篇</span></a>
+      <a class="vol" href="电子版/export/天文_1/index.html"><span class="name">天文</span><span class="num">136 篇</span></a>
+      <a class="vol" href="电子版/export/数学_1/index.html"><span class="name">数学</span><span class="num">119 篇</span></a>
+      <a class="vol" href="电子版/export/植物_1/index.html"><span class="name">植物 · 上</span><span class="num">136 篇</span></a>
+      <a class="vol" href="电子版/export/植物_2/index.html"><span class="name">植物 · 下</span><span class="num">144 篇</span></a>
+      <a class="vol" href="电子版/export/气象_1/index.html"><span class="name">气象</span><span class="num">137 篇</span></a>
+      <a class="vol" href="电子版/export/物理_1/index.html"><span class="name">物理 · 上</span><span class="num">120 篇</span></a>
+      <a class="vol" href="电子版/export/物理_2/index.html"><span class="name">物理 · 下</span><span class="num">128 篇</span></a>
     </div>
   </section>
 
   <footer>
-    <span class="r">问 · 十万个为什么</span>
-    文本由 1980 年代版扫描件识别、校对后重排，保留原书用字；仅供学习研究使用。
+    文本由 1980 年代版扫描件识别、校对后重排，保留原书用字；仅供学习研究使用。<a href="https://github.com/mazingyu/shiwan-ge-weishenme-1980s">GitHub 仓库 ↗</a>
   </footer>
 </div>
 </body>

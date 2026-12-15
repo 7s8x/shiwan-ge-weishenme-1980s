@@ -13,7 +13,7 @@
   var THEME_KEY = 'swhy-site-theme', themeBtn = null;
   function applyTheme(t) {
     document.documentElement.dataset.theme = t;
-    if (themeBtn) themeBtn.textContent = t === 'paper' ? '白底' : '纸色';
+    if (themeBtn) themeBtn.textContent = t === 'paper' ? '白' : '纸';
     try { localStorage.setItem(THEME_KEY, t); } catch (e) { /* 隐私模式等 */ }
   }
   try { applyTheme(localStorage.getItem(THEME_KEY) === 'paper' ? 'paper' : 'white'); }
@@ -412,24 +412,48 @@
   }
 
   /* ---------- 事件 ---------- */
-  function addThemeButton() {
+  function buildTools() {
     themeBtn = document.createElement('button');
     themeBtn.className = 'tool';
     themeBtn.id = 'btn-theme';
     themeBtn.title = '切换纸色 / 白底阅读主题';
-    themeBtn.textContent = document.documentElement.dataset.theme === 'paper' ? '白底' : '纸色';
+    themeBtn.textContent = document.documentElement.dataset.theme === 'paper' ? '白' : '纸';
     themeBtn.onclick = function () {
       applyTheme(document.documentElement.dataset.theme === 'paper' ? 'white' : 'paper');
     };
     var tools = document.querySelector('.tools');
-    tools.insertBefore(themeBtn, tools.firstChild);
+    var wrap = document.createElement('div');
+    wrap.className = 'more-wrap';
+    var more = document.createElement('button');
+    more.className = 'tool';
+    more.id = 'btn-more';
+    more.textContent = '更多';
+    more.title = '更多阅读设置';
+    var menu = document.createElement('div');
+    menu.className = 'more-menu';
+    [themeBtn, $('btn-notes'), $('btn-kids'), $('btn-print'), $('btn-share')].forEach(function (el) {
+      menu.appendChild(el);
+    });
+    wrap.appendChild(more);
+    wrap.appendChild(menu);
+    tools.appendChild(wrap);
+    function close() { menu.classList.remove('open'); }
+    more.onclick = function (e) {
+      e.stopPropagation();
+      menu.classList.toggle('open');
+    };
+    menu.addEventListener('click', function (e) {
+      if (e.target.closest('button')) close();
+    });
+    document.addEventListener('click', close);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
   }
   function setToc(v) {
     state.toc = v ? 1 : 0;
     $('layout').className = 'layout' + (state.toc ? '' : ' no-toc');
   }
   function bind() {
-    addThemeButton();
+    buildTools();
     $('btn-prev').onclick = $('btn-prev2').onclick = function () { go(state.n - 1); };
     $('btn-next').onclick = $('btn-next2').onclick = function () { go(state.n + 1); };
     $('page-no').onchange = function () { go(+this.value); };

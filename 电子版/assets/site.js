@@ -66,7 +66,7 @@
   try { savedTheme = localStorage.getItem(THEME_KEY); } catch (e) { /* 隐私模式等 */ }
   function applyTheme(t) {
     document.documentElement.dataset.siteTheme = t;
-    if (themeBtn) themeBtn.textContent = t === 'paper' ? '白底' : '纸色';
+    if (themeBtn) themeBtn.textContent = t === 'paper' ? '白' : '纸';
     try { localStorage.setItem(THEME_KEY, t); } catch (e) { /* ignore */ }
   }
   themeBtn = $('button', '', '');

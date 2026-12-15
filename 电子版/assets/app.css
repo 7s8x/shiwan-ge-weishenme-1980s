@@ -7,7 +7,7 @@
   --kids:#fff8f2; --kids-line:#f6e2cf; --kids-chip:#fdebdc;
   --kai:"Kaiti SC","STKaiti","KaiTi","楷体","Songti SC","Noto Serif CJK SC",serif;
   --ui:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
-  --body-size:27px;
+  --body-size:26px;
 }
 /* 纸色阅读主题（屏幕限定；打印走 #print-area 不受影响） */
 @media screen{
@@ -19,15 +19,14 @@
     --kids:#fbf0e3; --kids-line:#f0dcc6; --kids-chip:#f7e3cf;
     --green-l:#e2ecdc;
   }
-  html[data-theme="paper"] .topbar{box-shadow:0 1px 12px rgba(96,78,42,.1)}
-  html[data-theme="paper"] .paper{box-shadow:0 2px 16px rgba(96,78,42,.09)}
+  html[data-theme="paper"] .paper{box-shadow:0 1px 14px rgba(96,78,42,.08)}
 }
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:var(--ui)}
 body{overflow:hidden}
 #app{height:100%;display:flex;flex-direction:column}
 button{font-family:inherit;cursor:pointer}
-.topbar{height:56px;flex:0 0 56px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:0 18px;z-index:5;box-shadow:0 1px 10px rgba(20,40,30,.045)}
+.topbar{height:56px;flex:0 0 56px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:0 18px;z-index:5}
 .brand{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:600;letter-spacing:.5px;white-space:nowrap}
 .logo{width:23px;height:23px;color:#c8402f}
 .sep{width:1px;height:20px;background:var(--line)}
@@ -40,7 +39,14 @@ button{font-family:inherit;cursor:pointer}
 .tool{background:transparent;border:0;color:#4b5654;font-size:14px;padding:7px 9px;border-radius:6px;white-space:nowrap;transition:.15s}
 .tool:hover{background:var(--hover);color:var(--green-d)}
 .toc-toggle .hamb{font-size:15px;margin-right:3px}
-.tools{display:flex;align-items:center;gap:4px;margin-left:auto}
+.tools{display:flex;align-items:center;gap:2px;margin-left:auto}
+.more-wrap{position:relative;display:flex;align-items:center}
+.more-menu{display:none;position:absolute;top:calc(100% + 8px);right:0;z-index:20;min-width:148px;
+  background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px;
+  box-shadow:0 10px 28px rgba(20,40,30,.12)}
+.more-menu.open{display:block}
+.more-menu .tool{display:flex;width:100%;justify-content:flex-start;text-align:left;padding:8px 10px;border-radius:6px;font-size:13px}
+#btn-more::after{content:" ▾";font-size:10px;opacity:.55}
 .size-btn{padding:7px 8px}
 .size-btn.active{color:var(--green);font-weight:600}
 .tool.primary,.tool.on{background:var(--green);color:#fff;font-weight:600}
@@ -67,7 +73,7 @@ button{font-family:inherit;cursor:pointer}
 .global-item em{font-style:normal;color:#b4402f;background:#fff0e9}
 .side-foot{padding:10px 18px;font-size:11px;color:#a5b0ac;border-top:1px solid var(--line)}
 .main{flex:1;overflow-y:auto;scroll-behavior:smooth;padding:18px clamp(16px,4vw,58px) 40px}
-.paper{max-width:940px;margin:0 auto;background:var(--paper);border:1px solid #e8ece9;border-radius:4px;box-shadow:0 2px 16px rgba(20,40,30,.04);padding:26px clamp(24px,4.6vw,64px) 46px;min-height:70vh}
+.paper{max-width:940px;margin:0 auto;background:var(--paper);border:1px solid var(--line);border-radius:4px;box-shadow:0 1px 12px rgba(20,40,30,.035);padding:26px clamp(24px,4.6vw,64px) 46px;min-height:70vh}
 .page-head{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:38px}
 .page-title{font-size:15px;color:#4d5855}
 .pager{display:flex;align-items:center;gap:8px}
@@ -110,25 +116,21 @@ button{font-family:inherit;cursor:pointer}
 .kids-card{background:var(--kids);border:1px solid var(--kids-line);border-left:4px solid #e08b45;border-radius:4px;padding:14px 18px;margin-bottom:18px;font-size:13px;line-height:1.8;color:#6b4c31}
 .kids-card b{color:#9a5720}
 .rare{display:inline-block;background:var(--kids-chip);border-radius:3px;padding:0 6px;margin:0 3px;font-family:var(--kai);font-size:15px;color:#a25d20}
-.article-title{font-family:var(--kai);font-size:24px;font-weight:600;color:#2b332e;line-height:1.6;margin:28px 0 26px;letter-spacing:.05em;
-  display:flex;align-items:center;justify-content:center;gap:18px}
-.article-title::before,.article-title::after{content:"";flex:0 0 48px;height:1px}
-.article-title::before{background:linear-gradient(to right,transparent,var(--line))}
-.article-title::after{background:linear-gradient(to left,transparent,var(--line))}
-@keyframes swhy-in{from{opacity:.15;transform:translateY(5px)}to{opacity:1;transform:none}}
-#paper.fade{animation:swhy-in .3s ease}
-.content{font-family:var(--kai);font-size:var(--body-size);line-height:2.05;color:var(--content);letter-spacing:.01em;text-align:justify}
-.content.size2{--body-size:31px}
-.content.kids{--body-size:30px;line-height:2.25}
-.content p{margin:0 0 .75em;text-indent:2em}
+.article-title{font-family:var(--kai);font-size:23px;font-weight:600;color:#2b332e;line-height:1.6;margin:26px 0 24px;letter-spacing:.05em;text-align:center}
+@keyframes swhy-in{from{opacity:.3}to{opacity:1}}
+#paper.fade{animation:swhy-in .22s ease}
+.content{font-family:var(--kai);font-size:var(--body-size);line-height:1.9;color:var(--content);letter-spacing:.02em;text-align:justify}
+.content.size2{--body-size:30px}
+.content.kids{--body-size:29px;line-height:2.1}
+.content p{margin:0 0 .85em;text-indent:2em}
 .art-head{font-family:var(--ui);font-size:19px;font-weight:600;color:var(--green-d);text-align:center;margin:1.1em 0 .8em;line-height:1.6}
 .art-head small{display:block;font-size:11px;color:var(--muted);font-weight:400;margin-top:4px}
 .author{text-align:right;font-size:.62em;color:#6a7470;margin:.6em 0 0}
 ruby{ruby-position:over;-webkit-ruby-position:before}
 rt{font-family:"PingFang SC",var(--ui);font-size:.46em;color:#2b6f9c;letter-spacing:0;font-weight:400;transform:translateY(2px)}
 /* 拼音模式不用两端对齐：ruby 是原子行内盒，justify 在各引擎里拉伸方式不一致 */
-.content.pinyin{line-height:2.55;letter-spacing:.055em;text-align:left}
-.content.pinyin p{margin-bottom:.85em}
+.content.pinyin{line-height:2.35;letter-spacing:.05em;text-align:left}
+.content.pinyin p{margin-bottom:.72em}
 .content.pinyin ruby{ruby-align:center}
 .illus{margin-top:30px;padding-top:18px;border-top:1px solid var(--line)}
 .illus-head{font-family:var(--ui);font-size:13px;color:var(--muted);margin-bottom:14px;display:flex;justify-content:space-between}
