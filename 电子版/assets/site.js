@@ -58,7 +58,23 @@
     ctrl = null;
   }
 
-  var prevA = null, nextA = null, search = null, count = null, foldBtn = null, empty = null;
+  var prevA = null, nextA = null, search = null, count = null, foldBtn = null, empty = null, themeBtn = null;
+
+  /* 阅读主题：纸 / 白，记忆在本机 */
+  var THEME_KEY = 'swhy-site-theme';
+  var savedTheme = null;
+  try { savedTheme = localStorage.getItem(THEME_KEY); } catch (e) { /* 隐私模式等 */ }
+  function applyTheme(t) {
+    document.documentElement.dataset.siteTheme = t;
+    if (themeBtn) themeBtn.textContent = t === 'paper' ? '白底' : '纸色';
+    try { localStorage.setItem(THEME_KEY, t); } catch (e) { /* ignore */ }
+  }
+  themeBtn = $('button', '', '');
+  themeBtn.title = '切换纸色 / 白底阅读主题';
+  themeBtn.onclick = function () {
+    applyTheme(document.documentElement.dataset.siteTheme === 'paper' ? 'white' : 'paper');
+  };
+  applyTheme(savedTheme === 'paper' ? 'paper' : 'white');
 
   if (isArticle || isBook) {
     if (isArticle) {
@@ -77,6 +93,7 @@
       actions.appendChild(toToc);
       actions.appendChild(link('分册目录', 'index.html'));
     }
+    actions.appendChild(themeBtn);
     takeCtrl();
   }
 
@@ -95,6 +112,7 @@
     var readerLink = link('阅读器', reader);
     readerLink.classList.add('site-reader');
     actions.appendChild(readerLink);
+    actions.appendChild(themeBtn);
     empty = $('div', 'site-empty', '没有匹配的篇目');
     empty.hidden = true;
     if (tocs.length) tocs[tocs.length - 1].parentNode.insertBefore(empty, tocs[tocs.length - 1].nextSibling);
@@ -170,6 +188,7 @@
       var h = document.documentElement.scrollHeight - window.innerHeight;
       progress.firstChild.style.width = (h > 0 ? Math.min(100, window.scrollY / h * 100) : 0) + '%';
       toTop.classList.toggle('show', window.scrollY > 600);
+      bar.classList.toggle('scrolled', window.scrollY > 8);
       ticking = false;
     });
   }

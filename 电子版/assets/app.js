@@ -9,6 +9,16 @@
   C.concepts.forEach(function (c) { conceptMap[c.id] = c; });
   var volCache = {}, searchData = null, loadingSearch = null, progressOpen = false;
 
+  /* 阅读主题：纸 / 白，记忆在本机（与静态书页共用同一个键） */
+  var THEME_KEY = 'swhy-site-theme', themeBtn = null;
+  function applyTheme(t) {
+    document.documentElement.dataset.theme = t;
+    if (themeBtn) themeBtn.textContent = t === 'paper' ? '白底' : '纸色';
+    try { localStorage.setItem(THEME_KEY, t); } catch (e) { /* 隐私模式等 */ }
+  }
+  try { applyTheme(localStorage.getItem(THEME_KEY) === 'paper' ? 'paper' : 'white'); }
+  catch (e) { applyTheme('white'); }
+
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -290,6 +300,8 @@
         else openPdf(l.v, l.p);
       };
     });
+    var paper = $('paper');
+    paper.classList.remove('fade'); void paper.offsetWidth; paper.classList.add('fade');
   }
   function go(n) {
     var d = volCache[state.v]; if (!d) return;
@@ -400,11 +412,24 @@
   }
 
   /* ---------- 事件 ---------- */
+  function addThemeButton() {
+    themeBtn = document.createElement('button');
+    themeBtn.className = 'tool';
+    themeBtn.id = 'btn-theme';
+    themeBtn.title = '切换纸色 / 白底阅读主题';
+    themeBtn.textContent = document.documentElement.dataset.theme === 'paper' ? '白底' : '纸色';
+    themeBtn.onclick = function () {
+      applyTheme(document.documentElement.dataset.theme === 'paper' ? 'white' : 'paper');
+    };
+    var tools = document.querySelector('.tools');
+    tools.insertBefore(themeBtn, tools.firstChild);
+  }
   function setToc(v) {
     state.toc = v ? 1 : 0;
     $('layout').className = 'layout' + (state.toc ? '' : ' no-toc');
   }
   function bind() {
+    addThemeButton();
     $('btn-prev').onclick = $('btn-prev2').onclick = function () { go(state.n - 1); };
     $('btn-next').onclick = $('btn-next2').onclick = function () { go(state.n + 1); };
     $('page-no').onchange = function () { go(+this.value); };
