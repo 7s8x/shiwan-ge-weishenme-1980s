@@ -201,7 +201,7 @@ rt{font-family:"PingFang SC",var(--ui);font-size:.48em;color:#2b6f9c;letter-spac
   #toast{max-width:86vw;bottom:20px}
 }
 @media screen{
-/* ---------- ADHD 友好阅读：明显更疏朗的无衬线窄栏版式 + 视觉引导 ---------- */
+/* ---------- ADHD 友好阅读：语义焦点着色 + 长段渐变 + 动态衰减 ---------- */
 html[data-adhd="1"]{
   --kai:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","PingFang TC",system-ui,sans-serif;
   --content:#18201d;
@@ -215,19 +215,47 @@ html[data-adhd="1"] .paper{max-width:780px}
 html[data-adhd="1"] .article-title{font-size:28px}
 #btn-more.has-on{color:var(--green);font-weight:600}
 #btn-more.has-on::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--green);margin-right:4px;vertical-align:1px}
-html[data-adhd-guide="focus"] .content p{cursor:pointer;border-radius:6px;transition:opacity .18s ease,background-color .18s ease}
-html[data-adhd-guide="focus"] body.adhd-has-focus .content p:not(.adhd-focus){opacity:.22}
-html[data-adhd-guide="focus"] .content p.adhd-focus{background:rgba(255,224,92,.34);box-shadow:0 0 0 12px rgba(255,224,92,.34)}
+
+/* 视觉主通道：低对比灰底文字 + 语义锚点（琥珀=结论/转折，深蓝=关键实体） */
+html[data-adhd="1"]:not([data-adhd-guide="off"]) .content{color:#6f7a76}
+html[data-adhd="1"]:not([data-adhd-guide="off"]) .content p{transition:opacity .25s ease,color .25s ease;cursor:pointer}
+html[data-adhd="1"]:not([data-adhd-guide="off"]) .content .adhd-mark--amber{color:#b9660f;font-weight:500}
+html[data-adhd="1"]:not([data-adhd-guide="off"]) .content .adhd-mark--blue{color:#24638f;font-weight:500}
+html[data-adhd="1"]:not([data-adhd-guide="off"]) .content p.adhd-focus{opacity:1;color:#2f3a36}
+/* 动态衰减：已读褪成纯灰，未读半透明，屏幕只有一个视觉中心 */
+html[data-adhd="1"]:not([data-adhd-guide="off"]) .content p.adhd-read{opacity:.5;color:#9aa4a0}
+html[data-adhd="1"]:not([data-adhd-guide="off"]) .content p.adhd-read .adhd-mark{color:inherit !important;font-weight:400}
+html[data-adhd="1"]:not([data-adhd-guide="off"]) .content p.adhd-read rt{color:#aab3b0}
+html[data-adhd="1"]:not([data-adhd-guide="off"]) .content p.adhd-unread{opacity:.55}
+
+/* 底层辅助线：超过 5 行的长段或开启「沉浸长读」时，基础文字叠加极低对比灰蓝→灰紫渐变 */
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  html[data-adhd="1"]:not([data-adhd-guide="off"]) .content p.adhd-long,
+  html[data-adhd="1"][data-adhd-immersive="1"]:not([data-adhd-guide="off"]) .content p{
+    background-image:linear-gradient(180deg,#5b6672 0%,#6b6070 100%);
+    -webkit-background-clip:text;background-clip:text;
+    color:transparent;-webkit-text-fill-color:transparent;
+  }
+  html[data-adhd="1"]:not([data-adhd-guide="off"]) .content p.adhd-long rt,
+  html[data-adhd="1"][data-adhd-immersive="1"]:not([data-adhd-guide="off"]) .content p rt,
+  html[data-adhd="1"]:not([data-adhd-guide="off"]) .content p.adhd-long .adhd-mark,
+  html[data-adhd="1"][data-adhd-immersive="1"]:not([data-adhd-guide="off"]) .content p .adhd-mark{-webkit-text-fill-color:currentColor}
+  html[data-adhd="1"]:not([data-adhd-guide="off"]) .content p.adhd-read,
+  html[data-adhd="1"][data-adhd-immersive="1"]:not([data-adhd-guide="off"]) .content p.adhd-read{
+    background-image:none;color:#9aa4a0;-webkit-text-fill-color:currentColor;
+  }
+}
+
+.adhd-ruler{position:fixed;left:0;right:0;top:0;height:120px;z-index:4;pointer-events:none;opacity:0;
+  background:rgba(255,221,87,.2);border-top:2px solid rgba(224,168,36,.55);border-bottom:2px solid rgba(224,168,36,.55);
+  box-shadow:0 0 0 100vmax rgba(18,24,22,.28);transition:opacity .15s ease;will-change:transform}
+.adhd-ruler.show{opacity:1}
 @media (max-width:900px){
   html[data-adhd="1"]{--body-size:28px}
   html[data-adhd="1"] .content.size2,html[data-adhd="1"] .content.kids{--body-size:28px}
   html[data-adhd="1"] .paper{padding:18px 18px 30px;max-width:none}
   html[data-adhd="1"] .article-title{font-size:24px}
 }
-.adhd-ruler{position:fixed;left:0;right:0;top:0;height:120px;z-index:4;pointer-events:none;opacity:0;
-  background:rgba(255,221,87,.2);border-top:2px solid rgba(224,168,36,.55);border-bottom:2px solid rgba(224,168,36,.55);
-  box-shadow:0 0 0 100vmax rgba(18,24,22,.28);transition:opacity .15s ease;will-change:transform}
-.adhd-ruler.show{opacity:1}
 }
 
 @media print{

@@ -179,8 +179,11 @@ def article_html(art, cat, concepts, subj, illus, total, stamp, nav, img_prefix)
     h = [f'<h1>{esc(art["title"])}</h1>']
     # 1) 正文（默认逐字拼音）
     h.append('<div class="body">')
-    for t, py in zip(art['paras'], art['py']):
-        h.append(f'<p>{rich(t, py)}</p>')
+    anchors = art.get('anchors') or []
+    for i, (t, py) in enumerate(zip(art['paras'], art['py'])):
+        an = anchors[i] if i < len(anchors) and (anchors[i].get('a') or anchors[i].get('b')) else None
+        attr = f' data-anchors="{esc(json.dumps(an, ensure_ascii=False, separators=(",", ":")))}"' if an else ''
+        h.append(f'<p{attr}>{rich(t, py)}</p>')
     if art.get('author'):
         h.append(f'<div class="author">（{esc(art["author"])}）</div>')
     h.append('</div>')

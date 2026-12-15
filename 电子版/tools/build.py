@@ -513,6 +513,72 @@ def core_of(title, paras, cids, concepts, meta):
 
 
 GEN_TAGS_SKIP = set('处理 形成 发生 变化 出现 开始 进行 能测 是从 作用 结果 原因 问题 方法 情况 过程'.split())
+ANCHOR_TRANS = ('但是', '可是', '不过', '然而', '因此', '所以', '因而', '于是', '总之', '其实', '原来', '可见')
+
+
+def conclusion_clause(text, summary):
+    """摘要句所在段落里最像结论的那个子句（含因果/解释提示词，否则取末句），过长不要。"""
+    s = re.sub(r'[。！？；，、\s…]+$', '', str(summary or ''))
+    if len(s) < 8:
+        return None
+    head = s[:24]
+    i = text.find(head)
+    if i < 0:
+        return None
+    end = text.find('。', i)
+    sent = text[i:(end if end > 0 else i + len(s))]
+    clauses = [c for c in re.split(r'[，；：]', sent) if len(c) >= 4]
+    if not clauses:
+        return None
+    pick = None
+    for c in clauses:
+        if re.search(r'因为|由于|所以|因此|其实|原来|就是|是指|主要|靠|才能|就会|便能', c):
+            pick = c
+            break
+    pick = pick or clauses[-1]
+    return pick if 4 <= len(pick) <= 34 else None
+
+
+def para_anchors(paras, summary, core):
+    """每段的语义锚点：a=结论子句/转折词（琥珀），b=关键实体（深蓝）。由 jieba 在构建期计算。"""
+    if not _HAS_JIEBA:
+        return []
+    try:
+        import jieba.analyse
+    except Exception:
+        return []
+    entities = [c for c in (core or []) if len(c) >= 2]
+    out = []
+    for text in paras:
+        amber, blue = [], []
+        cl = conclusion_clause(text, summary)
+        if cl:
+            amber.append(cl)
+        for w in ANCHOR_TRANS:
+            if len(amber) >= 3:
+                break
+            i = text.find(w)
+            if i < 0:
+                continue
+            if any(i >= text.find(a) and i < text.find(a) + len(a) for a in amber):
+                continue
+            amber.append(w)
+        cands = list(entities)
+        try:
+            for w in jieba.analyse.extract_tags(text, topK=6, allowPOS=('n', 'nr', 'ns', 'nt', 'nz', 'vn', 'an')):
+                if w not in cands:
+                    cands.append(w)
+        except Exception:
+            pass
+        for w in cands:
+            if len(blue) >= 3:
+                break
+            if len(w) < 2 or w in LIGHT_WORDS or w in STOP_TITLE or w in GEN_TAGS_SKIP or w in amber:
+                continue
+            if w in text and w not in blue and not any(w in a for a in amber):
+                blue.append(w)
+        out.append({'a': amber, 'b': blue})
+    return out
 
 
 def build_volume(stem, meta, catalog_all, concepts, subj_notes, common):
@@ -817,6 +883,7 @@ def build_volume(stem, meta, catalog_all, concepts, subj_notes, common):
             'paras': paras, 'py': [syllables(s) for s in paras],
             'author': authors[-1] if authors else '',
             'annLinks': ann.get('links'),
+            'anchors': para_anchors(paras, sm, core),
             'notes': [x for x in notes.get(str(i + 1), []) if x.get('status') == 'approved'],
         })
     alltext = ''.join(a['text'] for a in articles)

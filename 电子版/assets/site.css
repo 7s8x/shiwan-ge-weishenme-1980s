@@ -194,12 +194,43 @@
   html.site-on[data-adhd="1"] body { max-width: 660px; }
   html.site-on[data-adhd="1"] h1 { font-size: 28px; }
   html.site-on[data-adhd="1"] .body rt { opacity: .82; }
-  html.site-on[data-adhd-guide="focus"] .body p {
-    cursor: pointer; border-radius: 6px; transition: opacity .18s ease, background-color .18s ease;
+
+  /* 视觉主通道：低对比灰底文字 + 语义锚点（琥珀=结论/转折，深蓝=关键实体） */
+  html.site-on[data-adhd="1"]:not([data-adhd-guide="off"]) body .body { color: #6f7a76; }
+  html.site-on[data-adhd="1"]:not([data-adhd-guide="off"]) .body p {
+    transition: opacity .25s ease, color .25s ease; cursor: pointer;
   }
-  html.site-on[data-adhd-guide="focus"] body.adhd-has-focus .body p:not(.adhd-focus) { opacity: .22; }
-  html.site-on[data-adhd-guide="focus"] .body p.adhd-focus {
-    background: rgba(255, 224, 92, .34); box-shadow: 0 0 0 12px rgba(255, 224, 92, .34);
+  html.site-on[data-adhd="1"]:not([data-adhd-guide="off"]) .body .adhd-mark--amber { color: #b9660f; font-weight: 500; }
+  html.site-on[data-adhd="1"]:not([data-adhd-guide="off"]) .body .adhd-mark--blue { color: #24638f; font-weight: 500; }
+  html.site-on[data-adhd="1"]:not([data-adhd-guide="off"]) .body p.adhd-focus {
+    opacity: 1; color: #2f3a36;
+  }
+  /* 动态衰减：已读褪成纯灰，未读半透明，屏幕只有一个视觉中心 */
+  html.site-on[data-adhd="1"]:not([data-adhd-guide="off"]) .body p.adhd-read {
+    opacity: .5; color: #9aa4a0;
+  }
+  html.site-on[data-adhd="1"]:not([data-adhd-guide="off"]) .body p.adhd-read .adhd-mark { color: inherit !important; font-weight: 400; }
+  html.site-on[data-adhd="1"]:not([data-adhd-guide="off"]) .body p.adhd-read rt { color: #aab3b0; }
+  html.site-on[data-adhd="1"]:not([data-adhd-guide="off"]) .body p.adhd-unread { opacity: .55; }
+
+  /* 底层辅助线：超过 5 行的长段或开启「沉浸长读」时，基础文字叠加极低对比灰蓝→灰紫渐变 */
+  @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+    html.site-on[data-adhd="1"]:not([data-adhd-guide="off"]) .body p.adhd-long,
+    html.site-on[data-adhd="1"][data-adhd-immersive="1"]:not([data-adhd-guide="off"]) .body p {
+      background-image: linear-gradient(180deg, #5b6672 0%, #6b6070 100%);
+      -webkit-background-clip: text; background-clip: text;
+      color: transparent; -webkit-text-fill-color: transparent;
+    }
+    html.site-on[data-adhd="1"]:not([data-adhd-guide="off"]) .body p.adhd-long rt,
+    html.site-on[data-adhd="1"][data-adhd-immersive="1"]:not([data-adhd-guide="off"]) .body p rt,
+    html.site-on[data-adhd="1"]:not([data-adhd-guide="off"]) .body p.adhd-long .adhd-mark,
+    html.site-on[data-adhd="1"][data-adhd-immersive="1"]:not([data-adhd-guide="off"]) .body p .adhd-mark {
+      -webkit-text-fill-color: currentColor;
+    }
+    html.site-on[data-adhd="1"]:not([data-adhd-guide="off"]) .body p.adhd-read,
+    html.site-on[data-adhd="1"][data-adhd-immersive="1"]:not([data-adhd-guide="off"]) .body p.adhd-read {
+      background-image: none; color: #9aa4a0; -webkit-text-fill-color: currentColor;
+    }
   }
   .adhd-ruler {
     position: fixed; left: 0; right: 0; top: 0; height: 120px; z-index: 4; pointer-events: none; opacity: 0;
