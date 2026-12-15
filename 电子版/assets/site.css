@@ -12,7 +12,7 @@
   /* 顶部工具条：固定在最上方，只用一条细线分隔 */
   .site-bar {
     position: fixed; top: 0; left: 0; right: 0; height: 52px; z-index: 40;
-    display: flex; align-items: center; gap: 12px; padding: 0 max(16px, calc((100vw - 820px) / 2 + 20px));
+    display: flex; align-items: center; gap: 12px; padding: 0 max(16px, calc((100vw - 780px) / 2 + 20px));
     background: var(--site-bar-bg); border-bottom: 1px solid var(--site-line);
     backdrop-filter: saturate(160%) blur(8px); -webkit-backdrop-filter: saturate(160%) blur(8px);
     font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
@@ -53,7 +53,7 @@
 
   html.site-on body { padding-top: 82px; }
   @media (min-width: 700px) {
-    html.site-on body { max-width: 820px; padding-left: clamp(30px, 5vw, 56px); padding-right: clamp(30px, 5vw, 56px);
+    html.site-on body { max-width: 780px; padding-left: clamp(30px, 5vw, 56px); padding-right: clamp(30px, 5vw, 56px);
       border: 1px solid #edf1ef; border-top: 0; box-shadow: 0 1px 20px rgba(20, 40, 30, .04); }
   }
 
@@ -61,9 +61,9 @@
   h1 { font-family: var(--kai); letter-spacing: .05em; font-size: 26px; font-weight: 600; color: #2b332e; }
 
   /* 正文排版（儿童向默认）：大字号、宽行距与字距、较大的拼音注音 */
-  html.site-on body .body { font-size: 22px; line-height: 2.0; letter-spacing: .04em; }
+  html.site-on body .body { font-size: 24px; line-height: 2.05; letter-spacing: .045em; }
   html.site-on body .body p { margin-bottom: .9em; }
-  html.site-on body.pinyin-on .body { line-height: 2.65; letter-spacing: .11em; text-align: left; }
+  html.site-on body.pinyin-on .body { line-height: 2.7; letter-spacing: .115em; text-align: left; }
   html.site-on body.pinyin-on .body p { margin-bottom: .85em; }
   .body rt { font-size: .52em; }
 
@@ -133,9 +133,9 @@
     .site-search { width: auto; flex: 1 1 92px; min-width: 64px; max-width: none; font-size: 16px; padding: 6px 10px; }
     .site-count { font-size: 11px; padding: 0 4px; }
     html.site-on body { padding-top: 76px; padding-left: 16px; padding-right: 16px; }
-    html.site-on body .body { font-size: 21px; line-height: 2.0; letter-spacing: .04em; }
-    html.site-on body.pinyin-on .body { line-height: 2.55; letter-spacing: .105em; }
-    h1 { font-size: 22px; }
+    html.site-on body .body { font-size: 26px; line-height: 2.0; letter-spacing: .05em; }
+    html.site-on body.pinyin-on .body { line-height: 2.65; letter-spacing: .12em; }
+    h1 { font-size: 25px; }
     .top { font-size: 11px; }
     .navbar { padding: 4px 0; -webkit-overflow-scrolling: touch; }
     .navbar a { margin-right: 16px; padding: 8px 0; font-size: 13px; }

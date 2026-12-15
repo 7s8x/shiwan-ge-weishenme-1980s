@@ -4,7 +4,7 @@
 输出 export/<册>/NNN.html、export/<册>/index.html、export/index.html。
 由 tools/swhy.py export 调用；文件完全由数据生成，可随时重建。
 """
-import json, re, shutil, sys
+import hashlib, json, re, shutil, sys
 from pathlib import Path
 
 APP = Path(__file__).resolve().parents[1]
@@ -141,10 +141,27 @@ CTRL = """
 VIEWPORT = '<meta name="viewport" content="width=device-width,initial-scale=1">'
 
 
+_ASSET_VER = None
+
+
+def asset_ver():
+    """按 site.css / site.js 内容计算短哈希，拼进 URL 防止手机浏览器与微信长期缓存旧样式。"""
+    global _ASSET_VER
+    if _ASSET_VER is None:
+        h = hashlib.sha1()
+        for name in ('site.css', 'site.js'):
+            p = APP / 'assets' / name
+            if p.exists():
+                h.update(p.read_bytes())
+        _ASSET_VER = h.hexdigest()[:8]
+    return _ASSET_VER
+
+
 def site_assets(up):
     """在线阅读增强层（仅屏幕生效，打印 / 合订本 PDF 版式不变）；up 为本页到 电子版/ 的前缀。"""
-    return (f'<link rel="stylesheet" href="{up}assets/site.css">'
-            f'<script defer src="{up}assets/site.js"></script>')
+    v = asset_ver()
+    return (f'<link rel="stylesheet" href="{up}assets/site.css?v={v}">'
+            f'<script defer src="{up}assets/site.js?v={v}"></script>')
 
 
 def article_html(art, cat, concepts, subj, illus, total, stamp, nav, img_prefix):
