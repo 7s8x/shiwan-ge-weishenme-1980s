@@ -11,11 +11,12 @@
   python3 tools/swhy.py approve notes --vol V --n 22              （强模型/人工）
   python3 tools/swhy.py reset {proof|annotate|notes} --vol V --n 22（强模型/人工）
   python3 tools/swhy.py sample {proof|annotate} --vol V [--k 10]  抽查已合入结果（强模型/人工）
+  python3 tools/swhy.py prune proof --vol V                  清除失效校对条目（强模型/人工）
   python3 tools/swhy.py export                                   生成每篇打印版 HTML 与全书/各册目录（export/）
   python3 tools/swhy.py pdf [--vol V] [--limit N] [--pinyin]    合成带书签的合订本 PDF（人工/强模型）
   python3 tools/swhy.py smoke                                    发布前静态自检
 """
-import argparse, importlib.util, json, shutil, subprocess, sys
+import argparse, collections, importlib.util, json, shutil, subprocess, sys
 from pathlib import Path
 
 APP = Path(__file__).resolve().parents[1]
@@ -401,6 +402,29 @@ def cmd_reset(a):
     return 0
 
 
+def cmd_prune(a):
+    """清掉构建时定位不到的失效校对条目（新旧修订重叠后的无效残留，不改动正文）。"""
+    import tasks as T
+    f = WORK / 'diag' / f'{a.vol}.json'
+    if not f.exists():
+        print('先运行 python3 tools/swhy.py build 生成诊断'); return 1
+    stale = json.loads(f.read_text()).get('proof_stale', [])
+    if not stale:
+        print('没有失效校对条目'); return 0
+    keys = collections.defaultdict(set)
+    for e in stale:
+        keys[e['n']].add((e['context'], e['from'], e['to']))
+    d = json.loads(T.corr_file(a.vol, a.kind).read_text())
+    removed = 0
+    for n, ks in keys.items():
+        lst = d.get(str(n), [])
+        keep = [e for e in lst if (e['context'], e['from'], e['to']) not in ks]
+        removed += len(lst) - len(keep)
+        T.corr_update(a.vol, a.kind, n, keep or None)
+    print(f'清除 {a.vol} 失效校对条目 {removed} 条（涉及 {len(keys)} 篇）')
+    return 0
+
+
 def main():
     global a_all
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -431,6 +455,7 @@ def main():
             p.add_argument('--n', required=True)
     p = sp.add_parser('review'); p.add_argument('action', choices=['list', 'accept', 'reject'])
     p.add_argument('id', nargs='?'); p.add_argument('--vol')
+    p = sp.add_parser('prune'); p.add_argument('kind', choices=['proof']); p.add_argument('--vol', required=True)
     p = sp.add_parser('sample'); p.add_argument('kind', choices=['proof', 'annotate'])
     p.add_argument('--vol', required=True); p.add_argument('--k', type=int, default=10)
     p.add_argument('--seed', type=int, default=0)
@@ -460,7 +485,7 @@ def main():
         sys.exit(run('export_pdf.py', *args))
     sys.exit({'next': cmd_next, 'status': cmd_status, 'setup': cmd_setup, 'smoke': cmd_smoke,
               'tasks': cmd_tasks, 'submit': cmd_submit, 'review': cmd_review, 'sample': cmd_sample,
-              'approve': cmd_approve, 'reset': cmd_reset}[a.cmd](a))
+              'approve': cmd_approve, 'reset': cmd_reset, 'prune': cmd_prune}[a.cmd](a))
 
 
 if __name__ == '__main__':
