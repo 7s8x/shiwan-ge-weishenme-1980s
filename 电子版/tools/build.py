@@ -314,6 +314,21 @@ def topics_of(title, body, concepts):
 
 
 PY_FIX = {'萎': 'wěi'}  # pypinyin 把「萎」误读成 wēi，原书注音为 wěi
+# 词组级读音覆写：pypinyin 短语词典把多音字读错处，以原书〔〕注音或词义为准
+# 前半是原书注音可考的字，后半是「的哥/上声/叫化子」等短语词典误命中
+PHRASE_PY = {
+    '海蜇': 'hǎi zhé', '螫': 'zhē', '嘬': 'zuō', '蜚蠊': 'fěi lián',
+    '鮟鱇': 'ān kāng', '魟': 'gōng', '嘌呤': 'piāo lǐng',
+    '桃脯': 'táo fǔ', '杏脯': 'xìng fǔ', '蛤贝': 'gé bèi', '拶': 'zǎn',
+    '的哥': 'de gē', '的士': 'de shì', '叫化学': 'jiào huà xué',
+    '上声音': 'shàng shēng yīn', '尾部': 'wěi bù', '乘凉': 'chéng liáng',
+    '乘数': 'chéng shù', '供应': 'gōng yìng', '供观': 'gōng guān',
+    '供驾': 'gōng jià', '大黄鱼': 'dà huáng yú', '压板': 'yā bǎn',
+    '和了': 'hé liǎo', '和花': 'hé huā', '和寄': 'hé jì',
+    '别看': 'bié kàn', '多看': 'duō kàn', '剪刀把': 'jiǎn dāo bǎ',
+    '等差': 'děng chā', '公差': 'gōng chā', '差不多': 'chà bù duō',
+    '差异': 'chā yì', '做奇': 'zuò jī', '虾蛤': 'xiā gé',
+}
 # 个别篇的署名被同页插图标注抢占（原页署名为张德颐）
 AUTHOR_FIX = {('《十万个为什么》植物_1', 3): '张德颐'}
 
@@ -321,8 +336,13 @@ AUTHOR_FIX = {('《十万个为什么》植物_1', 3): '张德颐'}
 def syllables(s):
     out = []
     for run in CJK_RUN.findall(s):
-        for ch, py in zip(run, pinyin(run, style=Style.TONE, heteronym=False)):
-            out.append(PY_FIX.get(ch, py[0]))
+        pys = [PY_FIX.get(ch, py[0]) for ch, py in zip(run, pinyin(run, style=Style.TONE, heteronym=False))]
+        for phrase, reading in PHRASE_PY.items():
+            k, new = run.find(phrase), reading.split()
+            while k >= 0:
+                pys[k:k + len(new)] = new
+                k = run.find(phrase, k + 1)
+        out.extend(pys)
     return ' '.join(out)
 
 
