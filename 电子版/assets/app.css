@@ -1,3 +1,5 @@
+/* Kaiti SC 把「鳍」(U+9CCD) 画成带四点魚旁的旧字形，单独用宋体兜底该码位 */
+@font-face{font-family:"SWHYGlyphFix";src:local("Songti SC"),local("STSong"),local("SimSun");unicode-range:U+9CCD;}
 :root{
   --green:#0f7a60; --green-d:#0b604c; --green-l:#e7f3ee; --ink:#20262a;
   --muted:#7d8b88; --line:#e3e9e6; --paper:#fff; --bg:#f4f6f5;
@@ -5,7 +7,7 @@
   --btn-line:#dce4e0; --hover:var(--hover); --card:#f7fbf9; --card-line:#e2efe9; --chip:#eaf3f0;
   --warm:#fbfaf6; --warm-line:#efe9d9; --warm-chip:#f5eccf; --warm-chip2:#eddfb9;
   --kids:#fff8f2; --kids-line:#f6e2cf; --kids-chip:#fdebdc;
-  --kai:"Kaiti SC","STKaiti","KaiTi","楷体","Songti SC","Noto Serif CJK SC",serif;
+  --kai:"SWHYGlyphFix","Kaiti SC","STKaiti","KaiTi","楷体","Songti SC","Noto Serif CJK SC",serif;
   --ui:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
   --body-size:28px;
 }

@@ -1,11 +1,13 @@
 /* 在线阅读增强层：只作用于屏幕，不改变原有打印 / 合订本 PDF 版式。
    由 tools/export_html.py 生成的静态页引入，配套 assets/site.js。 */
 @media screen {
+  /* Kaiti SC 把「鳍」(U+9CCD) 画成带四点魚旁的旧字形，单独用宋体兜底该码位 */
+  @font-face{font-family:"SWHYGlyphFix";src:local("Songti SC"),local("STSong"),local("SimSun");unicode-range:U+9CCD;}
   :root {
     --site-green: #0f7a60; --site-line: #e3e9e6; --site-ink: #20262a; --site-mute: #7d8b88;
     --site-row-hover: #f4faf7;
     --site-bar-bg: rgba(255, 255, 255, .96); --site-btn: #fff; --site-btn-line: #dce4e0;
-    --kai: "Kaiti SC", "STKaiti", "KaiTi", "楷体", "Songti SC", serif;
+    --kai: "SWHYGlyphFix", "Kaiti SC", "STKaiti", "KaiTi", "楷体", "Songti SC", serif;
   }
   html.site-on { scroll-padding-top: 104px; scroll-behavior: smooth; }
 

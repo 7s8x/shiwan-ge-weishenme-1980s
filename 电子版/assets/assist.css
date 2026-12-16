@@ -55,7 +55,7 @@ html[data-assist="1"] {
   --as-font: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "PingFang TC", system-ui, sans-serif;
   --as-lh: 2.3; --as-lh-py: 2.85; --as-ls: .06em; --as-ls-py: .14em;
 }
-html[data-assist="1"][data-as-font="serif"] { --as-font: "Kaiti SC", "STKaiti", "KaiTi", "楷体", "Songti SC", serif; }
+html[data-assist="1"][data-as-font="serif"] { --as-font: "SWHYGlyphFix", "Kaiti SC", "STKaiti", "KaiTi", "楷体", "Songti SC", serif; }
 html[data-assist="1"][data-as-spacing="standard"] { --as-lh: 2.1; --as-lh-py: 2.55; --as-ls: .03em; --as-ls-py: .1em; }
 html[data-assist="1"][data-as-spacing="wide"] { --as-lh: 2.3; --as-lh-py: 2.85; --as-ls: .06em; --as-ls-py: .14em; }
 html[data-assist="1"][data-as-spacing="extra"] { --as-lh: 2.55; --as-lh-py: 3.1; --as-ls: .12em; --as-ls-py: .2em; }

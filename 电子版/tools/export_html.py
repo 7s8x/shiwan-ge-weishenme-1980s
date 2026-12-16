@@ -44,13 +44,15 @@ def clean_caption(s):
 
 
 CSS = """
+/* Kaiti SC 把「鳍」(U+9CCD) 画成带四点魚旁的旧字形，单独用宋体兜底该码位 */
+@font-face{font-family:"SWHYGlyphFix";src:local("Songti SC"),local("STSong"),local("SimSun");unicode-range:U+9CCD;}
 @page { size: A4; margin: 18mm 16mm 16mm; }
 * { box-sizing: border-box; }
 .links a { color: inherit; text-decoration: none; }
 .links a[href]:hover { color: #0f7a60; text-decoration: underline; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0 auto; max-width: 860px; padding: 30px 36px 60px;
-  font-family: "Kaiti SC","STKaiti","KaiTi","楷体",serif; color: #20262a; background: #fff; }
+  font-family: "SWHYGlyphFix","Kaiti SC","STKaiti","KaiTi","楷体",serif; color: #20262a; background: #fff; }
 .top { font-family: -apple-system,"PingFang SC",sans-serif; font-size: 12px; color: #7d8b88;
   display: flex; justify-content: space-between; border-bottom: 1px solid #e3e9e6; padding-bottom: 10px; }
 h1 { font-family: -apple-system,"PingFang SC",sans-serif; font-size: 24px; font-weight: 600;
