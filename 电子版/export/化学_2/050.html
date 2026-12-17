@@ -32,6 +32,11 @@ h1 { font-family: -apple-system,"PingFang SC",sans-serif; font-size: 24px; font-
 ruby { ruby-position: over; -webkit-ruby-position: before; }
 rt { font-family: "PingFang SC",sans-serif; font-size: .48em; color: #2b6f9c; letter-spacing: 0; }
 body.pinyin-off rt { display: none; }
+.rare-hint { display: none; margin: 1.1em 0 0; font-size: 14px; line-height: 2; color: #777; }
+body.pinyin-off .rare-hint { display: block; }
+.rare-item { display: inline-block; margin-right: 1.1em; color: #333; }
+.rare-item small { font-size: 12px; color: #777; margin-left: .25em; }
+@media print { .rare-hint { display: none !important; } }
 body.pinyin-on .body { line-height: 2.5; }
 .figs { margin-top: 28px; padding-top: 16px; border-top: 1px solid #e3e9e6; }
 .figs h2 { font-family: -apple-system,"PingFang SC",sans-serif; font-size: 13px; color: #7d8b88; margin: 0 0 12px; }
@@ -106,6 +111,7 @@ body.pinyin-on .body { line-height: 2.5; }
 <p data-anchors="{&quot;a&quot;:[],&quot;b&quot;:[&quot;木头&quot;,&quot;水玻璃&quot;,&quot;硅酸钠&quot;]}"><ruby>化<rt>huà</rt></ruby><wbr><ruby>学<rt>xué</rt></ruby><wbr><ruby>家<rt>jiā</rt></ruby><wbr><ruby>也<rt>yě</rt></ruby><wbr><ruby>能<rt>néng</rt></ruby><wbr><ruby>把<rt>bǎ</rt></ruby><wbr><ruby>木<rt>mù</rt></ruby><wbr><ruby>头<rt>tou</rt></ruby><wbr><ruby>变<rt>biàn</rt></ruby><wbr><ruby>硬<rt>yìng</rt></ruby><wbr>：<ruby>把<rt>bǎ</rt></ruby><wbr><ruby>木<rt>mù</rt></ruby><wbr><ruby>头<rt>tou</rt></ruby><wbr><ruby>浸<rt>jìn</rt></ruby><wbr><ruby>在<rt>zài</rt></ruby><wbr><ruby>水<rt>shuǐ</rt></ruby><wbr><ruby>玻<rt>bō</rt></ruby><wbr><ruby>璃<rt>lí</rt></ruby><wbr>（<ruby>硅<rt>guī</rt></ruby><wbr><ruby>酸<rt>suān</rt></ruby><wbr><ruby>钠<rt>nà</rt></ruby><wbr>）<ruby>里<rt>lǐ</rt></ruby><wbr>，<ruby>结<rt>jié</rt></ruby><wbr><ruby>果<rt>guǒ</rt></ruby><wbr><ruby>硬<rt>yìng</rt></ruby><wbr><ruby>得<rt>dé</rt></ruby><wbr><ruby>象<rt>xiàng</rt></ruby><wbr><ruby>块<rt>kuài</rt></ruby><wbr><ruby>石<rt>shí</rt></ruby><wbr><ruby>头<rt>tou</rt></ruby><wbr>。</p>
 <p data-anchors="{&quot;a&quot;:[],&quot;b&quot;:[&quot;木头&quot;,&quot;软木塞&quot;,&quot;双氰胺&quot;]}"><ruby>化<rt>huà</rt></ruby><wbr><ruby>学<rt>xué</rt></ruby><wbr><ruby>家<rt>jiā</rt></ruby><wbr><ruby>也<rt>yě</rt></ruby><wbr><ruby>能<rt>néng</rt></ruby><wbr><ruby>把<rt>bǎ</rt></ruby><wbr><ruby>木<rt>mù</rt></ruby><wbr><ruby>头<rt>tou</rt></ruby><wbr><ruby>变<rt>biàn</rt></ruby><wbr><ruby>软<rt>ruǎn</rt></ruby><wbr>：<ruby>浸<rt>jìn</rt></ruby><wbr><ruby>在<rt>zài</rt></ruby><wbr><ruby>双<rt>shuāng</rt></ruby><wbr><ruby>氰<rt>qíng</rt></ruby><wbr><ruby>胺<rt>àn</rt></ruby><wbr><ruby>溶<rt>róng</rt></ruby><wbr><ruby>液<rt>yè</rt></ruby><wbr><ruby>里<rt>lǐ</rt></ruby><wbr>，<ruby>结<rt>jié</rt></ruby><wbr><ruby>果<rt>guǒ</rt></ruby><wbr><ruby>变<rt>biàn</rt></ruby><wbr><ruby>得<rt>dé</rt></ruby><wbr><ruby>象<rt>xiàng</rt></ruby><wbr><ruby>软<rt>ruǎn</rt></ruby><wbr><ruby>木<rt>mù</rt></ruby><wbr><ruby>塞<rt>sāi</rt></ruby><wbr><ruby>子<rt>zi</rt></ruby><wbr><ruby>木<rt>mù</rt></ruby><wbr><ruby>头<rt>tou</rt></ruby><wbr><ruby>一<rt>yī</rt></ruby><wbr><ruby>样<rt>yàng</rt></ruby><wbr><ruby>软<rt>ruǎn</rt></ruby><wbr>。</p>
 <div class="author">（叶永烈）</div>
+<div class="rare-hint">本篇难字读音：<span class="rare-item">铵<small>ǎn</small></span><span class="rare-item">爿<small>pán</small></span><span class="rare-item">禅<small>chán</small></span><span class="rare-item">桦<small>huà</small></span></div>
 </div>
 <div class="card"><h2><span>知识导读</span><span class="badge">低频友好</span></h2>
 <p style="font-size:14px;margin:0 0 10px">如果几个月、几年就要给铁路统统换一次枕木，那火车只顾得上运枕木了，因为每一公里的铁路，需要上千根又粗又长的枕木哪。</p>
@@ -121,5 +127,5 @@ body.pinyin-on .body { line-height: 2.5; }
 <p><span class="yr">2022 / 2025</span><b>像搭积木一样造分子</b> · 原子与分子<br>2022 年诺贝尔化学奖授予「点击化学」与生物正交化学，让分子能像搭积木一样可靠拼接；2025 年化学奖授予金属有机框架（MOF）——内部布满可设计孔洞的新材料，可用于气体储存与分离。<br><span class="src">来源：诺贝尔化学奖 2022、2025</span></p>
 <p><span class="yr">2019—2025</span><b>化学这几十年</b><br>从 2019 年锂离子电池、2020 年基因编辑，到 2022 年点击化学、2023 年量子点、2025 年金属有机框架，化学越来越像一门可以「按功能设计分子与材料」的学科。<br><span class="src">来源：诺贝尔化学奖</span></p>
 </div>
-<div class="foot"><span>《化学（下）》第 50/120 篇 · 印刷页 104—106 · 版本 08250f16e535</span><a href="../../../《十万个为什么》化学_2.pdf#page=117">对照扫描原页 ↗</a></div>
+<div class="foot"><span>《化学（下）》第 50/120 篇 · 印刷页 104—106 · 版本 5e15202cb56c</span><a href="../../../《十万个为什么》化学_2.pdf#page=117">对照扫描原页 ↗</a></div>
 <div class="foot" style="font-size:12px"><a href="049.html">← 上一篇</a>　|　<a href="index.html">本册目录</a>　|　<a href="../index.html">全书总目录</a>　|　<a href="051.html">下一篇 →</a></div></body></html>

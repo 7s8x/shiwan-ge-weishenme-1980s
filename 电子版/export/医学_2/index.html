@@ -32,6 +32,11 @@ h1 { font-family: -apple-system,"PingFang SC",sans-serif; font-size: 24px; font-
 ruby { ruby-position: over; -webkit-ruby-position: before; }
 rt { font-family: "PingFang SC",sans-serif; font-size: .48em; color: #2b6f9c; letter-spacing: 0; }
 body.pinyin-off rt { display: none; }
+.rare-hint { display: none; margin: 1.1em 0 0; font-size: 14px; line-height: 2; color: #777; }
+body.pinyin-off .rare-hint { display: block; }
+.rare-item { display: inline-block; margin-right: 1.1em; color: #333; }
+.rare-item small { font-size: 12px; color: #777; margin-left: .25em; }
+@media print { .rare-hint { display: none !important; } }
 body.pinyin-on .body { line-height: 2.5; }
 .figs { margin-top: 28px; padding-top: 16px; border-top: 1px solid #e3e9e6; }
 .figs h2 { font-family: -apple-system,"PingFang SC",sans-serif; font-size: 13px; color: #7d8b88; margin: 0 0 12px; }

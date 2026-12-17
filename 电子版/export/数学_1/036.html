@@ -32,6 +32,11 @@ h1 { font-family: -apple-system,"PingFang SC",sans-serif; font-size: 24px; font-
 ruby { ruby-position: over; -webkit-ruby-position: before; }
 rt { font-family: "PingFang SC",sans-serif; font-size: .48em; color: #2b6f9c; letter-spacing: 0; }
 body.pinyin-off rt { display: none; }
+.rare-hint { display: none; margin: 1.1em 0 0; font-size: 14px; line-height: 2; color: #777; }
+body.pinyin-off .rare-hint { display: block; }
+.rare-item { display: inline-block; margin-right: 1.1em; color: #333; }
+.rare-item small { font-size: 12px; color: #777; margin-left: .25em; }
+@media print { .rare-hint { display: none !important; } }
 body.pinyin-on .body { line-height: 2.5; }
 .figs { margin-top: 28px; padding-top: 16px; border-top: 1px solid #e3e9e6; }
 .figs h2 { font-family: -apple-system,"PingFang SC",sans-serif; font-size: 13px; color: #7d8b88; margin: 0 0 12px; }
@@ -121,6 +126,7 @@ body.pinyin-on .body { line-height: 2.5; }
 <p data-anchors="{&quot;a&quot;:[&quot;就可以知道速算的便利了&quot;],&quot;b&quot;:[&quot;乘法&quot;,&quot;作法&quot;,&quot;题目&quot;]}"><ruby>这<rt>zhè</rt></ruby><wbr><ruby>样<rt>yàng</rt></ruby><wbr><ruby>作<rt>zuò</rt></ruby><wbr><ruby>法<rt>fǎ</rt></ruby><wbr><ruby>的<rt>de</rt></ruby><wbr><ruby>理<rt>lǐ</rt></ruby><wbr><ruby>由<rt>yóu</rt></ruby><wbr><ruby>是<rt>shì</rt></ruby><wbr><ruby>这<rt>zhè</rt></ruby><wbr><ruby>个<rt>ge</rt></ruby><wbr><ruby>题<rt>tí</rt></ruby><wbr><ruby>目<rt>mù</rt></ruby><wbr>，<ruby>拿<rt>ná</rt></ruby><wbr><ruby>普<rt>pǔ</rt></ruby><wbr><ruby>通<rt>tōng</rt></ruby><wbr><ruby>乘<rt>chéng</rt></ruby><wbr><ruby>法<rt>fǎ</rt></ruby><wbr><ruby>与<rt>yǔ</rt></ruby><wbr><ruby>它<rt>tā</rt></ruby><wbr><ruby>对<rt>duì</rt></ruby><wbr><ruby>比<rt>bǐ</rt></ruby><wbr><ruby>一<rt>yī</rt></ruby><wbr><ruby>下<rt>xià</rt></ruby><wbr>，<ruby>就<rt>jiù</rt></ruby><wbr><ruby>可<rt>kě</rt></ruby><wbr><ruby>以<rt>yǐ</rt></ruby><wbr><ruby>知<rt>zhī</rt></ruby><wbr><ruby>道<rt>dào</rt></ruby><wbr><ruby>速<rt>sù</rt></ruby><wbr><ruby>算<rt>suàn</rt></ruby><wbr><ruby>的<rt>de</rt></ruby><wbr><ruby>便<rt>biàn</rt></ruby><wbr><ruby>利<rt>lì</rt></ruby><wbr><ruby>了<rt>le</rt></ruby><wbr>。</p>
 <p data-anchors="{&quot;a&quot;:[],&quot;b&quot;:[&quot;速算&quot;,&quot;算法&quot;,&quot;之比&quot;]}"><ruby>我<rt>wǒ</rt></ruby><wbr><ruby>们<rt>men</rt></ruby><wbr><ruby>曾<rt>céng</rt></ruby><wbr><ruby>经<rt>jīng</rt></ruby><wbr><ruby>做<rt>zuò</rt></ruby><wbr><ruby>了<rt>le</rt></ruby><wbr><ruby>一<rt>yí</rt></ruby><wbr><ruby>个<rt>gè</rt></ruby><wbr><ruby>实<rt>shí</rt></ruby><wbr><ruby>地<rt>dì</rt></ruby><wbr><ruby>试<rt>shì</rt></ruby><wbr><ruby>验<rt>yàn</rt></ruby><wbr>，<ruby>用<rt>yòng</rt></ruby><wbr><ruby>速<rt>sù</rt></ruby><wbr><ruby>算<rt>suàn</rt></ruby><wbr><ruby>法<rt>fǎ</rt></ruby><wbr><ruby>与<rt>yǔ</rt></ruby><wbr><ruby>不<rt>bù</rt></ruby><wbr><ruby>用<rt>yòng</rt></ruby><wbr><ruby>速<rt>sù</rt></ruby><wbr><ruby>算<rt>suàn</rt></ruby><wbr><ruby>法<rt>fǎ</rt></ruby><wbr><ruby>所<rt>suǒ</rt></ruby><wbr><ruby>花<rt>huā</rt></ruby><wbr><ruby>费<rt>fèi</rt></ruby><wbr><ruby>的<rt>de</rt></ruby><wbr><ruby>时<rt>shí</rt></ruby><wbr><ruby>间<rt>jiān</rt></ruby><wbr>，<ruby>大<rt>dà</rt></ruby><wbr><ruby>约<rt>yuē</rt></ruby><wbr><ruby>为<rt>wèi</rt></ruby><wbr>1<ruby>与<rt>yǔ</rt></ruby><wbr>5<ruby>之<rt>zhī</rt></ruby><wbr><ruby>比<rt>bǐ</rt></ruby><wbr>。</p>
 <div class="author">（谈祥柏）</div>
+
 </div>
 <div class="card"><h2><span>知识导读</span><span class="badge">低频友好</span></h2>
 <p style="font-size:14px;margin:0 0 10px">这样作法的理由是这个题目，拿普通乘法与它对比一下，就可以知道速算的便利了。</p>
@@ -135,5 +141,5 @@ body.pinyin-on .body { line-height: 2.5; }
 <p><span class="yr">2024</span><b>机器学习走进科学</b> · 信息与智能<br>2024 年诺贝尔物理学奖授予人工神经网络机器学习的基础性发现与发明，化学奖一半授予蛋白质结构预测。AI 如今已是天文巡天、气象预报、基因组分析和材料筛选的常规工具。<br><span class="src">来源：诺贝尔物理学奖、化学奖 2024</span></p>
 <p><span class="yr">2024</span><b>数学与计算这几十年</b><br>计算机证明、大规模数值模拟与机器学习（2024 年诺贝尔物理学奖）改变了数学与科学的工作方式，许多过去只能纸上推演的问题现在可以计算、可以验证。<br><span class="src">来源：诺贝尔物理学奖 2024</span></p>
 </div>
-<div class="foot"><span>《数学》第 36/119 篇 · 印刷页 80—87 · 版本 08250f16e535</span><a href="../../../《十万个为什么》数学_1.pdf#page=94">对照扫描原页 ↗</a></div>
+<div class="foot"><span>《数学》第 36/119 篇 · 印刷页 80—87 · 版本 5e15202cb56c</span><a href="../../../《十万个为什么》数学_1.pdf#page=94">对照扫描原页 ↗</a></div>
 <div class="foot" style="font-size:12px"><a href="035.html">← 上一篇</a>　|　<a href="index.html">本册目录</a>　|　<a href="../index.html">全书总目录</a>　|　<a href="037.html">下一篇 →</a></div></body></html>

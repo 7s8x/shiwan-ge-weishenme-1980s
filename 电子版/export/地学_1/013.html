@@ -32,6 +32,11 @@ h1 { font-family: -apple-system,"PingFang SC",sans-serif; font-size: 24px; font-
 ruby { ruby-position: over; -webkit-ruby-position: before; }
 rt { font-family: "PingFang SC",sans-serif; font-size: .48em; color: #2b6f9c; letter-spacing: 0; }
 body.pinyin-off rt { display: none; }
+.rare-hint { display: none; margin: 1.1em 0 0; font-size: 14px; line-height: 2; color: #777; }
+body.pinyin-off .rare-hint { display: block; }
+.rare-item { display: inline-block; margin-right: 1.1em; color: #333; }
+.rare-item small { font-size: 12px; color: #777; margin-left: .25em; }
+@media print { .rare-hint { display: none !important; } }
 body.pinyin-on .body { line-height: 2.5; }
 .figs { margin-top: 28px; padding-top: 16px; border-top: 1px solid #e3e9e6; }
 .figs h2 { font-family: -apple-system,"PingFang SC",sans-serif; font-size: 13px; color: #7d8b88; margin: 0 0 12px; }
@@ -100,6 +105,7 @@ body.pinyin-on .body { line-height: 2.5; }
 <p data-anchors="{&quot;a&quot;:[],&quot;b&quot;:[&quot;磁性&quot;,&quot;地球&quot;]}"><ruby>要<rt>yào</rt></ruby><wbr><ruby>是<rt>shì</rt></ruby><wbr><ruby>你<rt>nǐ</rt></ruby><wbr><ruby>打<rt>dǎ</rt></ruby><wbr><ruby>破<rt>pò</rt></ruby><wbr><ruby>沙<rt>shā</rt></ruby><wbr><ruby>锅<rt>guō</rt></ruby><wbr><ruby>问<rt>wèn</rt></ruby><wbr><ruby>到<rt>dào</rt></ruby><wbr><ruby>底<rt>dǐ</rt></ruby><wbr>，<ruby>为<rt>wèi</rt></ruby><wbr><ruby>什<rt>shén</rt></ruby><wbr><ruby>么<rt>me</rt></ruby><wbr><ruby>地<rt>dì</rt></ruby><wbr><ruby>球<rt>qiú</rt></ruby><wbr><ruby>会<rt>huì</rt></ruby><wbr><ruby>具<rt>jù</rt></ruby><wbr><ruby>有<rt>yǒu</rt></ruby><wbr><ruby>磁<rt>cí</rt></ruby><wbr><ruby>性<rt>xìng</rt></ruby><wbr><ruby>呢<rt>ne</rt></ruby><wbr>？</p>
 <p data-anchors="{&quot;a&quot;:[],&quot;b&quot;:[&quot;悬案&quot;,&quot;劳动&quot;,&quot;科学&quot;]}"><ruby>这<rt>zhè</rt></ruby><wbr><ruby>个<rt>ge</rt></ruby><wbr><ruby>问<rt>wèn</rt></ruby><wbr><ruby>题<rt>tí</rt></ruby><wbr>，<ruby>至<rt>zhì</rt></ruby><wbr><ruby>今<rt>jīn</rt></ruby><wbr><ruby>还<rt>hái</rt></ruby><wbr><ruby>是<rt>shì</rt></ruby><wbr><ruby>科<rt>kē</rt></ruby><wbr><ruby>学<rt>xué</rt></ruby><wbr><ruby>上<rt>shàng</rt></ruby><wbr><ruby>的<rt>de</rt></ruby><wbr><ruby>一<rt>yí</rt></ruby><wbr><ruby>个<rt>gè</rt></ruby><wbr><ruby>悬<rt>xuán</rt></ruby><wbr><ruby>案<rt>àn</rt></ruby><wbr>，<ruby>需<rt>xū</rt></ruby><wbr><ruby>要<rt>yào</rt></ruby><wbr><ruby>我<rt>wǒ</rt></ruby><wbr><ruby>们<rt>men</rt></ruby><wbr><ruby>付<rt>fù</rt></ruby><wbr><ruby>出<rt>chū</rt></ruby><wbr><ruby>巨<rt>jù</rt></ruby><wbr><ruby>大<rt>dà</rt></ruby><wbr><ruby>的<rt>de</rt></ruby><wbr><ruby>劳<rt>láo</rt></ruby><wbr><ruby>动<rt>dòng</rt></ruby><wbr><ruby>去<rt>qù</rt></ruby><wbr><ruby>探<rt>tàn</rt></ruby><wbr><ruby>索<rt>suǒ</rt></ruby><wbr>、<ruby>研<rt>yán</rt></ruby><wbr><ruby>究<rt>jiū</rt></ruby><wbr>。</p>
 <div class="author">（北地张庆麟）</div>
+
 </div>
 <div class="figs"><h2>本篇插图 · 2 幅</h2>
 <figure><img src="../../assets/illus/地学_1/p028_0.jpg" alt="插图"><figcaption>原页第 28 页</figcaption></figure>
@@ -118,5 +124,5 @@ body.pinyin-on .body { line-height: 2.5; }
 <p><span class="yr">2014 / 2021</span><b>从「位置细胞」到触觉受体</b> · 感官与神经<br>2014 年诺贝尔生理学或医学奖发现大脑中的位置细胞与网格细胞，解释了「我们怎么知道自己在哪」；2021 年奖发现温度与触觉受体。绿色荧光蛋白（2008 年化学奖）则让神经活动第一次能被直接看见。<br><span class="src">来源：诺贝尔生理学或医学奖 2014、2021；诺贝尔化学奖 2008</span></p>
 <p><span class="yr">2021</span><b>地球科学这几十年</b><br>卫星测地、地震波层析成像和深海探测，使板块运动、地球内部结构与深海环境成为可实时观测的对象；2021 年诺贝尔物理学奖还表彰了气候系统建模。<br><span class="src">来源：诺贝尔物理学奖 2021</span></p>
 </div>
-<div class="foot"><span>《地学》第 13/119 篇 · 印刷页 28—30 · 版本 08250f16e535</span><a href="../../../《十万个为什么》地学_1.pdf#page=41">对照扫描原页 ↗</a></div>
+<div class="foot"><span>《地学》第 13/119 篇 · 印刷页 28—30 · 版本 5e15202cb56c</span><a href="../../../《十万个为什么》地学_1.pdf#page=41">对照扫描原页 ↗</a></div>
 <div class="foot" style="font-size:12px"><a href="012.html">← 上一篇</a>　|　<a href="index.html">本册目录</a>　|　<a href="../index.html">全书总目录</a>　|　<a href="014.html">下一篇 →</a></div></body></html>

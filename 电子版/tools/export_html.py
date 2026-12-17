@@ -39,6 +39,24 @@ def rich(text, py):
     return out
 
 
+def rare_hint(art):
+    """无拼音模式下的难字读音：读音仍来自逐字拼音数据，只是不铺进正文。"""
+    rare = art.get('rare') or []
+    if not rare:
+        return ''
+    found = {}
+    for t, py in zip(art['paras'], art['py']):
+        syl, k = py.split(' '), 0
+        for ch in t:
+            if CJK.match(ch):
+                if ch in rare and ch not in found:
+                    found[ch] = syl[k] if k < len(syl) else ''
+                k += 1
+    items = [f'<span class="rare-item">{esc(c)}<small>{esc(found[c])}</small></span>'
+             for c in rare if c in found]
+    return '<div class="rare-hint">本篇难字读音：' + ''.join(items) + '</div>' if items else ''
+
+
 def clean_caption(s):
     return ' · '.join([t for t in str(s or '').split(' · ') if re.fullmatch(r'[\u4e00-\u9fff]{2,8}', t)][:4])
 
@@ -77,6 +95,11 @@ h1 { font-family: -apple-system,"PingFang SC",sans-serif; font-size: 24px; font-
 ruby { ruby-position: over; -webkit-ruby-position: before; }
 rt { font-family: "PingFang SC",sans-serif; font-size: .48em; color: #2b6f9c; letter-spacing: 0; }
 body.pinyin-off rt { display: none; }
+.rare-hint { display: none; margin: 1.1em 0 0; font-size: 14px; line-height: 2; color: #777; }
+body.pinyin-off .rare-hint { display: block; }
+.rare-item { display: inline-block; margin-right: 1.1em; color: #333; }
+.rare-item small { font-size: 12px; color: #777; margin-left: .25em; }
+@media print { .rare-hint { display: none !important; } }
 body.pinyin-on .body { line-height: 2.5; }
 .figs { margin-top: 28px; padding-top: 16px; border-top: 1px solid #e3e9e6; }
 .figs h2 { font-family: -apple-system,"PingFang SC",sans-serif; font-size: 13px; color: #7d8b88; margin: 0 0 12px; }
@@ -190,6 +213,7 @@ def article_html(art, cat, concepts, subj, illus, total, stamp, nav, img_prefix)
         h.append(f'<p{attr}>{rich(t, py)}</p>')
     if art.get('author'):
         h.append(f'<div class="author">（{esc(art["author"])}）</div>')
+    h.append(rare_hint(art))
     h.append('</div>')
     # 2) 插图
     figs = illus.get(str(art['n']), [])

@@ -106,6 +106,25 @@
     return out;
   }
 
+  /* ---------- 无拼音时的难字读音（读音唯一来源仍是逐字拼音，只是不铺在正文里） ---------- */
+  function rareHtml(a) {
+    if (!a || !a.rare || !a.rare.length) return '';
+    var map = {};
+    a.paras.forEach(function (t, i) {
+      var syl = (a.py[i] || '').split(' '), k = 0;
+      for (var j = 0; j < t.length; j++) {
+        if (/[\u4e00-\u9fff]/.test(t[j])) {
+          if (a.rare.indexOf(t[j]) >= 0 && !map[t[j]]) map[t[j]] = syl[k];
+          k++;
+        }
+      }
+    });
+    var items = a.rare.filter(function (c) { return map[c]; }).map(function (c) {
+      return '<span class="rare-item">' + esc(c) + '<small>' + esc(map[c]) + '</small></span>';
+    });
+    return items.length ? '<div class="rare-list">本篇难字读音：' + items.join('') + '</div>' : '';
+  }
+
   /* ---------- 渲染 ---------- */
   function renderToc(data, q) {
     var cur = currentArticle(data);
@@ -239,6 +258,7 @@
       out += '<p>' + rich(txt, pyOn ? a.py[i] : null) + '</p>';
     });
     if (a.author) out += '<div class="author">（' + esc(a.author) + '）</div>';
+    if (!pyOn) out += rareHtml(a);
     return out;
   }
   function render() {

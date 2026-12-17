@@ -32,6 +32,11 @@ h1 { font-family: -apple-system,"PingFang SC",sans-serif; font-size: 24px; font-
 ruby { ruby-position: over; -webkit-ruby-position: before; }
 rt { font-family: "PingFang SC",sans-serif; font-size: .48em; color: #2b6f9c; letter-spacing: 0; }
 body.pinyin-off rt { display: none; }
+.rare-hint { display: none; margin: 1.1em 0 0; font-size: 14px; line-height: 2; color: #777; }
+body.pinyin-off .rare-hint { display: block; }
+.rare-item { display: inline-block; margin-right: 1.1em; color: #333; }
+.rare-item small { font-size: 12px; color: #777; margin-left: .25em; }
+@media print { .rare-hint { display: none !important; } }
 body.pinyin-on .body { line-height: 2.5; }
 .figs { margin-top: 28px; padding-top: 16px; border-top: 1px solid #e3e9e6; }
 .figs h2 { font-family: -apple-system,"PingFang SC",sans-serif; font-size: 13px; color: #7d8b88; margin: 0 0 12px; }
@@ -103,6 +108,7 @@ body.pinyin-on .body { line-height: 2.5; }
 <p data-anchors="{&quot;a&quot;:[],&quot;b&quot;:[&quot;那契&quot;,&quot;鹽泡&quot;,&quot;醬務&quot;]}"><ruby>现<rt>xiàn</rt></ruby><wbr><ruby>在<rt>zài</rt></ruby><wbr><ruby>让<rt>ràng</rt></ruby><wbr><ruby>我<rt>wǒ</rt></ruby><wbr><ruby>们<rt>men</rt></ruby><wbr><ruby>来<rt>lái</rt></ruby><wbr><ruby>算<rt>suàn</rt></ruby><wbr><ruby>两<rt>liǎng</rt></ruby><wbr><ruby>个<rt>gè</rt></ruby><wbr><ruby>题<rt>tí</rt></ruby><wbr><ruby>目<rt>mù</rt></ruby><wbr>：1.<ruby>求<rt>qiú</rt></ruby><wbr><ruby>斐<rt>fěi</rt></ruby><wbr><ruby>波<rt>bō</rt></ruby><wbr><ruby>那<rt>nà</rt></ruby><wbr><ruby>契<rt>qì</rt></ruby><wbr><ruby>数<rt>shù</rt></ruby><wbr><ruby>列<rt>liè</rt></ruby><wbr><ruby>的<rt>de</rt></ruby><wbr><ruby>第<rt>dì</rt></ruby><wbr>25<ruby>项<rt>xiàng</rt></ruby><wbr>，<ruby>即<rt>jí</rt></ruby><wbr><ruby>求<rt>qiú</rt></ruby><wbr>a25。<ruby>我<rt>wǒ</rt></ruby><wbr><ruby>们<rt>men</rt></ruby><wbr><ruby>取<rt>qǔ</rt></ruby><wbr>m=13，16=12，<ruby>使<rt>shǐ</rt></ruby><wbr>m+1=25。<ruby>代<rt>dài</rt></ruby><wbr><ruby>入<rt>rù</rt></ruby><wbr><ruby>公<rt>gōng</rt></ruby><wbr><ruby>式<rt>shì</rt></ruby><wbr>，<ruby>得<rt>dé</rt></ruby><wbr>=144+83（<ruby>鹽<rt>yán</rt></ruby><wbr><ruby>泡<rt>pào</rt></ruby><wbr><ruby>醬<rt>jiàng</rt></ruby><wbr><ruby>務<rt>wù</rt></ruby><wbr><ruby>聚<rt>jù</rt></ruby><wbr><ruby>智<rt>zhì</rt></ruby><wbr><ruby>数<rt>shù</rt></ruby><wbr><ruby>覽<rt>lǎn</rt></ruby><wbr><ruby>鈉<rt>nà</rt></ruby><wbr>.）</p>
 <p data-anchors="{&quot;a&quot;:[],&quot;b&quot;:[&quot;那契&quot;,&quot;代入&quot;,&quot;公式&quot;]}">2.<ruby>求<rt>qiú</rt></ruby><wbr><ruby>斐<rt>fěi</rt></ruby><wbr><ruby>波<rt>bō</rt></ruby><wbr><ruby>那<rt>nà</rt></ruby><wbr><ruby>契<rt>qì</rt></ruby><wbr><ruby>数<rt>shù</rt></ruby><wbr><ruby>列<rt>liè</rt></ruby><wbr><ruby>的<rt>de</rt></ruby><wbr><ruby>第<rt>dì</rt></ruby><wbr>24<ruby>项<rt>xiàng</rt></ruby><wbr>，<ruby>即<rt>jí</rt></ruby><wbr><ruby>求<rt>qiú</rt></ruby><wbr>G210<ruby>我<rt>wǒ</rt></ruby><wbr><ruby>们<rt>men</rt></ruby><wbr><ruby>取<rt>qǔ</rt></ruby><wbr>m=12,1=12，<ruby>使<rt>shǐ</rt></ruby><wbr>m+1=24。<ruby>代<rt>dài</rt></ruby><wbr><ruby>入<rt>rù</rt></ruby><wbr><ruby>公<rt>gōng</rt></ruby><wbr><ruby>式<rt>shì</rt></ruby><wbr>，<ruby>得<rt>dé</rt></ruby><wbr></p>
 <div class="author">（路明）</div>
+<div class="rare-hint">本篇难字读音：<span class="rare-item">斐<small>fěi</small></span><span class="rare-item">鹽<small>yán</small></span><span class="rare-item">醬<small>jiàng</small></span><span class="rare-item">務<small>wù</small></span><span class="rare-item">覽<small>lǎn</small></span><span class="rare-item">鈉<small>nà</small></span></div>
 </div>
 <div class="figs"><h2>本篇插图 · 1 幅</h2>
 <figure><img src="../../assets/illus/数学_1/p152_0.jpg" alt="插图"><figcaption>原页第 152 页</figcaption></figure>
@@ -120,5 +126,5 @@ body.pinyin-on .body { line-height: 2.5; }
 <p><span class="yr">2015—2022</span><b>引力波、黑洞照片与新望远镜</b> · 天文与宇宙<br>2015 年 9 月 LIGO 首次直接探测到双黑洞合并的引力波（2016 年宣布）；2019 年事件视界望远镜公布首张黑洞图像；2022 年 7 月韦布空间望远镜公布首批全彩图像。中国嫦娥五号 2020 年带回 1731 克月壤，祝融号 2021 年着陆火星。<br><span class="src">来源：LIGO/EHT/NASA；国家航天局</span></p>
 <p><span class="yr">2024</span><b>数学与计算这几十年</b><br>计算机证明、大规模数值模拟与机器学习（2024 年诺贝尔物理学奖）改变了数学与科学的工作方式，许多过去只能纸上推演的问题现在可以计算、可以验证。<br><span class="src">来源：诺贝尔物理学奖 2024</span></p>
 </div>
-<div class="foot"><span>《数学》第 60/119 篇 · 印刷页 151—154 · 版本 08250f16e535</span><a href="../../../《十万个为什么》数学_1.pdf#page=165">对照扫描原页 ↗</a></div>
+<div class="foot"><span>《数学》第 60/119 篇 · 印刷页 151—154 · 版本 5e15202cb56c</span><a href="../../../《十万个为什么》数学_1.pdf#page=165">对照扫描原页 ↗</a></div>
 <div class="foot" style="font-size:12px"><a href="059.html">← 上一篇</a>　|　<a href="index.html">本册目录</a>　|　<a href="../index.html">全书总目录</a>　|　<a href="061.html">下一篇 →</a></div></body></html>

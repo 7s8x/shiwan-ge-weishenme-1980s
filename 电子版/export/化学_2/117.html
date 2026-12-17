@@ -32,6 +32,11 @@ h1 { font-family: -apple-system,"PingFang SC",sans-serif; font-size: 24px; font-
 ruby { ruby-position: over; -webkit-ruby-position: before; }
 rt { font-family: "PingFang SC",sans-serif; font-size: .48em; color: #2b6f9c; letter-spacing: 0; }
 body.pinyin-off rt { display: none; }
+.rare-hint { display: none; margin: 1.1em 0 0; font-size: 14px; line-height: 2; color: #777; }
+body.pinyin-off .rare-hint { display: block; }
+.rare-item { display: inline-block; margin-right: 1.1em; color: #333; }
+.rare-item small { font-size: 12px; color: #777; margin-left: .25em; }
+@media print { .rare-hint { display: none !important; } }
 body.pinyin-on .body { line-height: 2.5; }
 .figs { margin-top: 28px; padding-top: 16px; border-top: 1px solid #e3e9e6; }
 .figs h2 { font-family: -apple-system,"PingFang SC",sans-serif; font-size: 13px; color: #7d8b88; margin: 0 0 12px; }
@@ -112,6 +117,7 @@ body.pinyin-on .body { line-height: 2.5; }
 <p data-anchors="{&quot;a&quot;:[&quot;所以&quot;],&quot;b&quot;:[&quot;碳原子&quot;,&quot;蚁酸&quot;,&quot;甲酸&quot;]}"><ruby>蚁<rt>yǐ</rt></ruby><wbr><ruby>酸<rt>suān</rt></ruby><wbr><ruby>是<rt>shì</rt></ruby><wbr><ruby>最<rt>zuì</rt></ruby><wbr><ruby>简<rt>jiǎn</rt></ruby><wbr><ruby>单<rt>dān</rt></ruby><wbr><ruby>的<rt>de</rt></ruby><wbr><ruby>有<rt>yǒu</rt></ruby><wbr><ruby>机<rt>jī</rt></ruby><wbr><ruby>酸<rt>suān</rt></ruby><wbr>，<ruby>它<rt>tā</rt></ruby><wbr><ruby>的<rt>de</rt></ruby><wbr><ruby>分<rt>fèn</rt></ruby><wbr><ruby>子<rt>zǐ</rt></ruby><wbr><ruby>只<rt>zhǐ</rt></ruby><wbr><ruby>有<rt>yǒu</rt></ruby><wbr><ruby>一<rt>yí</rt></ruby><wbr><ruby>个<rt>gè</rt></ruby><wbr><ruby>碳<rt>tàn</rt></ruby><wbr><ruby>原<rt>yuán</rt></ruby><wbr><ruby>子<rt>zi</rt></ruby><wbr>、<ruby>两<rt>liǎng</rt></ruby><wbr><ruby>个<rt>gè</rt></ruby><wbr><ruby>氢<rt>qīng</rt></ruby><wbr><ruby>原<rt>yuán</rt></ruby><wbr><ruby>子<rt>zi</rt></ruby><wbr><ruby>和<rt>hé</rt></ruby><wbr><ruby>两<rt>liǎng</rt></ruby><wbr><ruby>个<rt>gè</rt></ruby><wbr><ruby>氧<rt>yǎng</rt></ruby><wbr><ruby>原<rt>yuán</rt></ruby><wbr><ruby>子<rt>zi</rt></ruby><wbr>。<ruby>因<rt>yīn</rt></ruby><wbr><ruby>为<rt>wèi</rt></ruby><wbr><ruby>它<rt>tā</rt></ruby><wbr><ruby>只<rt>zhǐ</rt></ruby><wbr><ruby>含<rt>hán</rt></ruby><wbr><ruby>有<rt>yǒu</rt></ruby><wbr><ruby>一<rt>yí</rt></ruby><wbr><ruby>个<rt>gè</rt></ruby><wbr><ruby>碳<rt>tàn</rt></ruby><wbr><ruby>原<rt>yuán</rt></ruby><wbr><ruby>子<rt>zi</rt></ruby><wbr>，<ruby>所<rt>suǒ</rt></ruby><wbr><ruby>以<rt>yǐ</rt></ruby><wbr><ruby>称<rt>chēng</rt></ruby><wbr><ruby>它<rt>tā</rt></ruby><wbr><ruby>为<rt>wèi</rt></ruby><wbr><ruby>甲<rt>jiǎ</rt></ruby><wbr><ruby>酸<rt>suān</rt></ruby><wbr>。</p>
 <p data-anchors="{&quot;a&quot;:[],&quot;b&quot;:[&quot;蚁酸&quot;,&quot;玉缉民&quot;,&quot;甲酸&quot;]}"><ruby>蚁<rt>yǐ</rt></ruby><wbr><ruby>酸<rt>suān</rt></ruby><wbr><ruby>是<rt>shì</rt></ruby><wbr><ruby>它<rt>tā</rt></ruby><wbr><ruby>的<rt>de</rt></ruby><wbr>“<ruby>乳<rt>rǔ</rt></ruby><wbr><ruby>名<rt>míng</rt></ruby><wbr>”，<ruby>甲<rt>jiǎ</rt></ruby><wbr><ruby>酸<rt>suān</rt></ruby><wbr><ruby>才<rt>cái</rt></ruby><wbr><ruby>是<rt>shì</rt></ruby><wbr><ruby>它<rt>tā</rt></ruby><wbr><ruby>的<rt>de</rt></ruby><wbr><ruby>学<rt>xué</rt></ruby><wbr><ruby>名<rt>míng</rt></ruby><wbr><ruby>哩<rt>lī</rt></ruby><wbr>。（<ruby>玉<rt>yù</rt></ruby><wbr><ruby>缉<rt>jī</rt></ruby><wbr><ruby>民<rt>mín</rt></ruby><wbr>）</p>
 <div class="author">（张肇范）</div>
+<div class="rare-hint">本篇难字读音：<span class="rare-item">螫<small>zhē</small></span></div>
 </div>
 <div class="card"><h2><span>知识导读</span><span class="badge">低频友好</span></h2>
 <p style="font-size:14px;margin:0 0 10px">蚁酸变成了盐类，它原来能使人痒、痛和起红疙瘩的“性格”也就减弱了，痛痒减轻了。</p>
@@ -126,5 +132,5 @@ body.pinyin-on .body { line-height: 2.5; }
 <p><span class="yr">2014 / 2023</span><b>从蓝光 LED 到阿秒光脉冲</b> · 光与颜色<br>1980 年代还没有高效蓝光 LED，白光照明靠白炽灯和荧光灯。1990 年代初发明的高效蓝光 LED 让节能白光成为现实，获 2014 年诺贝尔物理学奖；2023 年物理学奖又授予产生阿秒光脉冲、用来观察电子运动的方法。<br><span class="src">来源：诺贝尔物理学奖 2014、2023</span></p>
 <p><span class="yr">2019—2025</span><b>化学这几十年</b><br>从 2019 年锂离子电池、2020 年基因编辑，到 2022 年点击化学、2023 年量子点、2025 年金属有机框架，化学越来越像一门可以「按功能设计分子与材料」的学科。<br><span class="src">来源：诺贝尔化学奖</span></p>
 </div>
-<div class="foot"><span>《化学（下）》第 117/120 篇 · 印刷页 225—228 · 版本 08250f16e535</span><a href="../../../《十万个为什么》化学_2.pdf#page=238">对照扫描原页 ↗</a></div>
+<div class="foot"><span>《化学（下）》第 117/120 篇 · 印刷页 225—228 · 版本 5e15202cb56c</span><a href="../../../《十万个为什么》化学_2.pdf#page=238">对照扫描原页 ↗</a></div>
 <div class="foot" style="font-size:12px"><a href="116.html">← 上一篇</a>　|　<a href="index.html">本册目录</a>　|　<a href="../index.html">全书总目录</a>　|　<a href="118.html">下一篇 →</a></div></body></html>

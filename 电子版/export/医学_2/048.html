@@ -32,6 +32,11 @@ h1 { font-family: -apple-system,"PingFang SC",sans-serif; font-size: 24px; font-
 ruby { ruby-position: over; -webkit-ruby-position: before; }
 rt { font-family: "PingFang SC",sans-serif; font-size: .48em; color: #2b6f9c; letter-spacing: 0; }
 body.pinyin-off rt { display: none; }
+.rare-hint { display: none; margin: 1.1em 0 0; font-size: 14px; line-height: 2; color: #777; }
+body.pinyin-off .rare-hint { display: block; }
+.rare-item { display: inline-block; margin-right: 1.1em; color: #333; }
+.rare-item small { font-size: 12px; color: #777; margin-left: .25em; }
+@media print { .rare-hint { display: none !important; } }
 body.pinyin-on .body { line-height: 2.5; }
 .figs { margin-top: 28px; padding-top: 16px; border-top: 1px solid #e3e9e6; }
 .figs h2 { font-family: -apple-system,"PingFang SC",sans-serif; font-size: 13px; color: #7d8b88; margin: 0 0 12px; }
@@ -102,6 +107,7 @@ body.pinyin-on .body { line-height: 2.5; }
 <p data-anchors="{&quot;a&quot;:[&quot;由于夏天空气潮湿&quot;,&quot;所以&quot;],&quot;b&quot;:[&quot;白斑&quot;,&quot;天热&quot;,&quot;杀菌&quot;]}"><ruby>由<rt>yóu</rt></ruby><wbr><ruby>于<rt>yú</rt></ruby><wbr><ruby>夏<rt>xià</rt></ruby><wbr><ruby>天<rt>tiān</rt></ruby><wbr><ruby>空<rt>kōng</rt></ruby><wbr><ruby>气<rt>qì</rt></ruby><wbr><ruby>潮<rt>cháo</rt></ruby><wbr><ruby>湿<rt>shī</rt></ruby><wbr>，<ruby>阳<rt>yáng</rt></ruby><wbr><ruby>光<rt>guāng</rt></ruby><wbr><ruby>强<rt>qiáng</rt></ruby><wbr><ruby>烈<rt>liè</rt></ruby><wbr>，<ruby>杀<rt>shā</rt></ruby><wbr><ruby>菌<rt>jūn</rt></ruby><wbr><ruby>力<rt>lì</rt></ruby><wbr><ruby>比<rt>bǐ</rt></ruby><wbr><ruby>较<rt>jiào</rt></ruby><wbr><ruby>强<rt>qiáng</rt></ruby><wbr>，<ruby>加<rt>jiā</rt></ruby><wbr><ruby>上<rt>shàng</rt></ruby><wbr><ruby>天<rt>tiān</rt></ruby><wbr><ruby>热<rt>rè</rt></ruby><wbr><ruby>出<rt>chū</rt></ruby><wbr><ruby>汗<rt>hàn</rt></ruby><wbr><ruby>多<rt>duō</rt></ruby><wbr>，<ruby>所<rt>suǒ</rt></ruby><wbr><ruby>以<rt>yǐ</rt></ruby><wbr><ruby>脸<rt>liǎn</rt></ruby><wbr><ruby>上<rt>shàng</rt></ruby><wbr><ruby>很<rt>hěn</rt></ruby><wbr><ruby>少<rt>shǎo</rt></ruby><wbr><ruby>出<rt>chū</rt></ruby><wbr><ruby>现<rt>xiàn</rt></ruby><wbr><ruby>一<rt>yī</rt></ruby><wbr><ruby>片<rt>piàn</rt></ruby><wbr><ruby>白<rt>bái</rt></ruby><wbr><ruby>斑<rt>bān</rt></ruby><wbr>，<ruby>即<rt>jí</rt></ruby><wbr><ruby>使<rt>shǐ</rt></ruby><wbr><ruby>有<rt>yǒu</rt></ruby><wbr><ruby>也<rt>yě</rt></ruby><wbr><ruby>变<rt>biàn</rt></ruby><wbr><ruby>得<rt>dé</rt></ruby><wbr><ruby>看<rt>kàn</rt></ruby><wbr><ruby>不<rt>bù</rt></ruby><wbr><ruby>清<rt>qīng</rt></ruby><wbr><ruby>楚<rt>chǔ</rt></ruby><wbr>。</p>
 <p data-anchors="{&quot;a&quot;:[],&quot;b&quot;:[&quot;白斑&quot;,&quot;金霉素&quot;,&quot;药膏&quot;]}"><ruby>脸<rt>liǎn</rt></ruby><wbr><ruby>上<rt>shàng</rt></ruby><wbr><ruby>有<rt>yǒu</rt></ruby><wbr><ruby>了<rt>le</rt></ruby><wbr><ruby>白<rt>bái</rt></ruby><wbr><ruby>斑<rt>bān</rt></ruby><wbr>，<ruby>用<rt>yòng</rt></ruby><wbr><ruby>金<rt>jīn</rt></ruby><wbr><ruby>霉<rt>méi</rt></ruby><wbr><ruby>素<rt>sù</rt></ruby><wbr><ruby>药<rt>yào</rt></ruby><wbr><ruby>膏<rt>gāo</rt></ruby><wbr><ruby>擦<rt>cā</rt></ruby><wbr>，<ruby>很<rt>hěn</rt></ruby><wbr><ruby>快<rt>kuài</rt></ruby><wbr><ruby>就<rt>jiù</rt></ruby><wbr><ruby>可<rt>kě</rt></ruby><wbr><ruby>以<rt>yǐ</rt></ruby><wbr><ruby>治<rt>zhì</rt></ruby><wbr><ruby>好<rt>hǎo</rt></ruby><wbr>。</p>
 <div class="author">（孙克锦）</div>
+
 </div>
 <div class="card"><h2><span>知识导读</span><span class="badge">低频友好</span></h2>
 <p style="font-size:14px;margin:0 0 10px">由于夏天空气潮湿，阳光强烈，杀菌力比较强，加上天热出汗多，所以脸上很少出现一片白斑，即使有也变得看不清楚。</p>
@@ -118,5 +124,5 @@ body.pinyin-on .body { line-height: 2.5; }
 <p><span class="yr">2020 / 2023</span><b>从灭活疫苗到 mRNA 疫苗</b> · 微生物与免疫<br>2020 年 mRNA 疫苗首次大规模使用；2023 年诺贝尔生理学或医学奖授予核苷碱基修饰研究，正是让 mRNA 能安全进入细胞、不引发过度炎症的关键。分子检测（PCR、测序）也让病原体识别从几天缩短到几小时。<br><span class="src">来源：诺贝尔生理学或医学奖 2023；WHO/CDC 2020</span></p>
 <p><span class="yr">2005—2023</span><b>医学这几十年</b><br>幽门螺杆菌（2005）、生物钟（2017）、细胞氧感知（2019）、温度与触觉受体（2021）、mRNA 疫苗（2023）先后获诺贝尔奖；影像、基因检测与靶向治疗已进入日常临床。<br><span class="src">来源：诺贝尔生理学或医学奖</span></p>
 </div>
-<div class="foot"><span>《医学（下）》第 48/120 篇 · 印刷页 76—78 · 版本 08250f16e535</span><a href="../../../《十万个为什么》医学_2.pdf#page=90">对照扫描原页 ↗</a></div>
+<div class="foot"><span>《医学（下）》第 48/120 篇 · 印刷页 76—78 · 版本 5e15202cb56c</span><a href="../../../《十万个为什么》医学_2.pdf#page=90">对照扫描原页 ↗</a></div>
 <div class="foot" style="font-size:12px"><a href="047.html">← 上一篇</a>　|　<a href="index.html">本册目录</a>　|　<a href="../index.html">全书总目录</a>　|　<a href="049.html">下一篇 →</a></div></body></html>
